@@ -4,6 +4,7 @@ using System.Globalization;
 using Avalonia;
 using Avalonia.Data.Converters;
 using Avalonia.Media;
+using OnePointUI.Avalonia.Styling.Controls.OnePointControls.Items;
 
 namespace OnePointUI.Avalonia.Converters
 {
@@ -13,6 +14,7 @@ namespace OnePointUI.Avalonia.Converters
 
         public object? Convert(IList<object?> values, Type targetType, object? parameter, CultureInfo culture)
         {
+            if (BlurBorder.IsEnabled) return null;
             // ⚠️OpacityMask 非 null 就会让渲染器 PushOpacityMask 开 SaveLayer,
             // 把层内所有 BackdropEffect(毛玻璃)隔离失效。所以任何"渐隐不起作用"的
             // 场景必须返回 null(等价于无 mask),绝不能返回全不透明笔刷充数。
