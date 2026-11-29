@@ -7,8 +7,8 @@ namespace OnePointUI.Avalonia.Styling.Controls.OnePointControls;
 
 public partial class PointHalo : UserControl
 {
-    // 光辉直径 = 父容器较大边长 × 0.8
-    private const double HaloScale = 0.8;
+    // 光辉直径 = 父容器对角线长度 × 0.8
+    private const double HaloScale = 1;
 
     private Visual? _observedParent;
 
@@ -49,7 +49,12 @@ public partial class PointHalo : UserControl
 
     private void UpdateHaloSize(Rect bounds)
     {
-        var size = Math.Max(bounds.Width, bounds.Height) * HaloScale;
+        // 对角线长度 = sqrt(w² + h²)
+        var diagonal = Math.Sqrt(
+            bounds.Width * bounds.Width +
+            bounds.Height * bounds.Height);
+
+        var size = diagonal * HaloScale;
         if (size <= 0) return;
 
         MovingRing.Width = size;
