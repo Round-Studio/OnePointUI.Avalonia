@@ -12,7 +12,7 @@
     <Style Selector="controls|LeftSelectBar">
         <Setter Property="ItemsPanel">
             <ItemsPanelTemplate>
-                <StackPanel Margin="5,0" Spacing="8" Orientation="Vertical" />
+                <StackPanel Margin="0,0" Spacing="8" Orientation="Vertical" />
             </ItemsPanelTemplate>
         </Setter>
         <!-- Set Defaults -->
