@@ -25,9 +25,9 @@
 
         <Setter Property="Template">
             <ControlTemplate>
-                <Grid HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
-                      VerticalAlignment="{TemplateBinding VerticalAlignment}">
+                <Grid Background="Transparent">
                     <Border Name="Path_BackgroundBorder"
+                            IsHitTestVisible="False"
                             HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
                             VerticalAlignment="{TemplateBinding VerticalAlignment}"
                             BorderThickness="1"
@@ -45,6 +45,7 @@
                     </Border>
 
                     <TextBlock Name="PART_Watermark"
+                               IsHitTestVisible="False"
                                Text="{TemplateBinding Watermark}"
                                VerticalAlignment="Center"
                                Foreground="Gray"
