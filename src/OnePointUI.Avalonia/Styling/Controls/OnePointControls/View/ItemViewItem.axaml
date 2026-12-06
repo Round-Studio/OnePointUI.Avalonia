@@ -68,21 +68,13 @@
                         <Grid HorizontalAlignment="Right" VerticalAlignment="Bottom"
                               Name="PART_CheckIcon"
                               IsVisible="False"
-                              Width="24" Height="24">
-                            <Border CornerRadius="0,0,4,0"
-                                    ClipToBounds="True">
-                                <Path Fill="{DynamicResource PrimaryForegroundBrush}"
-                                      Margin="0,0,0,0"
-                                      Stretch="Fill">
-                                    <Path.Data>
-                                        <PathGeometry>
-                                            <PathFigure StartPoint="0,1">
-                                                <LineSegment Point="1,1" />
-                                                <LineSegment Point="1,0" />
-                                            </PathFigure>
-                                        </PathGeometry>
-                                    </Path.Data>
-                                </Path>
+                              Width="24" Height="24"
+                              ClipToBounds="True">
+                            <Border Width="34" Height="34"
+                                    HorizontalAlignment="Right" VerticalAlignment="Bottom"
+                                    Margin="0,0,-17,-17"
+                                    Background="{DynamicResource PrimaryForegroundBrush}"
+                                    RenderTransform="rotate(45deg)">
                             </Border>
 
                             <onePointControls:FontIcon Glyph="&#xE73E;"
@@ -114,6 +106,10 @@
             <Style Selector="^ /template/ Border#PART_Background">
                 <Setter Property="Opacity" Value="0.6" />
             </Style>
+        </Style>
+
+        <Style Selector="^:disabled">
+            <Setter Property="Opacity" Value="0.3" />
         </Style>
     </Style>
 </Styles>

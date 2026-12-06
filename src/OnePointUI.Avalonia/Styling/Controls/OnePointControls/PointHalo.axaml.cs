@@ -1,13 +1,64 @@
-﻿using Avalonia.Controls;
+﻿using System;
+using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Input;
 
 namespace OnePointUI.Avalonia.Styling.Controls.OnePointControls;
 
 public partial class PointHalo : UserControl
 {
+    // 光辉直径 = 父容器对角线长度 × 0.8
+    private const double HaloScale = 1;
+
+    private Visual? _observedParent;
+
     public PointHalo()
     {
         InitializeComponent();
+    }
+
+    protected override void OnAttachedToVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnAttachedToVisualTree(e);
+
+        // 跟随父容器尺寸变化调整光辉大小
+        if (Parent is Visual parent)
+        {
+            _observedParent = parent;
+            parent.PropertyChanged += OnParentPropertyChanged;
+            UpdateHaloSize(parent.Bounds);
+        }
+    }
+
+    protected override void OnDetachedFromVisualTree(VisualTreeAttachmentEventArgs e)
+    {
+        base.OnDetachedFromVisualTree(e);
+
+        if (_observedParent != null)
+        {
+            _observedParent.PropertyChanged -= OnParentPropertyChanged;
+            _observedParent = null;
+        }
+    }
+
+    private void OnParentPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
+    {
+        if (e.Property == BoundsProperty && e.NewValue is Rect bounds)
+            UpdateHaloSize(bounds);
+    }
+
+    private void UpdateHaloSize(Rect bounds)
+    {
+        // 对角线长度 = sqrt(w² + h²)
+        var diagonal = Math.Sqrt(
+            bounds.Width * bounds.Width +
+            bounds.Height * bounds.Height);
+
+        var size = diagonal * HaloScale;
+        if (size <= 0) return;
+
+        MovingRing.Width = size;
+        MovingRing.Height = size;
     }
 
     private void Canvas_PointerMoved(object sender, PointerEventArgs e)

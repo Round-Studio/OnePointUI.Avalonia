@@ -3,7 +3,7 @@
         xmlns:controls="using:OnePointUI.Avalonia.Styling.Controls.OnePointControls"
         xmlns:items="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls.Items">
     <Design.PreviewWith>
-        <StackPanel Width="500" Height="300">
+        <StackPanel Width="500" Height="300" Background="White">
             <controls:SettingCard Header="你好"
                                   Glyph="&#xEB9F;"
                                   Description="介绍"
@@ -21,6 +21,7 @@
                     <items:BorderCard
                         ClipToBounds="True"
                         Padding="0"
+                        BlurRadius="{TemplateBinding BlurRadius}"
                         Name="PATH_Border">
                         <Grid>
                             <Border HorizontalAlignment="Stretch"
@@ -29,7 +30,7 @@
                                     IsVisible="{TemplateBinding IsClickable}"
                                     CornerRadius="6"
                                     ClipToBounds="True"
-                                    Background="{DynamicResource PrimaryForegroundBrush}"
+                                    Background="{DynamicResource MouseHighlightColor}"
                                     Opacity="0" />
 
                             <Border Padding="8">
@@ -105,13 +106,13 @@
             <Setter Property="Transitions">
                 <Transitions>
                     <DoubleTransition Property="Opacity"
-                                      Duration="0:0:0.08" />
+                                      Duration="0:0:0.09" />
                 </Transitions>
             </Setter>
         </Style>
 
         <Style Selector="^:pointerover /template/ Border#PATH_Background">
-            <Setter Property="Opacity" Value="0.1" />
+            <Setter Property="Opacity" Value="0.25" />
         </Style>
 
         <Style Selector="^ /template/ Button#PATH_Button">
