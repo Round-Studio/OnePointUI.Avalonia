@@ -17,8 +17,6 @@
     <ItemGroup>
         <None Remove="Assets\Fonts\SegoeFluentIcons.ttf"/>
         <EmbeddedResource Include="Assets\Fonts\SegoeFluentIcons.ttf"/>
-        <None Remove="Assets\Fonts\SegoeIcons.ttf"/>
-        <EmbeddedResource Include="Assets\Fonts\SegoeIcons.ttf"/>
         <None Remove="Assets\Shader\bubble.sksl"/>
         <EmbeddedResource Include="Assets\Shader\bubble.sksl"/>
     </ItemGroup>

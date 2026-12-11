@@ -1,7 +1,7 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:helpers="clr-namespace:OnePointUI.Avalonia.Helpers;assembly=OnePointUI.Avalonia"
-                    xmlns:iconPacks="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls.IconPacks;assembly=OnePointUI.Avalonia">
+                    xmlns:controls="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls;assembly=OnePointUI.Avalonia">
 
     <Thickness x:Key="TextBoxTopHeaderMargin">0,0,0,8</Thickness>
     <Thickness x:Key="TextBoxInnerButtonMargin">0,0,4,0</Thickness>
@@ -22,14 +22,14 @@
                             <BrushTransition Property="Background" Duration="0:0:0.1" />
                         </Transitions>
                     </Border.Transitions>
-                    <iconPacks:IconPack
+                    <controls:FontIcon
                         Name="Glyph"
-                        Padding="4"
+                        Margin="4"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
                         FontSize="{StaticResource TextBoxIconFontSize}"
                         Foreground="{DynamicResource PrimaryForegroundSecondaryBrush}"
-                        Symbol="&#xE106;" />
+                        Glyph="&#xE106;" />
                 </Border>
             </ControlTemplate>
         </Setter>
@@ -37,14 +37,14 @@
         <Style Selector="^:pointerover /template/ Border#ButtonLayoutGrid">
             <Setter Property="Background" Value="{DynamicResource SurfaceSubtleHoverBrush}" />
         </Style>
-        <Style Selector="^:pointerover /template/ iconPacks|IconPack#Glyph">
+        <Style Selector="^:pointerover /template/ controls|FontIcon#Glyph">
             <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
         </Style>
 
         <Style Selector="^:pressed /template/ Border#ButtonLayoutGrid">
             <Setter Property="Background" Value="{DynamicResource SurfaceSubtlePressedBrush}" />
         </Style>
-        <Style Selector="^:pressed /template/ iconPacks|IconPack#Glyph">
+        <Style Selector="^:pressed /template/ controls|FontIcon#Glyph">
             <Setter Property="Foreground" Value="{DynamicResource PrimaryAccentForegroundBrush}" />
         </Style>
 
@@ -68,14 +68,14 @@
                             <BrushTransition Property="Background" Duration="0:0:0.1" />
                         </Transitions>
                     </Border.Transitions>
-                    <iconPacks:IconPack
+                    <controls:FontIcon
                         Name="Glyph"
-                        Padding="4"
+                        Margin="4"
                         HorizontalAlignment="Center"
                         VerticalAlignment="Center"
                         FontSize="{StaticResource TextBoxIconFontSize}"
                         Foreground="{DynamicResource PrimaryForegroundSecondaryBrush}"
-                        Symbol="&#xE18B;" />
+                        Glyph="&#xE18B;" />
                 </Border>
             </ControlTemplate>
         </Setter>
@@ -83,7 +83,7 @@
         <Style Selector="^:pointerover /template/ Border#ButtonLayoutGrid">
             <Setter Property="Background" Value="{DynamicResource SurfaceSubtleHoverBrush}" />
         </Style>
-        <Style Selector="^:pointerover /template/ iconPacks|IconPack#Glyph">
+        <Style Selector="^:pointerover /template/ controls|FontIcon#Glyph">
             <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
         </Style>
 
@@ -91,8 +91,8 @@
             <Setter Property="Background" Value="{DynamicResource SurfaceSubtlePressedBrush}" />
         </Style>
 
-        <Style Selector="^:checked /template/ iconPacks|IconPack#Glyph">
-            <Setter Property="Symbol" Value="&#xED1A;" />
+        <Style Selector="^:checked /template/ controls|FontIcon#Glyph">
+            <Setter Property="Glyph" Value="&#xED1A;" />
             <Setter Property="Foreground" Value="{DynamicResource AccentForegroundBrush}" />
         </Style>
         <Style Selector="^:checked /template/ Border#ButtonLayoutGrid">

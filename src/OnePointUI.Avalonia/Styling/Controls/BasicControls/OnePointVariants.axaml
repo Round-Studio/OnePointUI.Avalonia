@@ -14,10 +14,11 @@
                     <ControlTemplate>
                         <DataValidationErrors>
                             <Grid ColumnDefinitions="Auto,*">
+                                <!-- 当前数值：与滑块的间距沿用 OnePoint 原来的 5 -->
                                 <TextBlock
                                     Grid.Column="0"
                                     MinWidth="32"
-                                    Margin="0,0,8,0"
+                                    Margin="0,0,5,0"
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
                                     Foreground="{DynamicResource PrimaryForegroundSecondaryBrush}"

@@ -401,12 +401,11 @@ public class ThemeManager
     }
 
     /// <summary>
-    ///     加载与主题明暗无关的控件外观资源（背景模糊效果、滚动/字号等默认值）
+    ///     加载与主题明暗无关的控件外观资源（背景模糊效果、字号等默认值）
     /// </summary>
     private void LoadControlResources()
     {
         _application.Resources["CaptionFontSize"] = 12d;
-        _application.Resources["EnableFluentScroll"] = true;
         _application.Resources[BackdropAcrylicEffectKey] = new BlurEffect { Radius = 32 }.ToImmutable();
         _application.Resources[BackdropFlyoutEffectKey] = new BlurEffect { Radius = 28 }.ToImmutable();
         _application.Resources[BackdropCardEffectKey] = new BlurEffect { Radius = 20 }.ToImmutable();

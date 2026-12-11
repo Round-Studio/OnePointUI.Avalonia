@@ -11,7 +11,8 @@
     <system:Double x:Key="TextControlThemeMinHeight">32</system:Double>
     <system:Double x:Key="TextControlThemeMinWidth">64</system:Double>
     <Thickness x:Key="TextControlBorderThemeThickness">1</Thickness>
-    <Thickness x:Key="TextControlThemePadding">12,4</Thickness>
+    <!-- 文字与边框的间距沿用 OnePoint 原来的 7 -->
+    <Thickness x:Key="TextControlThemePadding">7</Thickness>
 
     <system:Double x:Key="FlyoutThemeMinWidth">96</system:Double>
     <system:Double x:Key="FlyoutThemeMaxWidth">480</system:Double>

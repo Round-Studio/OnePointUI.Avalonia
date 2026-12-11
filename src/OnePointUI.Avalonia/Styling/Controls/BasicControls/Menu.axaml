@@ -43,10 +43,11 @@
                                     </DataTemplate>
                                 </ContentPresenter.DataTemplates>
                             </ContentPresenter>
+                            <!-- 下拉菜单：左缘对齐菜单栏项，下方留 4（弹层按去掉 Margin 之后的子元素定位） -->
                             <Popup
                                 Name="PART_Popup"
-                                HorizontalOffset="-12"
-                                VerticalOffset="0"
+                                HorizontalOffset="0"
+                                VerticalOffset="4"
                                 helpers:PopupFadeAnimationHelper.IsEnabled="True"
                                 helpers:PopupOverlayHelper.PreferOverlayForBackdrop="True"
                                 IsLightDismissEnabled="True"

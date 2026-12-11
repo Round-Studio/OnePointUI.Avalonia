@@ -1,7 +1,7 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:helpers="clr-namespace:OnePointUI.Avalonia.Helpers;assembly=OnePointUI.Avalonia"
-                    xmlns:iconPacks="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls.IconPacks;assembly=OnePointUI.Avalonia">
+                    xmlns:controls="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls;assembly=OnePointUI.Avalonia">
 
     <x:Double x:Key="ExpanderMinHeight">48</x:Double>
     <Thickness x:Key="ExpanderHeaderPadding">16,8,12,8</Thickness>
@@ -78,7 +78,7 @@
                                     </Transitions>
                                 </Border.Transitions>
 
-                                <iconPacks:IconPack
+                                <controls:FontIcon
                                     x:Name="ExpandCollapseChevron"
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
@@ -86,16 +86,16 @@
                                     Foreground="{DynamicResource PrimaryForegroundSecondaryBrush}"
                                     RenderTransform="rotate(0deg)"
                                     RenderTransformOrigin="50%,50%"
-                                    Symbol="{TemplateBinding Tag}">
-                                    <iconPacks:IconPack.Transitions>
+                                    Glyph="{TemplateBinding Tag}">
+                                    <controls:FontIcon.Transitions>
                                         <Transitions>
                                             <TransformOperationsTransition
                                                 Easing="{StaticResource FluentDecelerateEasing}"
                                                 Property="RenderTransform"
                                                 Duration="0:0:0.167" />
                                         </Transitions>
-                                    </iconPacks:IconPack.Transitions>
-                                </iconPacks:IconPack>
+                                    </controls:FontIcon.Transitions>
+                                </controls:FontIcon>
                             </Border>
                         </Grid>
                     </Border>
@@ -109,7 +109,7 @@
         <Style Selector="^:pointerover /template/ Border#ExpandCollapseChevronBorder">
             <Setter Property="Background" Value="{DynamicResource SurfaceSubtleHoverBrush}" />
         </Style>
-        <Style Selector="^:pointerover /template/ iconPacks|IconPack#ExpandCollapseChevron">
+        <Style Selector="^:pointerover /template/ controls|FontIcon#ExpandCollapseChevron">
             <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
         </Style>
 
@@ -120,11 +120,11 @@
         <Style Selector="^:disabled">
             <Setter Property="Foreground" Value="{DynamicResource PrimaryDisabledForegroundBrush}" />
         </Style>
-        <Style Selector="^:disabled /template/ iconPacks|IconPack#ExpandCollapseChevron">
+        <Style Selector="^:disabled /template/ controls|FontIcon#ExpandCollapseChevron">
             <Setter Property="Foreground" Value="{DynamicResource PrimaryDisabledForegroundBrush}" />
         </Style>
 
-        <Style Selector="^:checked /template/ iconPacks|IconPack#ExpandCollapseChevron">
+        <Style Selector="^:checked /template/ controls|FontIcon#ExpandCollapseChevron">
             <Setter Property="RenderTransform" Value="rotate(180deg)" />
             <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
         </Style>

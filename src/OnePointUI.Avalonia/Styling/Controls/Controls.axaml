@@ -17,11 +17,9 @@
                 <MergeResourceInclude Source="avares://OnePointUI.Avalonia/Styling/Core/ControlBaseResources.axaml" />
 
                 <!-- 模板内部件 -->
-                <MergeResourceInclude Source="avares://OnePointUI.Avalonia/Styling/Controls/OnePointControls/IconPack.axaml" />
                 <MergeResourceInclude Source="avares://OnePointUI.Avalonia/Styling/Controls/OnePointControls/AcrylicSurface.axaml" />
                 <MergeResourceInclude Source="avares://OnePointUI.Avalonia/Styling/Controls/OnePointControls/AnimationLayer.axaml" />
                 <MergeResourceInclude Source="avares://OnePointUI.Avalonia/Styling/Controls/OnePointControls/RippleEffect.axaml" />
-                <MergeResourceInclude Source="avares://OnePointUI.Avalonia/Styling/Controls/OnePointControls/SmoothScrollViewer.axaml" />
 
                 <!-- 基础控件 -->
                 <MergeResourceInclude Source="avares://OnePointUI.Avalonia/Styling/Controls/BasicControls/AutoCompleteBox.axaml" />

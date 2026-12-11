@@ -1,25 +1,23 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
-                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:scroll="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls.Scroll;assembly=OnePointUI.Avalonia">
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!-- 轮播：横向平滑滚动，不显示滚动条 -->
+    <!-- 轮播：横向滚动，不显示滚动条 -->
     <ControlTheme x:Key="{x:Type Carousel}" TargetType="Carousel">
 
         <Setter Property="Template">
             <ControlTemplate>
-                <scroll:SmoothScrollViewer
+                <ScrollViewer
                     Name="PART_ScrollViewer"
                     Background="{TemplateBinding Background}"
                     BorderBrush="{TemplateBinding BorderBrush}"
                     BorderThickness="{TemplateBinding BorderThickness}"
                     HorizontalScrollBarVisibility="Hidden"
-                    UseSmoothScrolling="{DynamicResource EnableFluentScroll}"
                     VerticalScrollBarVisibility="Hidden">
                     <ItemsPresenter
                         Name="PART_ItemsPresenter"
                         Margin="{TemplateBinding Padding}"
                         ItemsPanel="{TemplateBinding ItemsPanel}" />
-                </scroll:SmoothScrollViewer>
+                </ScrollViewer>
             </ControlTemplate>
         </Setter>
 

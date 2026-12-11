@@ -1,9 +1,7 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:controls="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls;assembly=OnePointUI.Avalonia"
-                    xmlns:helpers="clr-namespace:OnePointUI.Avalonia.Helpers;assembly=OnePointUI.Avalonia"
-                    xmlns:iconPacks="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls.IconPacks;assembly=OnePointUI.Avalonia"
-                    xmlns:scroll="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls.Scroll;assembly=OnePointUI.Avalonia">
+                    xmlns:helpers="clr-namespace:OnePointUI.Avalonia.Helpers;assembly=OnePointUI.Avalonia">
 
     <x:Double x:Key="ComboBoxArrowThemeFontSize">12</x:Double>
     <x:Double x:Key="ComboBoxThemeMinWidth">64</x:Double>
@@ -12,7 +10,8 @@
     <Thickness x:Key="ComboBoxBorderThemeThickness">1</Thickness>
     <Thickness x:Key="ComboBoxDropdownBorderPadding">4</Thickness>
     <Thickness x:Key="ComboBoxTopHeaderMargin">0,0,0,8</Thickness>
-    <Thickness x:Key="ComboBoxPadding">12,4,8,4</Thickness>
+    <!-- 占位文字 / 选中内容的边距沿用 OnePoint 原来的值 -->
+    <Thickness x:Key="ComboBoxPadding">12,5,0,7</Thickness>
 
     <FontWeight x:Key="ComboBoxHeaderThemeFontWeight">Normal</FontWeight>
 
@@ -95,7 +94,7 @@
                             Content="{TemplateBinding SelectionBoxItem}"
                             ContentTemplate="{TemplateBinding ItemTemplate}" />
 
-                        <iconPacks:IconPack
+                        <controls:FontIcon
                             Name="DropDownGlyph"
                             Grid.Row="1"
                             Grid.Column="1"
@@ -107,8 +106,8 @@
                             IsHitTestVisible="False"
                             RenderTransform="rotate(0deg)"
                             RenderTransformOrigin="50%,50%"
-                            Symbol="&#xE70D;">
-                            <iconPacks:IconPack.Transitions>
+                            Glyph="&#xE70D;">
+                            <controls:FontIcon.Transitions>
                                 <Transitions>
                                     <TransformOperationsTransition
                                         Easing="{StaticResource FluentDecelerateEasing}"
@@ -116,21 +115,23 @@
                                         Duration="0:0:0.167" />
                                     <BrushTransition Property="Foreground" Duration="0:0:0.12" />
                                 </Transitions>
-                            </iconPacks:IconPack.Transitions>
-                        </iconPacks:IconPack>
+                            </controls:FontIcon.Transitions>
+                        </controls:FontIcon>
 
-                        <!-- 下拉面：淡入淡出由 PopupFadeAnimationHelper 处理 -->
+                        <!-- 下拉面：淡入淡出由 PopupFadeAnimationHelper 处理。
+                             弹层按“去掉 Margin 之后的子元素”定位，Margin 只是留给阴影的空间，
+                             所以偏移量直接写出与目标控件的间距：左缘对齐，下方留 4。 -->
                         <Popup
                             Name="PART_Popup"
                             MaxHeight="{TemplateBinding MaxDropDownHeight}"
-                            HorizontalOffset="-12"
+                            HorizontalOffset="0"
                             helpers:PopupFadeAnimationHelper.IsEnabled="True"
                             helpers:PopupOverlayHelper.PreferOverlayForBackdrop="True"
                             InheritsTransform="True"
                             IsLightDismissEnabled="True"
                             IsOpen="{TemplateBinding IsDropDownOpen, Mode=TwoWay}"
                             PlacementTarget="Background"
-                            VerticalOffset="0"
+                            VerticalOffset="4"
                             WindowManagerAddShadowHint="False">
                             <controls:AcrylicSurface
                                 x:Name="PopupBorder"
@@ -151,14 +152,13 @@
                                             Duration="{x:Static helpers:PopupFadeAnimationHelper.FadeDuration}" />
                                     </Transitions>
                                 </controls:AcrylicSurface.Transitions>
-                                <scroll:SmoothScrollViewer
+                                <ScrollViewer
                                     HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}"
-                                    UseSmoothScrolling="{DynamicResource EnableFluentScroll}"
                                     VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}">
                                     <ItemsPresenter
                                         Name="PART_ItemsPresenter"
                                         ItemsPanel="{TemplateBinding ItemsPanel}" />
-                                </scroll:SmoothScrollViewer>
+                                </ScrollViewer>
                             </controls:AcrylicSurface>
                         </Popup>
                     </Grid>
@@ -167,7 +167,7 @@
         </Setter>
 
         <!-- 展开：箭头旋转 180 度 -->
-        <Style Selector="^:dropdownopen /template/ iconPacks|IconPack#DropDownGlyph">
+        <Style Selector="^:dropdownopen /template/ controls|FontIcon#DropDownGlyph">
             <Setter Property="RenderTransform" Value="rotate(180deg)" />
             <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
         </Style>
@@ -177,7 +177,7 @@
             <Setter Property="Background" Value="{DynamicResource SurfaceControlHoverBrush}" />
             <Setter Property="BorderBrush" Value="{DynamicResource ControlElevationBorderHoverBrush}" />
         </Style>
-        <Style Selector="^:pointerover /template/ iconPacks|IconPack#DropDownGlyph">
+        <Style Selector="^:pointerover /template/ controls|FontIcon#DropDownGlyph">
             <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
         </Style>
 
@@ -206,7 +206,7 @@
         <Style Selector="^:disabled /template/ TextBlock#PlaceholderTextBlock">
             <Setter Property="Foreground" Value="{DynamicResource PrimaryDisabledForegroundBrush}" />
         </Style>
-        <Style Selector="^:disabled /template/ iconPacks|IconPack#DropDownGlyph">
+        <Style Selector="^:disabled /template/ controls|FontIcon#DropDownGlyph">
             <Setter Property="Foreground" Value="{DynamicResource PrimaryDisabledForegroundBrush}" />
         </Style>
 

@@ -1,7 +1,7 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:animations="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls.Animations;assembly=OnePointUI.Avalonia"
-                    xmlns:iconPacks="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls.IconPacks;assembly=OnePointUI.Avalonia">
+                    xmlns:controls="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls;assembly=OnePointUI.Avalonia">
 
     <!-- 列表项：悬停 / 选中通过 ActivatableToggle 的状态层淡入 -->
     <ControlTheme x:Key="{x:Type ListBoxItem}" TargetType="ListBoxItem">
@@ -115,27 +115,25 @@
                                 VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
                                 Content="{TemplateBinding Content}"
                                 ContentTemplate="{TemplateBinding ContentTemplate}" />
-                            <iconPacks:IconPack
+                            <controls:FontIcon
                                 x:Name="PinIcon"
-                                Width="16"
-                                Height="16"
                                 Margin="0,0,12,12"
                                 HorizontalAlignment="Right"
                                 VerticalAlignment="Bottom"
                                 FontSize="14"
                                 Foreground="{DynamicResource PrimaryAccentForegroundBrush}"
-                                Symbol="&#xE718;" />
+                                Glyph="&#xE718;" />
                         </Panel>
                     </Border>
                 </Panel>
             </ControlTemplate>
         </Setter>
 
-        <Style Selector="^ /template/ iconPacks|IconPack#PinIcon">
+        <Style Selector="^ /template/ controls|FontIcon#PinIcon">
             <Setter Property="IsVisible" Value="False" />
         </Style>
 
-        <Style Selector="^:selected /template/ iconPacks|IconPack#PinIcon">
+        <Style Selector="^:selected /template/ controls|FontIcon#PinIcon">
             <Setter Property="IsVisible" Value="True" />
         </Style>
     </ControlTheme>

@@ -3,7 +3,6 @@
                     xmlns:controls="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls;assembly=OnePointUI.Avalonia"
                     xmlns:converters="clr-namespace:Avalonia.Controls.Converters;assembly=Avalonia.Controls"
                     xmlns:helpers="clr-namespace:OnePointUI.Avalonia.Helpers;assembly=OnePointUI.Avalonia"
-                    xmlns:iconPacks="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls.IconPacks;assembly=OnePointUI.Avalonia"
                     xmlns:system="clr-namespace:System;assembly=System.Runtime">
 
     <Thickness x:Key="MenuBarItemMargin">4,4</Thickness>
@@ -12,12 +11,14 @@
     <x:Double x:Key="MenuFlyoutThemeMinHeight">32</x:Double>
     <Thickness x:Key="MenuFlyoutItemChevronMargin">20,0,0,0</Thickness>
     <Thickness x:Key="MenuFlyoutSeparatorThemePadding">8,4</Thickness>
-    <Thickness x:Key="MenuFlyoutItemMargin">0,2</Thickness>
+    <Thickness x:Key="MenuFlyoutItemMargin">2,2</Thickness>
     <Thickness x:Key="MenuFlyoutItemThemePadding">12,4,12,4</Thickness>
     <Thickness x:Key="MenuFlyoutItemThemePaddingNarrow">12,4,12,4</Thickness>
     <Thickness x:Key="MenuIconPresenterMargin">0,0,8,0</Thickness>
-    <Thickness x:Key="MenuInputGestureTextMargin">24,0,0,0</Thickness>
-    <x:Double x:Key="MenuFlyoutSubItemPopupHorizontalOffset">-12</x:Double>
+    <!-- 快捷键文字与前面内容的间距沿用 OnePoint 原来的值 -->
+    <Thickness x:Key="MenuInputGestureTextMargin">16,0,0,0</Thickness>
+    <!-- 子菜单左缘紧贴菜单项右缘（弹层按去掉 Margin 之后的子元素定位，Margin 只是阴影的留白） -->
+    <x:Double x:Key="MenuFlyoutSubItemPopupHorizontalOffset">0</x:Double>
     <converters:PlatformKeyGestureConverter x:Key="KeyGestureConverter" />
 
     <!-- 菜单项：图标列、文字列、快捷键列、子菜单箭头列；子菜单的开合由 SubmenuAnimationHelper 做淡入淡出 -->
@@ -96,17 +97,15 @@
                                     Text="{TemplateBinding InputGesture, Converter={StaticResource KeyGestureConverter}}" />
 
                                 <!-- 子菜单箭头 -->
-                                <iconPacks:IconPack
+                                <controls:FontIcon
                                     Name="PART_ChevronPath"
                                     Grid.Column="3"
-                                    Width="12"
-                                    Height="12"
                                     Margin="{DynamicResource MenuFlyoutItemChevronMargin}"
                                     HorizontalAlignment="Right"
                                     VerticalAlignment="Center"
                                     FontSize="12"
                                     Foreground="{DynamicResource PrimaryForegroundSecondaryBrush}"
-                                    Symbol="&#xE76C;" />
+                                    Glyph="&#xE76C;" />
                             </Grid>
                         </Border>
                     </Panel>
@@ -115,7 +114,7 @@
                     <Popup
                         Name="PART_Popup"
                         HorizontalOffset="{DynamicResource MenuFlyoutSubItemPopupHorizontalOffset}"
-                        VerticalOffset="-12"
+                        VerticalOffset="-4"
                         helpers:PopupOverlayHelper.PreferOverlayForBackdrop="True"
                         IsLightDismissEnabled="False"
                         IsOpen="{TemplateBinding (helpers:SubmenuAnimationHelper.IsPopupOpen)}"
@@ -171,17 +170,17 @@
             <Style Selector="^ /template/ TextBlock#PART_InputGestureText">
                 <Setter Property="Foreground" Value="{DynamicResource PrimaryDisabledForegroundBrush}" />
             </Style>
-            <Style Selector="^ /template/ iconPacks|IconPack#PART_ChevronPath">
+            <Style Selector="^ /template/ controls|FontIcon#PART_ChevronPath">
                 <Setter Property="Foreground" Value="{DynamicResource PrimaryDisabledForegroundBrush}" />
             </Style>
         </Style>
 
-        <Style Selector="^:open /template/ iconPacks|IconPack#PART_ChevronPath">
+        <Style Selector="^:open /template/ controls|FontIcon#PART_ChevronPath">
             <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
         </Style>
 
         <!-- 没有子菜单时不显示箭头 -->
-        <Style Selector="^:empty /template/ iconPacks|IconPack#PART_ChevronPath">
+        <Style Selector="^:empty /template/ controls|FontIcon#PART_ChevronPath">
             <Setter Property="IsVisible" Value="False" />
         </Style>
 

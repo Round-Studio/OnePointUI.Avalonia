@@ -1,8 +1,7 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:controls="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls;assembly=OnePointUI.Avalonia"
-                    xmlns:helpers="clr-namespace:OnePointUI.Avalonia.Helpers;assembly=OnePointUI.Avalonia"
-                    xmlns:scroll="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls.Scroll;assembly=OnePointUI.Avalonia">
+                    xmlns:helpers="clr-namespace:OnePointUI.Avalonia.Helpers;assembly=OnePointUI.Avalonia">
 
     <!-- 右键菜单：带背景模糊的亚克力浮层 -->
     <ControlTheme x:Key="{x:Type ContextMenu}" TargetType="ContextMenu">
@@ -18,6 +17,10 @@
         <Setter Property="TextBlock.FontWeight" Value="Normal" />
         <Setter Property="WindowManagerAddShadowHint" Value="False" />
         <Setter Property="helpers:PopupOverlayHelper.PreferOverlayForContextMenu" Value="True" />
+        <!-- 弹层以鼠标位置为原点；下面模板里的亚克力表面四周留了 12 的阴影空间，
+             这里用等量的负偏移抵消，让菜单左上角正好落在鼠标位置 -->
+        <Setter Property="HorizontalOffset" Value="-12" />
+        <Setter Property="VerticalOffset" Value="-12" />
         <Setter Property="Template">
             <ControlTemplate TargetType="ContextMenu">
                 <controls:AcrylicSurface
@@ -32,13 +35,13 @@
                     ShowElevationShadow="True"
                     UseVolatileCache="True"
                     Variant="Flyout">
-                    <scroll:SmoothScrollViewer UseSmoothScrolling="{DynamicResource EnableFluentScroll}">
+                    <ScrollViewer>
                         <ItemsPresenter
                             Name="PART_ItemsPresenter"
                             Grid.IsSharedSizeScope="True"
                             ItemsPanel="{TemplateBinding ItemsPanel}"
                             KeyboardNavigation.TabNavigation="Continue" />
-                    </scroll:SmoothScrollViewer>
+                    </ScrollViewer>
                 </controls:AcrylicSurface>
             </ControlTemplate>
         </Setter>

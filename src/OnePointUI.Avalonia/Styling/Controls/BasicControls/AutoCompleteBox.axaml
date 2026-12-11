@@ -40,15 +40,16 @@
                         PlaceholderText="{TemplateBinding PlaceholderText}"
                         UseFloatingPlaceholder="{TemplateBinding UseFloatingPlaceholder}" />
 
+                    <!-- 建议列表：左缘对齐输入框，下方留 4（弹层按去掉 Margin 之后的子元素定位） -->
                     <Popup
                         Name="PART_Popup"
                         MaxHeight="{TemplateBinding MaxDropDownHeight}"
-                        HorizontalOffset="-12"
+                        HorizontalOffset="0"
                         helpers:PopupFadeAnimationHelper.IsEnabled="True"
                         helpers:PopupOverlayHelper.PreferOverlayForBackdrop="True"
                         IsLightDismissEnabled="True"
                         PlacementTarget="{TemplateBinding}"
-                        VerticalOffset="0"
+                        VerticalOffset="4"
                         WindowManagerAddShadowHint="False">
                         <controls:AcrylicSurface
                             Name="PART_SuggestionsContainer"

@@ -1,6 +1,6 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:iconPacks="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls.IconPacks;assembly=OnePointUI.Avalonia">
+                    xmlns:controls="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls;assembly=OnePointUI.Avalonia">
 
     <Thickness x:Key="CheckBoxBorderThickness">1</Thickness>
     <x:Double x:Key="CheckBoxSize">20</x:Double>
@@ -60,7 +60,7 @@
                                 </Border.Transitions>
                             </Border>
 
-                            <iconPacks:IconPack
+                            <controls:FontIcon
                                 x:Name="CheckGlyph"
                                 HorizontalAlignment="Center"
                                 VerticalAlignment="Center"
@@ -69,8 +69,8 @@
                                 Opacity="0"
                                 RenderTransform="scale(0.65)"
                                 RenderTransformOrigin="50%,50%"
-                                Symbol="{StaticResource CheckBoxCheckedGlyph}">
-                                <iconPacks:IconPack.Transitions>
+                                Glyph="{StaticResource CheckBoxCheckedGlyph}">
+                                <controls:FontIcon.Transitions>
                                     <Transitions>
                                         <DoubleTransition Property="Opacity" Duration="0:0:0.12" />
                                         <TransformOperationsTransition
@@ -78,8 +78,8 @@
                                             Property="RenderTransform"
                                             Duration="0:0:0.15" />
                                     </Transitions>
-                                </iconPacks:IconPack.Transitions>
-                            </iconPacks:IconPack>
+                                </controls:FontIcon.Transitions>
+                            </controls:FontIcon>
                         </Panel>
 
                         <ContentPresenter
@@ -119,10 +119,10 @@
             <Setter Property="Background" Value="{DynamicResource AccentBackgroundBrush}" />
             <Setter Property="BorderBrush" Value="{DynamicResource AccentBackgroundBrush}" />
         </Style>
-        <Style Selector="^:checked /template/ iconPacks|IconPack#CheckGlyph">
+        <Style Selector="^:checked /template/ controls|FontIcon#CheckGlyph">
             <Setter Property="Opacity" Value="1" />
             <Setter Property="RenderTransform" Value="scale(1)" />
-            <Setter Property="Symbol" Value="{StaticResource CheckBoxCheckedGlyph}" />
+            <Setter Property="Glyph" Value="{StaticResource CheckBoxCheckedGlyph}" />
         </Style>
 
         <!-- 选中：悬停 -->
@@ -136,7 +136,7 @@
             <Setter Property="Background" Value="{DynamicResource AccentBackgroundPressedBrush}" />
             <Setter Property="BorderBrush" Value="{DynamicResource AccentBackgroundPressedBrush}" />
         </Style>
-        <Style Selector="^:checked:pressed /template/ iconPacks|IconPack#CheckGlyph">
+        <Style Selector="^:checked:pressed /template/ controls|FontIcon#CheckGlyph">
             <Setter Property="RenderTransform" Value="scale(0.88)" />
         </Style>
 
@@ -145,10 +145,10 @@
             <Setter Property="Background" Value="{DynamicResource AccentBackgroundBrush}" />
             <Setter Property="BorderBrush" Value="{DynamicResource AccentBackgroundBrush}" />
         </Style>
-        <Style Selector="^:indeterminate /template/ iconPacks|IconPack#CheckGlyph">
+        <Style Selector="^:indeterminate /template/ controls|FontIcon#CheckGlyph">
             <Setter Property="Opacity" Value="1" />
             <Setter Property="RenderTransform" Value="scale(1)" />
-            <Setter Property="Symbol" Value="{StaticResource CheckBoxIndeterminateGlyph}" />
+            <Setter Property="Glyph" Value="{StaticResource CheckBoxIndeterminateGlyph}" />
         </Style>
 
         <Style Selector="^:indeterminate:pointerover /template/ Border#NormalRectangle">
@@ -168,7 +168,7 @@
             <Setter Property="Background" Value="{DynamicResource SurfaceControlDisabledBrush}" />
             <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeBrush}" />
         </Style>
-        <Style Selector="^:disabled /template/ iconPacks|IconPack#CheckGlyph">
+        <Style Selector="^:disabled /template/ controls|FontIcon#CheckGlyph">
             <Setter Property="Foreground" Value="{DynamicResource PrimaryDisabledForegroundBrush}" />
         </Style>
     </ControlTheme>
