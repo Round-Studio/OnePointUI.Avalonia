@@ -110,9 +110,11 @@
                                         </Style>
                                     </Grid.Styles>
 
+                                    <!-- 控件比内容高时（在横向面板里被拉伸），轨道在竖直方向居中 -->
                                     <Grid
                                         x:Name="HorizontalTemplate"
                                         MinHeight="{StaticResource SliderHorizontalHeight}"
+                                        VerticalAlignment="Center"
                                         ClipToBounds="False"
                                         ColumnDefinitions="Auto,Auto,*">
                                         <Grid.RowDefinitions>
@@ -121,11 +123,12 @@
                                             <RowDefinition Height="{StaticResource SliderPostContentMargin}" />
                                         </Grid.RowDefinitions>
 
+                                        <!-- 刻度条留在上下留白（各 6）之内，不超出控件边界 -->
                                         <TickBar
                                             Name="TopTickBar"
                                             Grid.ColumnSpan="3"
                                             Height="{StaticResource SliderOutsideTickBarThemeHeight}"
-                                            Margin="0,0,0,4"
+                                            Margin="0,0,0,2"
                                             VerticalAlignment="Bottom"
                                             Placement="Top" />
 
@@ -134,7 +137,7 @@
                                             Grid.Row="2"
                                             Grid.ColumnSpan="3"
                                             Height="{StaticResource SliderOutsideTickBarThemeHeight}"
-                                            Margin="0,4,0,0"
+                                            Margin="0,2,0,0"
                                             VerticalAlignment="Top"
                                             Placement="Bottom" />
 
@@ -144,6 +147,7 @@
                                             Grid.ColumnSpan="3"
                                             Margin="2,0"
                                             ClipToBounds="False"
+                                            IsDirectionReversed="{TemplateBinding IsDirectionReversed}"
                                             Maximum="{TemplateBinding Maximum}"
                                             Minimum="{TemplateBinding Minimum}"
                                             Orientation="Horizontal"
@@ -152,6 +156,7 @@
                                             <Track.DecreaseButton>
                                                 <RepeatButton
                                                     Name="PART_DecreaseButton"
+                                                    Focusable="False"
                                                     HorizontalAlignment="Stretch"
                                                     VerticalAlignment="Stretch"
                                                     Background="{TemplateBinding Foreground}">
@@ -177,6 +182,7 @@
                                             <Track.IncreaseButton>
                                                 <RepeatButton
                                                     Name="PART_IncreaseButton"
+                                                    Focusable="False"
                                                     HorizontalAlignment="Stretch"
                                                     VerticalAlignment="Stretch"
                                                     Background="{TemplateBinding Background}">
@@ -237,9 +243,11 @@
                                             <Setter Property="ReservedSpace" Value="{Binding #PART_Track.Thumb.Bounds}" />
                                         </Style>
                                     </Grid.Styles>
+                                    <!-- 控件比内容宽时，轨道在水平方向居中 -->
                                     <Grid
                                         x:Name="VerticalTemplate"
                                         MinWidth="{StaticResource SliderVerticalWidth}"
+                                        HorizontalAlignment="Center"
                                         ClipToBounds="False"
                                         RowDefinitions="*,Auto,Auto">
                                         <Grid.ColumnDefinitions>
@@ -248,11 +256,12 @@
                                             <ColumnDefinition Width="{StaticResource SliderPostContentMargin}" />
                                         </Grid.ColumnDefinitions>
 
+                                        <!-- 刻度条留在左右留白（各 6）之内，不超出控件边界 -->
                                         <TickBar
                                             Name="LeftTickBar"
                                             Grid.RowSpan="3"
                                             Width="{StaticResource SliderOutsideTickBarThemeHeight}"
-                                            Margin="0,0,4,0"
+                                            Margin="0,0,2,0"
                                             HorizontalAlignment="Right"
                                             Placement="Left" />
 
@@ -261,7 +270,7 @@
                                             Grid.RowSpan="3"
                                             Grid.Column="2"
                                             Width="{StaticResource SliderOutsideTickBarThemeHeight}"
-                                            Margin="4,0,0,0"
+                                            Margin="2,0,0,0"
                                             HorizontalAlignment="Left"
                                             Placement="Right" />
 
@@ -270,6 +279,7 @@
                                             Grid.RowSpan="3"
                                             Grid.Column="1"
                                             Margin="0,2"
+                                            IsDirectionReversed="{TemplateBinding IsDirectionReversed}"
                                             Maximum="{TemplateBinding Maximum}"
                                             Minimum="{TemplateBinding Minimum}"
                                             Orientation="Vertical"
@@ -277,6 +287,7 @@
                                             <Track.DecreaseButton>
                                                 <RepeatButton
                                                     Name="PART_DecreaseButton"
+                                                    Focusable="False"
                                                     HorizontalAlignment="Stretch"
                                                     VerticalAlignment="Stretch"
                                                     Background="{TemplateBinding Foreground}">
@@ -301,6 +312,7 @@
                                             <Track.IncreaseButton>
                                                 <RepeatButton
                                                     Name="PART_IncreaseButton"
+                                                    Focusable="False"
                                                     HorizontalAlignment="Stretch"
                                                     VerticalAlignment="Stretch"
                                                     Background="{TemplateBinding Background}">
@@ -348,6 +360,7 @@
             <Setter Property="Minimum" Value="{TemplateBinding Slider.Minimum}" />
             <Setter Property="Maximum" Value="{TemplateBinding Slider.Maximum}" />
             <Setter Property="IsVisible" Value="False" />
+            <Setter Property="IsDirectionReversed" Value="{TemplateBinding IsDirectionReversed}" />
             <Setter Property="Ticks" Value="{TemplateBinding Ticks}" />
         </Style>
 
