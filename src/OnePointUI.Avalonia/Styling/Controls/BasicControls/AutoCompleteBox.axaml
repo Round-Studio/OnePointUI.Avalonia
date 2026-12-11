@@ -1,48 +1,83 @@
-<Styles xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Design.PreviewWith>
-        <Border Padding="20">
-            <StackPanel Width="240" Spacing="10">
-                <AutoCompleteBox Watermark="搜索..." />
-                <AutoCompleteBox Watermark="禁用" IsEnabled="False" />
-            </StackPanel>
-        </Border>
-    </Design.PreviewWith>
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls;assembly=OnePointUI.Avalonia"
+                    xmlns:helpers="clr-namespace:OnePointUI.Avalonia.Helpers;assembly=OnePointUI.Avalonia">
 
-    <Style Selector="AutoCompleteBox">
+    <!-- 自动补全：文本框 + 带背景模糊的建议列表浮层，淡入淡出 -->
+    <ControlTheme x:Key="{x:Type AutoCompleteBox}" TargetType="AutoCompleteBox">
+        <ControlTheme.Resources>
+            <Thickness x:Key="AutoSuggestListMargin">4</Thickness>
+            <x:Double x:Key="AutoSuggestListMaxHeight">384</x:Double>
+        </ControlTheme.Resources>
+
+        <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
-        <Setter Property="Background" Value="{DynamicResource PrimaryBackgroundBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBorderBrush}" />
+        <Setter Property="Background" Value="{DynamicResource SurfaceControlBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ControlElevationBorderBrush}" />
         <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="6" />
-        <Setter Property="MinHeight" Value="32" />
-        <Setter Property="Padding" Value="10,0" />
+        <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
+        <Setter Property="MinHeight" Value="{DynamicResource TextControlThemeMinHeight}" />
+        <Setter Property="Padding" Value="{DynamicResource TextControlThemePadding}" />
+        <Setter Property="MaxDropDownHeight" Value="{StaticResource AutoSuggestListMaxHeight}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
         <Setter Property="Template">
             <ControlTemplate>
-                <Border Name="PART_RootBorder"
+                <Panel Name="PART_LayoutRoot">
+                    <TextBox
+                        Name="PART_TextBox"
+                        Width="{TemplateBinding Width}"
+                        MinHeight="{TemplateBinding MinHeight}"
+                        Margin="0"
+                        Padding="{TemplateBinding Padding}"
+                        Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
-                        Background="{TemplateBinding Background}"
                         CornerRadius="{TemplateBinding CornerRadius}"
-                        MinHeight="{TemplateBinding MinHeight}">
-                    <TextBox Name="PART_TextBox"
-                             Background="Transparent"
-                             BorderBrush="Transparent"
-                             BorderThickness="0"
-                             Padding="{TemplateBinding Padding}"
-                             Foreground="{TemplateBinding Foreground}"
-                             Watermark="{TemplateBinding Watermark}"
-                             CornerRadius="{TemplateBinding CornerRadius}"
-                             MinHeight="0" />
-                </Border>
+                        DataValidationErrors.Errors="{TemplateBinding (DataValidationErrors.Errors)}"
+                        FontSize="{TemplateBinding FontSize}"
+                        FontWeight="{TemplateBinding FontWeight}"
+                        Foreground="{TemplateBinding Foreground}"
+                        PlaceholderText="{TemplateBinding PlaceholderText}"
+                        UseFloatingPlaceholder="{TemplateBinding UseFloatingPlaceholder}" />
+
+                    <Popup
+                        Name="PART_Popup"
+                        MaxHeight="{TemplateBinding MaxDropDownHeight}"
+                        HorizontalOffset="-12"
+                        helpers:PopupFadeAnimationHelper.IsEnabled="True"
+                        helpers:PopupOverlayHelper.PreferOverlayForBackdrop="True"
+                        IsLightDismissEnabled="True"
+                        PlacementTarget="{TemplateBinding}"
+                        VerticalOffset="0"
+                        WindowManagerAddShadowHint="False">
+                        <controls:AcrylicSurface
+                            Name="PART_SuggestionsContainer"
+                            MinWidth="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}"
+                            Margin="12,4,12,16"
+                            Padding="{StaticResource AutoSuggestListMargin}"
+                            CornerRadius="{DynamicResource OverlayCornerRadius}"
+                            Opacity="0"
+                            ShowElevationShadow="True"
+                            UseVolatileCache="True"
+                            Variant="Flyout">
+                            <controls:AcrylicSurface.Transitions>
+                                <Transitions>
+                                    <DoubleTransition
+                                        Easing="QuadraticEaseOut"
+                                        Property="Opacity"
+                                        Duration="{x:Static helpers:PopupFadeAnimationHelper.FadeDuration}" />
+                                </Transitions>
+                            </controls:AcrylicSurface.Transitions>
+                            <ListBox
+                                Name="PART_SelectingItemsControl"
+                                Background="Transparent"
+                                BorderThickness="0"
+                                ItemTemplate="{TemplateBinding ItemTemplate}" />
+                        </controls:AcrylicSurface>
+                    </Popup>
+                </Panel>
             </ControlTemplate>
         </Setter>
+    </ControlTheme>
 
-        <Style Selector="^:disabled">
-            <Setter Property="Opacity" Value="0.55" />
-        </Style>
-        <Style Selector="^:focus Border#PART_RootBorder">
-            <Setter Property="BorderBrush" Value="{DynamicResource AccentBorderBrush}" />
-        </Style>
-    </Style>
-</Styles>
+</ResourceDictionary>

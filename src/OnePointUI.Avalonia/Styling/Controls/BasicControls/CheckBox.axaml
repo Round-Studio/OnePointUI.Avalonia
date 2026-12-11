@@ -1,110 +1,176 @@
-﻿<Styles xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:onePointControls="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls">
-    <Design.PreviewWith>
-        <Border Padding="20">
-            <!-- Add Controls for Previewer Here -->
-            <StackPanel>
-                <CheckBox>CheckBox 1</CheckBox>
-                <CheckBox IsChecked="True">CheckBox 2</CheckBox>
-                <CheckBox IsEnabled="False">CheckBox 1</CheckBox>
-                <CheckBox IsChecked="True" IsEnabled="False">CheckBox 2</CheckBox>
-            </StackPanel>
-        </Border>
-    </Design.PreviewWith>
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:iconPacks="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls.IconPacks;assembly=OnePointUI.Avalonia">
 
-    <!-- Add Styles Here -->
-    <Style Selector="CheckBox">
+    <Thickness x:Key="CheckBoxBorderThickness">1</Thickness>
+    <x:Double x:Key="CheckBoxSize">20</x:Double>
+    <x:Double x:Key="CheckBoxGlyphSize">12</x:Double>
+    <x:Double x:Key="CheckBoxHeight">32</x:Double>
+    <x:Double x:Key="CheckBoxMinWidth">20</x:Double>
+    <Thickness x:Key="CheckBoxPadding">8,0,0,0</Thickness>
+    <!-- 勾选 / 不确定状态的字形来自 Segoe Fluent Icons 字体 -->
+    <x:String x:Key="CheckBoxCheckedGlyph">&#xE001;</x:String>
+    <x:String x:Key="CheckBoxIndeterminateGlyph">&#xE004;</x:String>
+
+    <ControlTheme x:Key="{x:Type CheckBox}" TargetType="CheckBox">
+        <Setter Property="Background" Value="Transparent" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
+        <Setter Property="Padding" Value="{StaticResource CheckBoxPadding}" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="HorizontalContentAlignment" Value="Left" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="FontSize" Value="13" />
-        <Setter Property="Margin" Value="5" />
-        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
+        <Setter Property="MinWidth" Value="{DynamicResource CheckBoxMinWidth}" />
+        <Setter Property="MinHeight" Value="{DynamicResource CheckBoxHeight}" />
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="FocusAdorner" Value="{StaticResource ControlFocusAdorner}" />
         <Setter Property="Template">
             <ControlTemplate>
-                <Grid>
-                    <Border HorizontalAlignment="Stretch"
-                            VerticalAlignment="Stretch"
-                            Background="#01FFFFFF"
-                            Opacity="0.0001"></Border>
-                    <StackPanel Orientation="Horizontal">
-                        <Border Name="Path_BackgroundBorder"
-                                CornerRadius="{TemplateBinding CornerRadius}"
-                                BorderThickness="1"
-                                BorderBrush="{DynamicResource PrimaryBorderBrush}"
-                                ClipToBounds="True"
-                                Width="24" Height="24"
-                                Margin="0,0">
-                            <Grid>
-                                <Border Name="Path_Background"
-                                        HorizontalAlignment="Stretch"
-                                        VerticalAlignment="Stretch"
-                                        CornerRadius="5"
-                                        Background="{DynamicResource PrimaryBackgroundOverBrush}"
-                                        Opacity="0" />
+                <Border
+                    Name="Root"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}">
+                    <Grid ColumnDefinitions="Auto,*">
+                        <Panel
+                            Grid.Column="0"
+                            Height="{StaticResource CheckBoxHeight}"
+                            VerticalAlignment="Center">
+                            <Border
+                                Name="NormalRectangle"
+                                Width="{StaticResource CheckBoxSize}"
+                                Height="{StaticResource CheckBoxSize}"
+                                Background="{DynamicResource SurfaceControlBrush}"
+                                BorderBrush="{DynamicResource ControlStrongStrokeBrush}"
+                                BorderThickness="{StaticResource CheckBoxBorderThickness}"
+                                CornerRadius="4"
+                                RenderTransform="scale(1)"
+                                RenderTransformOrigin="50%,50%">
+                                <Border.Transitions>
+                                    <Transitions>
+                                        <BrushTransition Property="Background" Duration="0:0:0.12" />
+                                        <BrushTransition Property="BorderBrush" Duration="0:0:0.12" />
+                                        <TransformOperationsTransition
+                                            Easing="{StaticResource FluentDecelerateEasing}"
+                                            Property="RenderTransform"
+                                            Duration="0:0:0.083" />
+                                    </Transitions>
+                                </Border.Transitions>
+                            </Border>
 
-                                <onePointControls:FontIcon Name="Path_Check"
-                                                           IsVisible="{TemplateBinding IsChecked}"
-                                                           Glyph="&#xE73E;"
-                                                           FontSize="16"
-                                                           HorizontalAlignment="Center"
-                                                           VerticalAlignment="Center" />
-                            </Grid>
-                        </Border>
+                            <iconPacks:IconPack
+                                x:Name="CheckGlyph"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center"
+                                FontSize="{StaticResource CheckBoxGlyphSize}"
+                                Foreground="{DynamicResource AccentForegroundBrush}"
+                                Opacity="0"
+                                RenderTransform="scale(0.65)"
+                                RenderTransformOrigin="50%,50%"
+                                Symbol="{StaticResource CheckBoxCheckedGlyph}">
+                                <iconPacks:IconPack.Transitions>
+                                    <Transitions>
+                                        <DoubleTransition Property="Opacity" Duration="0:0:0.12" />
+                                        <TransformOperationsTransition
+                                            Easing="{StaticResource FluentDecelerateEasing}"
+                                            Property="RenderTransform"
+                                            Duration="0:0:0.15" />
+                                    </Transitions>
+                                </iconPacks:IconPack.Transitions>
+                            </iconPacks:IconPack>
+                        </Panel>
 
-                        <ContentPresenter Content="{TemplateBinding Content}"
-                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                          Margin="10,0,0,0"
-                                          FontSize="{TemplateBinding FontSize}"
-                                          Foreground="{TemplateBinding Foreground}" />
-                    </StackPanel>
-                </Grid>
+                        <ContentPresenter
+                            Name="ContentPresenter"
+                            Grid.Column="1"
+                            Margin="{TemplateBinding Padding}"
+                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            TextBlock.Foreground="{TemplateBinding Foreground}" />
+                    </Grid>
+                </Border>
             </ControlTemplate>
         </Setter>
 
-        <Style Selector="^:pointerover Border#Path_Background">
-            <Setter Property="Opacity" Value="0.3" />
-        </Style>
-        <Style Selector="^:pointerover Border#Path_BackgroundBorder">
-            <Setter Property="BorderThickness" Value="1,1,1,2" />
+        <!-- 没有内容时不留文字间距 -->
+        <Style Selector="^ /template/ ContentPresenter#ContentPresenter:empty">
+            <Setter Property="Margin" Value="0" />
         </Style>
 
-        <Style Selector="^:checked Border#Path_Background">
-            <Setter Property="Opacity" Value="0" />
+        <!-- 未选中：悬停 -->
+        <Style Selector="^:pointerover /template/ Border#NormalRectangle">
+            <Setter Property="Background" Value="{DynamicResource SurfaceControlHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryForegroundSecondaryBrush}" />
         </Style>
-        <Style Selector="^:checked Border#Path_BackgroundBorder">
+
+        <!-- 未选中：按下 -->
+        <Style Selector="^:pressed /template/ Border#NormalRectangle">
+            <Setter Property="RenderTransform" Value="scale(0.94)" />
+            <Setter Property="Background" Value="{DynamicResource SurfaceControlPressedBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeBrush}" />
+        </Style>
+
+        <!-- 选中 -->
+        <Style Selector="^:checked /template/ Border#NormalRectangle">
             <Setter Property="Background" Value="{DynamicResource AccentBackgroundBrush}" />
-            <Setter Property="BorderBrush" Value="{DynamicResource AccentBorderBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBackgroundBrush}" />
         </Style>
-        <Style Selector="^:checked onePointControls|FontIcon#Path_Check">
-            <Setter Property="Foreground" Value="{DynamicResource AccentForegroundBrush}" />
-        </Style>
-        <Style Selector="^:checked Grid#Path_Check">
-            <Setter Property="IsVisible" Value="True" />
-        </Style>
-
-        <Style Selector="^:pressed Border#Path_Background">
-            <Setter Property="Opacity" Value="0.7" />
-        </Style>
-        <Style Selector="^:pressed Border#Path_BackgroundBorder">
-            <Setter Property="BorderThickness" Value="1" />
+        <Style Selector="^:checked /template/ iconPacks|IconPack#CheckGlyph">
+            <Setter Property="Opacity" Value="1" />
+            <Setter Property="RenderTransform" Value="scale(1)" />
+            <Setter Property="Symbol" Value="{StaticResource CheckBoxCheckedGlyph}" />
         </Style>
 
-        <Style Selector="^:disabled Border#Path_Background">
-            <Setter Property="Opacity" Value="0" />
+        <!-- 选中：悬停 -->
+        <Style Selector="^:checked:pointerover /template/ Border#NormalRectangle">
+            <Setter Property="Background" Value="{DynamicResource AccentBackgroundHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBackgroundHoverBrush}" />
         </Style>
-        <Style Selector="^:disabled Border#Path_BackgroundBorder">
-            <Setter Property="Background" Value="{DynamicResource PrimaryDisabledForegroundBrush}" />
-        </Style>
-    </Style>
 
-    <Style Selector="Border#Path_BackgroundBorder">
-        <Setter Property="Transitions">
-            <Transitions>
-                <ThicknessTransition Property="BorderThickness" Duration="0:0:0.18" Easing="QuinticEaseOut" />
-            </Transitions>
-        </Setter>
-    </Style>
-</Styles>
+        <!-- 选中：按下 -->
+        <Style Selector="^:checked:pressed /template/ Border#NormalRectangle">
+            <Setter Property="Background" Value="{DynamicResource AccentBackgroundPressedBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBackgroundPressedBrush}" />
+        </Style>
+        <Style Selector="^:checked:pressed /template/ iconPacks|IconPack#CheckGlyph">
+            <Setter Property="RenderTransform" Value="scale(0.88)" />
+        </Style>
+
+        <!-- 不确定 -->
+        <Style Selector="^:indeterminate /template/ Border#NormalRectangle">
+            <Setter Property="Background" Value="{DynamicResource AccentBackgroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBackgroundBrush}" />
+        </Style>
+        <Style Selector="^:indeterminate /template/ iconPacks|IconPack#CheckGlyph">
+            <Setter Property="Opacity" Value="1" />
+            <Setter Property="RenderTransform" Value="scale(1)" />
+            <Setter Property="Symbol" Value="{StaticResource CheckBoxIndeterminateGlyph}" />
+        </Style>
+
+        <Style Selector="^:indeterminate:pointerover /template/ Border#NormalRectangle">
+            <Setter Property="Background" Value="{DynamicResource AccentBackgroundHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBackgroundHoverBrush}" />
+        </Style>
+        <Style Selector="^:indeterminate:pressed /template/ Border#NormalRectangle">
+            <Setter Property="Background" Value="{DynamicResource AccentBackgroundPressedBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBackgroundPressedBrush}" />
+        </Style>
+
+        <!-- 禁用 -->
+        <Style Selector="^:disabled">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryDisabledForegroundBrush}" />
+        </Style>
+        <Style Selector="^:disabled /template/ Border#NormalRectangle">
+            <Setter Property="Background" Value="{DynamicResource SurfaceControlDisabledBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeBrush}" />
+        </Style>
+        <Style Selector="^:disabled /template/ iconPacks|IconPack#CheckGlyph">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryDisabledForegroundBrush}" />
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

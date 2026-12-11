@@ -115,7 +115,13 @@
             <Setter Property="Opacity" Value="0.25" />
         </Style>
 
+        <!-- 这里的 Button 只借用了它的点击行为：外观全部由 SettingCard 自己绘制，
+             所以把默认按钮主题带来的内边距、最小尺寸和对齐方式都还原掉 -->
         <Style Selector="^ /template/ Button#PATH_Button">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="MinWidth" Value="0" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
             <Setter Property="Template">
                 <ControlTemplate>
                     <ContentControl Content="{TemplateBinding Content}"
@@ -221,7 +227,13 @@
             <Setter Property="Opacity" Value="0.1" />
         </Style>
 
+        <!-- 这里的 Button 只借用了它的点击行为：外观全部由 SettingCard 自己绘制，
+             所以把默认按钮主题带来的内边距、最小尺寸和对齐方式都还原掉 -->
         <Style Selector="^ /template/ Button#PATH_Button">
+            <Setter Property="Padding" Value="0" />
+            <Setter Property="MinWidth" Value="0" />
+            <Setter Property="MinHeight" Value="0" />
+            <Setter Property="HorizontalAlignment" Value="Stretch" />
             <Setter Property="Template">
                 <ControlTemplate>
                     <ContentControl Content="{TemplateBinding Content}"

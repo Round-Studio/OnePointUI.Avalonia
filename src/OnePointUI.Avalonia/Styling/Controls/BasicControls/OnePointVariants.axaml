@@ -1,0 +1,314 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+    <!--
+      OnePoint 自有的类名变体。
+      这些类名没有现成的 ControlTheme 与之对应，所以保留 OnePoint 的类名，
+      外观则复用同目录下各控件样式里的 ControlTheme。
+    -->
+    <Styles.Resources>
+        <ResourceDictionary>
+            <!-- 带数值的滑块：在横向滑块左侧显示当前值 -->
+            <ControlTheme x:Key="SliderNumber" BasedOn="{StaticResource {x:Type Slider}}" TargetType="Slider">
+                <Setter Property="Template">
+                    <ControlTemplate>
+                        <DataValidationErrors>
+                            <Grid ColumnDefinitions="Auto,*">
+                                <TextBlock
+                                    Grid.Column="0"
+                                    MinWidth="32"
+                                    Margin="0,0,8,0"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    Foreground="{DynamicResource PrimaryForegroundSecondaryBrush}"
+                                    Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, StringFormat={}{0:0}}" />
+                                <Border
+                                    Grid.Column="1"
+                                    BorderBrush="{TemplateBinding BorderBrush}"
+                                    BorderThickness="{TemplateBinding BorderThickness}"
+                                    ClipToBounds="False"
+                                    CornerRadius="{StaticResource SliderTrackCornerRadius}">
+                                    <Grid
+                                        Name="grid"
+                                        Margin="{TemplateBinding Padding}"
+                                        ClipToBounds="False"
+                                        RowDefinitions="Auto,*">
+                                        <Grid
+                                            x:Name="SliderContainer"
+                                            Grid.Row="1"
+                                            Background="Transparent"
+                                            ClipToBounds="False">
+                                            <Grid.Styles>
+                                                <Style Selector="TickBar">
+                                                    <Setter Property="ReservedSpace" Value="{Binding #PART_Track.Thumb.Bounds}" />
+                                                </Style>
+                                            </Grid.Styles>
+
+                                            <Grid
+                                                x:Name="HorizontalTemplate"
+                                                MinHeight="{StaticResource SliderHorizontalHeight}"
+                                                ClipToBounds="False"
+                                                ColumnDefinitions="Auto,Auto,*">
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="{StaticResource SliderPreContentMargin}" />
+                                                    <RowDefinition Height="Auto" />
+                                                    <RowDefinition Height="{StaticResource SliderPostContentMargin}" />
+                                                </Grid.RowDefinitions>
+
+                                                <TickBar
+                                                    Name="TopTickBar"
+                                                    Grid.ColumnSpan="3"
+                                                    Height="{StaticResource SliderOutsideTickBarThemeHeight}"
+                                                    Margin="0,0,0,4"
+                                                    VerticalAlignment="Bottom"
+                                                    Placement="Top" />
+
+                                                <TickBar
+                                                    Name="BottomTickBar"
+                                                    Grid.Row="2"
+                                                    Grid.ColumnSpan="3"
+                                                    Height="{StaticResource SliderOutsideTickBarThemeHeight}"
+                                                    Margin="0,4,0,0"
+                                                    VerticalAlignment="Top"
+                                                    Placement="Bottom" />
+
+                                                <Track
+                                                    Name="PART_Track"
+                                                    Grid.Row="1"
+                                                    Grid.ColumnSpan="3"
+                                                    Margin="2,0"
+                                                    ClipToBounds="False"
+                                                    Maximum="{TemplateBinding Maximum}"
+                                                    Minimum="{TemplateBinding Minimum}"
+                                                    Orientation="Horizontal"
+                                                    Value="{TemplateBinding Value, Mode=TwoWay}">
+                                                    <Track.DecreaseButton>
+                                                        <RepeatButton
+                                                            Name="PART_DecreaseButton"
+                                                            HorizontalAlignment="Stretch"
+                                                            VerticalAlignment="Stretch"
+                                                            Background="{TemplateBinding Foreground}">
+                                                            <RepeatButton.Template>
+                                                                <ControlTemplate>
+                                                                    <Grid>
+                                                                        <Border
+                                                                            Name="FocusTarget"
+                                                                            Margin="0,-10"
+                                                                            Background="Transparent" />
+                                                                        <Border
+                                                                            Name="TrackBackground"
+                                                                            Height="{StaticResource SliderTrackThemeHeight}"
+                                                                            VerticalAlignment="Center"
+                                                                            Background="{TemplateBinding Background}"
+                                                                            CornerRadius="{StaticResource SliderTrackCornerRadius}" />
+                                                                    </Grid>
+                                                                </ControlTemplate>
+                                                            </RepeatButton.Template>
+                                                        </RepeatButton>
+                                                    </Track.DecreaseButton>
+                                                    <Track.IncreaseButton>
+                                                        <RepeatButton
+                                                            Name="PART_IncreaseButton"
+                                                            HorizontalAlignment="Stretch"
+                                                            VerticalAlignment="Stretch"
+                                                            Background="{TemplateBinding Background}">
+                                                            <RepeatButton.Template>
+                                                                <ControlTemplate>
+                                                                    <Grid>
+                                                                        <Border
+                                                                            Name="FocusTarget"
+                                                                            Margin="0,-10"
+                                                                            Background="Transparent" />
+                                                                        <Border
+                                                                            Name="TrackBackground"
+                                                                            Height="{StaticResource SliderTrackThemeHeight}"
+                                                                            VerticalAlignment="Center"
+                                                                            Background="{TemplateBinding Background}"
+                                                                            CornerRadius="{StaticResource SliderTrackCornerRadius}" />
+                                                                    </Grid>
+                                                                </ControlTemplate>
+                                                            </RepeatButton.Template>
+                                                        </RepeatButton>
+                                                    </Track.IncreaseButton>
+                                                    <Thumb
+                                                        Name="thumb"
+                                                        Width="{StaticResource SliderHorizontalThumbWidth}"
+                                                        Height="{StaticResource SliderHorizontalThumbHeight}"
+                                                        Margin="0"
+                                                        Padding="0"
+                                                        DataContext="{TemplateBinding Value}"
+                                                        Theme="{StaticResource SliderThumbStyle}" />
+                                                </Track>
+                                            </Grid>
+                                        </Grid>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </DataValidationErrors>
+                    </ControlTemplate>
+                </Setter>
+            </ControlTheme>
+
+            <!-- 竖排的单选按钮：文字在上，圆点在下 -->
+            <ControlTheme x:Key="RadioButtonVertical" BasedOn="{StaticResource {x:Type RadioButton}}" TargetType="RadioButton">
+                <Setter Property="Padding" Value="0,0,0,6" />
+                <Setter Property="HorizontalAlignment" Value="Center" />
+                <Setter Property="HorizontalContentAlignment" Value="Center" />
+                <Setter Property="Template">
+                    <ControlTemplate>
+                        <Border
+                            Name="Root"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}">
+                            <Grid RowDefinitions="Auto,20">
+                                <ContentPresenter
+                                    Name="ContentPresenter"
+                                    Grid.Row="0"
+                                    Margin="{TemplateBinding Padding}"
+                                    HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    Content="{TemplateBinding Content}"
+                                    ContentTemplate="{TemplateBinding ContentTemplate}"
+                                    TextBlock.Foreground="{TemplateBinding Foreground}" />
+                                <Grid
+                                    Grid.Row="1"
+                                    Width="20"
+                                    Height="20"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center">
+                                    <Ellipse
+                                        Name="OuterEllipse"
+                                        Width="20"
+                                        Height="20"
+                                        Fill="{DynamicResource SurfaceControlBrush}"
+                                        Stroke="{DynamicResource ControlStrongStrokeBrush}"
+                                        StrokeThickness="{StaticResource RadioButtonBorderThemeThickness}">
+                                        <Ellipse.Transitions>
+                                            <Transitions>
+                                                <DoubleTransition Property="Opacity" Duration="0:0:0.12" />
+                                                <BrushTransition Property="Fill" Duration="0:0:0.12" />
+                                                <BrushTransition Property="Stroke" Duration="0:0:0.12" />
+                                            </Transitions>
+                                        </Ellipse.Transitions>
+                                    </Ellipse>
+                                    <Ellipse
+                                        Name="CheckOuterEllipse"
+                                        Width="20"
+                                        Height="20"
+                                        Fill="{DynamicResource AccentBackgroundBrush}"
+                                        Opacity="0"
+                                        Stroke="{DynamicResource AccentBackgroundBrush}"
+                                        StrokeThickness="{StaticResource RadioButtonBorderThemeThickness}">
+                                        <Ellipse.Transitions>
+                                            <Transitions>
+                                                <DoubleTransition Property="Opacity" Duration="0:0:0.12" />
+                                                <BrushTransition Property="Fill" Duration="0:0:0.12" />
+                                            </Transitions>
+                                        </Ellipse.Transitions>
+                                    </Ellipse>
+                                    <Ellipse
+                                        Name="CheckGlyph"
+                                        Width="8"
+                                        Height="8"
+                                        Fill="{DynamicResource AccentForegroundBrush}"
+                                        Opacity="0"
+                                        RenderTransform="scale(0.5)"
+                                        RenderTransformOrigin="50%,50%">
+                                        <Ellipse.Transitions>
+                                            <Transitions>
+                                                <DoubleTransition Property="Opacity" Duration="0:0:0.12" />
+                                                <TransformOperationsTransition
+                                                    Easing="{StaticResource FluentDecelerateEasing}"
+                                                    Property="RenderTransform"
+                                                    Duration="0:0:0.167" />
+                                            </Transitions>
+                                        </Ellipse.Transitions>
+                                    </Ellipse>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </ControlTemplate>
+                </Setter>
+            </ControlTheme>
+        </ResourceDictionary>
+    </Styles.Resources>
+
+    <!-- 按钮类名变体 -->
+    <!-- 强调色填充 -->
+    <Style Selector="Button.Accent">
+        <Setter Property="Theme" Value="{StaticResource AccentButton}" />
+    </Style>
+
+    <!-- 淡主题色底 -->
+    <Style Selector="Button.Subtle">
+        <Setter Property="Theme" Value="{StaticResource AccentButton}" />
+        <Setter Property="Background" Value="{DynamicResource AccentSubtleBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+    </Style>
+
+    <!-- 无边框。
+         OnePoint 自己的控件模板里有大量小尺寸的无边框图标按钮（18~28 宽），
+         所以这里不沿用 TransparentBg 的 32 最小宽度。 -->
+    <Style Selector="Button.NoBorder">
+        <Setter Property="Theme" Value="{StaticResource TransparentBg}" />
+        <Setter Property="MinWidth" Value="0" />
+    </Style>
+
+    <!-- 无边框 + 主题色文字 -->
+    <Style Selector="Button.NoBorderAccent">
+        <Setter Property="Theme" Value="{StaticResource TransparentBg}" />
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="Foreground" Value="{DynamicResource AccentBackgroundBrush}" />
+    </Style>
+
+    <!-- 折叠头部用的切换按钮 -->
+    <Style Selector="ToggleButton.Expander">
+        <Setter Property="Theme" Value="{StaticResource TransparentToggleButton}" />
+        <Setter Property="MinWidth" Value="0" />
+        <Setter Property="Padding" Value="0" />
+    </Style>
+
+    <!-- 分段选择器 -->
+    <Style Selector="ListBox.Segmented">
+        <Setter Property="Padding" Value="2" />
+        <Setter Property="Background" Value="{DynamicResource SurfaceControlBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Disabled" />
+        <Setter Property="ItemsPanel">
+            <ItemsPanelTemplate>
+                <StackPanel Orientation="Horizontal" Spacing="2" />
+            </ItemsPanelTemplate>
+        </Setter>
+    </Style>
+
+    <Style Selector="ListBox.Segmented > ListBoxItem">
+        <Setter Property="MinHeight" Value="26" />
+        <Setter Property="MinWidth" Value="48" />
+        <Setter Property="Padding" Value="12,0" />
+        <Setter Property="Margin" Value="0" />
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="FontSize" Value="12" />
+    </Style>
+
+    <!-- 带数值的滑块 -->
+    <Style Selector="Slider.Number">
+        <Setter Property="Theme" Value="{StaticResource SliderNumber}" />
+    </Style>
+
+    <!-- 竖排的单选按钮 -->
+    <Style Selector="RadioButton.Vertical">
+        <Setter Property="Theme" Value="{StaticResource RadioButtonVertical}" />
+    </Style>
+
+    <!-- 覆盖层需要可命中，弹层外的点击才能被拦截 -->
+    <Style Selector="OverlayLayer">
+        <Setter Property="IsHitTestVisible" Value="True" />
+    </Style>
+
+</Styles>

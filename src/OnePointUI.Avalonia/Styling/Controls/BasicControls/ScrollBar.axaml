@@ -1,57 +1,60 @@
-﻿<Styles xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        x:ClassModifier="internal">
-    <Design.PreviewWith>
-        <Border Padding="20">
-            <StackPanel Orientation="Horizontal" Spacing="20">
-                <StackPanel Spacing="20">
-                    <ScrollBar Orientation="Horizontal" AllowAutoHide="False" VerticalAlignment="Center" Width="100" />
-                    <ScrollBar Orientation="Horizontal" AllowAutoHide="False" VerticalAlignment="Center" Width="100"
-                               IsEnabled="False" />
-                    <ScrollBar Orientation="Horizontal" AllowAutoHide="True" VerticalAlignment="Center" Width="100" />
-                    <ScrollBar Orientation="Horizontal" AllowAutoHide="True" VerticalAlignment="Center" Width="100"
-                               IsEnabled="False" />
-                </StackPanel>
-                <ScrollBar Orientation="Vertical" AllowAutoHide="False" HorizontalAlignment="Center" Height="100" />
-                <ScrollBar Orientation="Vertical" AllowAutoHide="False" HorizontalAlignment="Center" Height="100"
-                           IsEnabled="False" />
-                <ScrollBar Orientation="Vertical" AllowAutoHide="True" HorizontalAlignment="Center" Height="100" />
-                <ScrollBar Orientation="Vertical" AllowAutoHide="True" HorizontalAlignment="Center" Height="100"
-                           IsEnabled="False" />
-            </StackPanel>
-        </Border>
-    </Design.PreviewWith>
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:helpers="clr-namespace:OnePointUI.Avalonia.Helpers;assembly=OnePointUI.Avalonia"
+                    xmlns:iconPacks="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls.IconPacks;assembly=OnePointUI.Avalonia">
 
-    <Style Selector="Thumb.scrollbar">
-        <Setter Property="Background" Value="{DynamicResource PrimaryBorderHoverBrush}" />
-        <Setter Property="CornerRadius" Value="4" />
+    <x:Double x:Key="ScrollBarThumbOffset">2</x:Double>
+    <x:Double x:Key="ScrollBarSize">12</x:Double>
+
+    <x:Double x:Key="ScrollBarVerticalThumbMinHeight">32</x:Double>
+    <x:Double x:Key="ScrollBarVerticalThumbMinWidth">12</x:Double>
+    <x:Double x:Key="ScrollBarHorizontalThumbMinWidth">32</x:Double>
+    <x:Double x:Key="ScrollBarHorizontalThumbMinHeight">12</x:Double>
+    <x:Double x:Key="ScrollBarThumbStrokeThickness">3</x:Double>
+    <x:Double x:Key="ScrollBarButtonArrowIconFontSize">8</x:Double>
+
+    <!-- 滚动条滑块：静止时收窄成细条，展开时恢复 -->
+    <ControlTheme x:Key="ScrollBarThumb" TargetType="Thumb">
+        <Setter Property="Background" Value="{DynamicResource ControlStrongStrokeBrush}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
         <Setter Property="Template">
             <ControlTemplate>
-                <Border Background="{TemplateBinding Background}"
-                        CornerRadius="{TemplateBinding CornerRadius}" />
+                <Rectangle
+                    Name="ThumbVisual"
+                    Fill="{TemplateBinding Background}"
+                    Opacity="0.48"
+                    RadiusX="5"
+                    RadiusY="5"
+                    Stroke="{TemplateBinding BorderBrush}"
+                    StrokeThickness="{StaticResource ScrollBarThumbStrokeThickness}">
+                    <Rectangle.Transitions>
+                        <Transitions>
+                            <DoubleTransition Property="Opacity" Duration="0:0:0.12" />
+                        </Transitions>
+                    </Rectangle.Transitions>
+                </Rectangle>
             </ControlTemplate>
         </Setter>
         <Setter Property="Transitions">
             <Transitions>
                 <CornerRadiusTransition Property="CornerRadius" Duration="0:0:0.1" />
-                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.1" />
+                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.12" />
             </Transitions>
         </Setter>
-    </Style>
 
-    <Style Selector="Thumb.scrollbar:pointerover">
-        <Setter Property="Background" Value="{DynamicResource PrimaryBorderHoverBrush}" />
-    </Style>
+        <Style Selector="^:pointerover /template/ Rectangle#ThumbVisual">
+            <Setter Property="Opacity" Value="0.78" />
+        </Style>
+        <Style Selector="^:pressed /template/ Rectangle#ThumbVisual">
+            <Setter Property="Opacity" Value="0.96" />
+        </Style>
+        <Style Selector="^:disabled /template/ Rectangle#ThumbVisual">
+            <Setter Property="Opacity" Value="0.25" />
+        </Style>
+    </ControlTheme>
 
-    <Style Selector="Thumb.scrollbar:pressed">
-        <Setter Property="Background" Value="{DynamicResource PrimaryBorderHoverBrush}" />
-    </Style>
-
-    <Style Selector="Thumb.scrollbar:disabled">
-        <Setter Property="Background" Value="{DynamicResource PrimaryBorderHoverBrush}" />
-    </Style>
-
-    <Style Selector="RepeatButton.scrollbar-page">
+    <!-- 轨道空白处：点击翻页 -->
+    <ControlTheme x:Key="ScrollBarPageButton" TargetType="RepeatButton">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="VerticalAlignment" Value="Stretch" />
         <Setter Property="HorizontalAlignment" Value="Stretch" />
@@ -61,202 +64,279 @@
                 <Border Background="{TemplateBinding Background}" />
             </ControlTemplate>
         </Setter>
-    </Style>
+    </ControlTheme>
 
-    <Style Selector="RepeatButton.scrollbar-line">
-        <Setter Property="Opacity" Value="0" />
-        <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundSecondaryBrush}" />
+    <!-- 两端的箭头按钮：按下时字形缩小 -->
+    <ControlTheme x:Key="ScrollBarLineButton" TargetType="RepeatButton">
         <Setter Property="Template">
             <ControlTemplate>
-                <ContentPresenter x:Name="PART_ContentPresenter"
-                                  Background="{DynamicResource BackgroundSecondaryBrush}"
-                                  BorderBrush="{DynamicResource PrimaryBorderBrush}"
-                                  BorderThickness="0"
-                                  Content="{TemplateBinding Content}" />
+                <Border
+                    x:Name="Root"
+                    Background="Transparent"
+                    CornerRadius="{DynamicResource ControlCornerRadius}">
+                    <iconPacks:IconPack
+                        Name="ArrowGlyph"
+                        Padding="0"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        FontSize="{StaticResource ScrollBarButtonArrowIconFontSize}"
+                        Foreground="{DynamicResource PrimaryForegroundTertiaryBrush}"
+                        RenderTransform="none"
+                        RenderTransformOrigin="50%,50%"
+                        Symbol="{TemplateBinding Content}">
+                        <iconPacks:IconPack.Transitions>
+                            <Transitions>
+                                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.05" />
+                                <BrushTransition Property="Foreground" Duration="0:0:0.1" />
+                            </Transitions>
+                        </iconPacks:IconPack.Transitions>
+                    </iconPacks:IconPack>
+                </Border>
             </ControlTemplate>
         </Setter>
+        <Setter Property="RenderTransform" Value="scale(1)" />
         <Setter Property="Transitions">
             <Transitions>
                 <DoubleTransition Property="Opacity" Duration="0:0:0.1" />
+                <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.05" />
             </Transitions>
         </Setter>
-    </Style>
 
-    <Style Selector="RepeatButton.scrollbar-line:pointerover">
-        <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
-    </Style>
+        <Style Selector="^:pointerover /template/ iconPacks|IconPack#ArrowGlyph">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
+        </Style>
+        <Style Selector="^:pressed /template/ iconPacks|IconPack#ArrowGlyph">
+            <Setter Property="RenderTransform" Value="scale(0.875)" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundSecondaryBrush}" />
+        </Style>
+        <Style Selector="^:disabled /template/ iconPacks|IconPack#ArrowGlyph">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryDisabledForegroundBrush}" />
+        </Style>
+    </ControlTheme>
 
-    <Style Selector="RepeatButton.scrollbar-line:pointerover /template/ ContentPresenter">
-        <Setter Property="Background" Value="{DynamicResource BackgroundHoverBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBorderHoverBrush}" />
-    </Style>
-
-    <Style Selector="RepeatButton.scrollbar-line:pressed">
-        <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
-    </Style>
-
-    <Style Selector="RepeatButton.scrollbar-line:pressed /template/ ContentPresenter">
-        <Setter Property="Background" Value="{DynamicResource PrimaryBorderHoverBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBorderPressedBrush}" />
-    </Style>
-
-    <Style Selector="RepeatButton.scrollbar-line:disabled">
-        <Setter Property="Foreground" Value="{DynamicResource PrimaryBorderHoverBrush}" />
-    </Style>
-
-    <Style Selector="RepeatButton.scrollbar-line:disabled /template/ ContentPresenter">
-        <Setter Property="Background" Value="{DynamicResource PrimaryBorderHoverBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryDisabledBorderBrush}" />
-    </Style>
-
-    <Style Selector="ScrollBar">
-        <Setter Property="MinWidth" Value="8" />
-        <Setter Property="MinHeight" Value="8" />
+    <!-- 滚动条：默认自动隐藏，指针悬停容器时展开（由 ScrollBarAutoHideHelper 控制） -->
+    <ControlTheme x:Key="{x:Type ScrollBar}" TargetType="ScrollBar">
+        <Setter Property="helpers:ScrollBarAutoHideHelper.IsEnabled" Value="True" />
+        <Setter Property="MinWidth" Value="{StaticResource ScrollBarSize}" />
+        <Setter Property="MinHeight" Value="{StaticResource ScrollBarSize}" />
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
         <Setter Property="BorderBrush" Value="Transparent" />
-    </Style>
+        <Setter Property="CornerRadius" Value="6" />
 
-    <Style Selector="ScrollBar:vertical">
-        <Setter Property="Width" Value="8" />
-        <Setter Property="Template">
-            <ControlTemplate>
-                <Grid x:Name="Root">
-                    <Border x:Name="VerticalRoot"
+        <!-- 竖向 -->
+        <Style Selector="^:vertical">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Grid x:Name="Root" Background="Transparent">
+                        <Border
+                            Name="VerticalRoot"
                             Background="{TemplateBinding Background}"
-                            Width="8"
-                            CornerRadius="4"
                             BorderBrush="{TemplateBinding BorderBrush}">
-                        <Grid RowDefinitions="Auto,*,Auto">
-                            <Rectangle x:Name="TrackRect"
-                                       Fill="Transparent"
-                                       Stroke="Transparent"
-                                       StrokeThickness="0"
-                                       Opacity="0"
-                                       Grid.RowSpan="3" />
+                            <Grid RowDefinitions="Auto,*,Auto">
+                                <Rectangle
+                                    Name="TrackRect"
+                                    Grid.RowSpan="3"
+                                    Margin="0"
+                                    Fill="{DynamicResource SurfaceSubtleHoverBrush}"
+                                    Opacity="0"
+                                    RadiusX="6"
+                                    RadiusY="6">
+                                    <Rectangle.Transitions>
+                                        <Transitions>
+                                            <DoubleTransition Property="Opacity" Duration="0:0:0.12" />
+                                        </Transitions>
+                                    </Rectangle.Transitions>
+                                </Rectangle>
 
-                            <RepeatButton Name="PART_LineUpButton"
-                                          Classes="scrollbar-line"
-                                          Grid.Row="0"
-                                          Focusable="False" />
+                                <RepeatButton
+                                    Name="PART_LineUpButton"
+                                    Grid.Row="0"
+                                    Width="{StaticResource ScrollBarSize}"
+                                    Height="{StaticResource ScrollBarSize}"
+                                    HorizontalAlignment="Center"
+                                    Content="&#xEDDB;"
+                                    Focusable="False"
+                                    Interval="50"
+                                    Opacity="0"
+                                    Theme="{StaticResource ScrollBarLineButton}" />
 
-                            <Track Grid.Row="1"
-                                   Minimum="{TemplateBinding Minimum}"
-                                   Maximum="{TemplateBinding Maximum}"
-                                   Value="{TemplateBinding Value, Mode=TwoWay}"
-                                   ViewportSize="{TemplateBinding ViewportSize}"
-                                   Orientation="{TemplateBinding Orientation}"
-                                   IsDirectionReversed="True">
-                                <Track.DecreaseButton>
-                                    <RepeatButton Name="PART_PageUpButton"
-                                                  Classes="scrollbar-page"
-                                                  Focusable="False" />
-                                </Track.DecreaseButton>
-                                <Track.IncreaseButton>
-                                    <RepeatButton Name="PART_PageDownButton"
-                                                  Classes="scrollbar-page"
-                                                  Focusable="False" />
-                                </Track.IncreaseButton>
-                                <Thumb Classes="scrollbar"
-                                       Width="8"
-                                       MinHeight="20"
-                                       RenderTransformOrigin="100%,50%" />
-                            </Track>
+                                <Track
+                                    Grid.Row="1"
+                                    IsDirectionReversed="True"
+                                    Maximum="{TemplateBinding Maximum}"
+                                    Minimum="{TemplateBinding Minimum}"
+                                    Orientation="{TemplateBinding Orientation}"
+                                    ViewportSize="{TemplateBinding ViewportSize}"
+                                    Value="{TemplateBinding Value, Mode=TwoWay}">
+                                    <Track.DecreaseButton>
+                                        <RepeatButton
+                                            Name="PART_PageUpButton"
+                                            Classes="largeChange"
+                                            Focusable="False"
+                                            Opacity="0"
+                                            Theme="{StaticResource ScrollBarPageButton}" />
+                                    </Track.DecreaseButton>
+                                    <Track.IncreaseButton>
+                                        <RepeatButton
+                                            Name="PART_PageDownButton"
+                                            Classes="largeChange"
+                                            Focusable="False"
+                                            Opacity="0"
+                                            Theme="{StaticResource ScrollBarPageButton}" />
+                                    </Track.IncreaseButton>
+                                    <Thumb
+                                        MinWidth="{StaticResource ScrollBarVerticalThumbMinWidth}"
+                                        MinHeight="{StaticResource ScrollBarVerticalThumbMinHeight}"
+                                        CornerRadius="{TemplateBinding CornerRadius}"
+                                        Opacity="1"
+                                        RenderTransformOrigin="50%,50%"
+                                        Theme="{StaticResource ScrollBarThumb}" />
+                                </Track>
 
-                            <RepeatButton Name="PART_LineDownButton"
-                                          Classes="scrollbar-line"
-                                          Grid.Row="2"
-                                          Focusable="False" />
-                        </Grid>
-                    </Border>
-                </Grid>
-            </ControlTemplate>
-        </Setter>
+                                <RepeatButton
+                                    Name="PART_LineDownButton"
+                                    Grid.Row="2"
+                                    Width="{StaticResource ScrollBarSize}"
+                                    Height="{StaticResource ScrollBarSize}"
+                                    HorizontalAlignment="Center"
+                                    Content="&#xEDDC;"
+                                    Focusable="False"
+                                    Interval="50"
+                                    Opacity="0"
+                                    Theme="{StaticResource ScrollBarLineButton}" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </ControlTemplate>
+            </Setter>
 
-        <Style Selector="^ /template/ Thumb">
-            <Setter Property="RenderTransform" Value="scaleX(0.5)" />
+            <Style Selector="^ /template/ Thumb">
+                <Setter Property="RenderTransform" Value="{DynamicResource VerticalSmallScrollThumbScaleTransform}" />
+            </Style>
         </Style>
-    </Style>
 
-    <Style Selector="ScrollBar:horizontal">
-        <Setter Property="Height" Value="8" />
-        <Setter Property="Template">
-            <ControlTemplate>
-                <Grid x:Name="Root">
-                    <Border x:Name="HorizontalRoot"
+        <!-- 横向 -->
+        <Style Selector="^:horizontal">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Grid x:Name="Root" Background="Transparent">
+                        <Border
+                            Name="VerticalRoot"
                             Background="{TemplateBinding Background}"
-                            Height="8"
-                            CornerRadius="4"
                             BorderBrush="{TemplateBinding BorderBrush}">
-                        <Grid ColumnDefinitions="Auto,*,Auto">
-                            <Rectangle x:Name="TrackRect"
-                                       Fill="Transparent"
-                                       Stroke="Transparent"
-                                       StrokeThickness="0"
-                                       Opacity="0"
-                                       Grid.ColumnSpan="3" />
+                            <Grid ColumnDefinitions="Auto,*,Auto">
+                                <Rectangle
+                                    Name="TrackRect"
+                                    Grid.ColumnSpan="3"
+                                    Margin="0"
+                                    Fill="{DynamicResource SurfaceSubtleHoverBrush}"
+                                    Opacity="0"
+                                    RadiusX="6"
+                                    RadiusY="6">
+                                    <Rectangle.Transitions>
+                                        <Transitions>
+                                            <DoubleTransition Property="Opacity" Duration="0:0:0.12" />
+                                        </Transitions>
+                                    </Rectangle.Transitions>
+                                </Rectangle>
 
-                            <RepeatButton Name="PART_LineUpButton"
-                                          Classes="scrollbar-line"
-                                          Grid.Column="0"
-                                          Focusable="False" />
+                                <RepeatButton
+                                    Name="PART_LineUpButton"
+                                    Grid.Column="0"
+                                    Width="{StaticResource ScrollBarSize}"
+                                    Height="{StaticResource ScrollBarSize}"
+                                    HorizontalAlignment="Center"
+                                    Content="&#xEDD9;"
+                                    Focusable="False"
+                                    Interval="50"
+                                    Opacity="0"
+                                    Theme="{StaticResource ScrollBarLineButton}" />
 
-                            <Track Grid.Column="1"
-                                   Minimum="{TemplateBinding Minimum}"
-                                   Maximum="{TemplateBinding Maximum}"
-                                   Value="{TemplateBinding Value, Mode=TwoWay}"
-                                   ViewportSize="{TemplateBinding ViewportSize}"
-                                   Orientation="{TemplateBinding Orientation}">
-                                <Track.DecreaseButton>
-                                    <RepeatButton Name="PART_PageUpButton"
-                                                  Classes="scrollbar-page"
-                                                  Focusable="False" />
-                                </Track.DecreaseButton>
-                                <Track.IncreaseButton>
-                                    <RepeatButton Name="PART_PageDownButton"
-                                                  Classes="scrollbar-page"
-                                                  Focusable="False" />
-                                </Track.IncreaseButton>
-                                <Thumb Classes="scrollbar"
-                                       Height="8"
-                                       MinWidth="20"
-                                       RenderTransformOrigin="50%,100%" />
-                            </Track>
+                                <Track
+                                    Grid.Column="1"
+                                    Maximum="{TemplateBinding Maximum}"
+                                    Minimum="{TemplateBinding Minimum}"
+                                    Orientation="{TemplateBinding Orientation}"
+                                    ViewportSize="{TemplateBinding ViewportSize}"
+                                    Value="{TemplateBinding Value, Mode=TwoWay}">
+                                    <Track.DecreaseButton>
+                                        <RepeatButton
+                                            Name="PART_PageUpButton"
+                                            Classes="largeChange"
+                                            Focusable="False"
+                                            Opacity="0"
+                                            Theme="{StaticResource ScrollBarPageButton}" />
+                                    </Track.DecreaseButton>
+                                    <Track.IncreaseButton>
+                                        <RepeatButton
+                                            Name="PART_PageDownButton"
+                                            Classes="largeChange"
+                                            Focusable="False"
+                                            Opacity="0"
+                                            Theme="{StaticResource ScrollBarPageButton}" />
+                                    </Track.IncreaseButton>
+                                    <Thumb
+                                        MinWidth="{StaticResource ScrollBarHorizontalThumbMinWidth}"
+                                        MinHeight="{StaticResource ScrollBarHorizontalThumbMinHeight}"
+                                        CornerRadius="{TemplateBinding CornerRadius}"
+                                        Opacity="1"
+                                        RenderTransformOrigin="50%,50%"
+                                        Theme="{StaticResource ScrollBarThumb}" />
+                                </Track>
 
-                            <RepeatButton Name="PART_LineDownButton"
-                                          Classes="scrollbar-line"
-                                          Grid.Column="2"
-                                          Focusable="False" />
-                        </Grid>
-                    </Border>
-                </Grid>
-            </ControlTemplate>
-        </Setter>
+                                <RepeatButton
+                                    Name="PART_LineDownButton"
+                                    Grid.Column="2"
+                                    Width="{StaticResource ScrollBarSize}"
+                                    Height="{StaticResource ScrollBarSize}"
+                                    HorizontalAlignment="Center"
+                                    Content="&#xEDDA;"
+                                    Focusable="False"
+                                    Interval="50"
+                                    Opacity="0"
+                                    Theme="{StaticResource ScrollBarLineButton}" />
+                            </Grid>
+                        </Border>
+                    </Grid>
+                </ControlTemplate>
+            </Setter>
 
-        <Style Selector="^ /template/ Thumb">
-            <Setter Property="RenderTransform" Value="scaleY(0.5)" />
+            <Style Selector="^ /template/ Thumb">
+                <Setter Property="RenderTransform" Value="{DynamicResource HorizontalSmallScrollThumbScaleTransform}" />
+            </Style>
         </Style>
-    </Style>
 
-    <Style Selector="ScrollBar:pointerover">
-        <Setter Property="Background" Value="Transparent" />
-    </Style>
+        <!-- 自动隐藏：默认透明，悬停容器时淡入 -->
+        <Style Selector="^[AllowAutoHide=true] /template/ Grid#Root">
+            <Setter Property="Opacity" Value="0" />
+            <Setter Property="Transitions">
+                <Transitions>
+                    <DoubleTransition Property="Opacity" Duration="0:0:0.2" />
+                </Transitions>
+            </Setter>
+        </Style>
 
-    <Style Selector="ScrollBar:pointerover /template/ Rectangle#TrackRect">
-        <Setter Property="Opacity" Value="0" />
-    </Style>
+        <Style Selector="^.auto-hide-visible /template/ Grid#Root">
+            <Setter Property="Opacity" Value="1" />
+        </Style>
 
-    <Style Selector="ScrollBar:pointerover /template/ Thumb">
-        <Setter Property="Background" Value="{DynamicResource PrimaryBorderHoverBrush}" />
-        <Setter Property="RenderTransform" Value="none" />
-    </Style>
+        <!-- 展开（或关闭自动隐藏）时：显示轨道与箭头，滑块恢复原尺寸 -->
+        <Style Selector="^.auto-hide-expanded, ^[AllowAutoHide=false]">
+            <Style Selector="^ /template/ Rectangle#TrackRect">
+                <Setter Property="Opacity" Value="1" />
+            </Style>
+            <Style Selector="^ /template/ Thumb">
+                <Setter Property="RenderTransform" Value="none" />
+            </Style>
+            <Style Selector="^ /template/ RepeatButton">
+                <Setter Property="Opacity" Value="1" />
+            </Style>
+        </Style>
 
-    <Style Selector="ScrollBar:pointerover /template/ RepeatButton.scrollbar-line">
-        <Setter Property="Opacity" Value="1" />
-    </Style>
+        <Style Selector="^:disabled /template/ Thumb">
+            <Setter Property="Opacity" Value="0.4" />
+        </Style>
+    </ControlTheme>
 
-    <Style Selector="ScrollBar:disabled /template/ Grid#Root">
-        <Setter Property="Opacity" Value="0.5" />
-    </Style>
-
-</Styles>
+</ResourceDictionary>

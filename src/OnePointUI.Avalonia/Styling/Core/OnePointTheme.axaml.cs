@@ -4,6 +4,8 @@ using Avalonia.Controls;
 using Avalonia.Markup.Xaml;
 using Avalonia.Media;
 using Avalonia.Styling;
+using OnePointUI.Avalonia.Helpers;
+using OnePointUI.Avalonia.Styling.Controls.OnePointControls;
 
 namespace OnePointUI.Avalonia.Style.Core;
 
@@ -14,6 +16,10 @@ public class OnePointTheme : Styles, IResourceProvider
 
     public OnePointTheme()
     {
+        // 模板里的附加属性依赖这两个辅助类的静态初始化（类处理器、弹层覆盖层切换），必须先于 XAML 加载
+        PopupOverlayHelper.EnsureInitialized();
+        RevealHighlight.EnsureInitialized();
+
         // 加载XAML
         AvaloniaXamlLoader.Load(this);
 

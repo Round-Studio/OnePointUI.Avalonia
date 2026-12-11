@@ -1,128 +1,344 @@
-﻿<Styles xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Design.PreviewWith>
-        <Border Padding="20">
-            <StackPanel Width="200">
-                <TextBox Margin="5"
-                         Text="1111111111111111111111111111111"
-                         Watermark="0000" />
-                <TextBox Text="TextBox" Margin="5" IsEnabled="False" />
-            </StackPanel>
-        </Border>
-    </Design.PreviewWith>
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:helpers="clr-namespace:OnePointUI.Avalonia.Helpers;assembly=OnePointUI.Avalonia"
+                    xmlns:iconPacks="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls.IconPacks;assembly=OnePointUI.Avalonia">
 
-    <Style Selector="TextBox">
-        <Setter Property="CornerRadius" Value="6" />
-        <Setter Property="MinHeight" Value="32" />
-        <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
-        <Setter Property="CaretBrush" Value="{DynamicResource PrimaryForegroundBrush}" />
-        <Setter Property="SelectionBrush" Value="{DynamicResource AccentBackgroundBrush}" />
-        <Setter Property="HorizontalContentAlignment" Value="Left" />
-        <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="SelectionForegroundBrush" Value="{DynamicResource PrimaryForegroundBrush}" />
-        <Setter Property="Cursor" Value="Ibeam" />
-        <Setter Property="TextWrapping" Value="NoWrap" />
+    <Thickness x:Key="TextBoxTopHeaderMargin">0,0,0,8</Thickness>
+    <Thickness x:Key="TextBoxInnerButtonMargin">0,0,4,0</Thickness>
+    <x:Double x:Key="TextBoxIconFontSize">12</x:Double>
 
+    <!-- 文本框内的“清除”按钮 -->
+    <ControlTheme x:Key="TextBoxDeleteButtonStyle" TargetType="Button">
+        <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="Template">
             <ControlTemplate>
-                <Grid Background="Transparent">
-                    <Border Name="Path_BackgroundBorder"
-                            IsHitTestVisible="False"
-                            HorizontalAlignment="{TemplateBinding HorizontalAlignment}"
-                            VerticalAlignment="{TemplateBinding VerticalAlignment}"
-                            BorderThickness="1"
-                            BorderBrush="{DynamicResource PrimaryBorderBrush}"
-                            CornerRadius="{TemplateBinding CornerRadius}"
-                            Background="{DynamicResource BackgroundBrushOpacity}"
-                            Width="{TemplateBinding Width}">
-                        <Border Name="Path_Background"
-                                HorizontalAlignment="Stretch"
-                                VerticalAlignment="Stretch"
-                                CornerRadius="{TemplateBinding CornerRadius}"
-                                Background="{DynamicResource PrimaryBackgroundOverBrush}"
-                                Opacity="0" />
-                    </Border>
-
-                    <TextBlock Name="PART_Watermark"
-                               IsHitTestVisible="False"
-                               Text="{TemplateBinding Watermark}"
-                               VerticalAlignment="Center"
-                               Foreground="{DynamicResource PrimaryForegroundBrush}"
-                               Opacity="0"
-                               Margin="7"
-                               TextTrimming="CharacterEllipsis"
-                               TextWrapping="NoWrap">
-                        <TextBlock.Transitions>
-                            <Transitions>
-                                <DoubleTransition Duration="0:0:0.18"
-                                                  Property="Opacity" />
-                            </Transitions>
-                        </TextBlock.Transitions>
-                    </TextBlock>
-
-                    <Border ClipToBounds="True"
-                            Margin="7">
-                        <TextPresenter Name="PART_TextPresenter"
-                                       Text="{TemplateBinding Text, Mode=TwoWay}"
-                                       CaretIndex="{TemplateBinding CaretIndex}"
-                                       CaretBrush="{TemplateBinding CaretBrush}"
-                                       LineHeight="{TemplateBinding LineHeight}"
-                                       TextWrapping="{TemplateBinding TextWrapping}"
-                                       PasswordChar="{TemplateBinding PasswordChar}"
-                                       LetterSpacing="{TemplateBinding LetterSpacing}"
-                                       TextAlignment="{TemplateBinding TextAlignment}"
-                                       RevealPassword="{TemplateBinding RevealPassword}"
-                                       SelectionBrush="{TemplateBinding SelectionBrush}"
-                                       SelectionStart="{TemplateBinding SelectionStart}"
-                                       SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}"
-                                       SelectionEnd="{TemplateBinding SelectionEnd}"
-                                       CaretBlinkInterval="{TemplateBinding CaretBlinkInterval}"
-                                       VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                       HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" />
-                    </Border>
-                </Grid>
+                <Border
+                    Name="ButtonLayoutGrid"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    CornerRadius="4">
+                    <Border.Transitions>
+                        <Transitions>
+                            <BrushTransition Property="Background" Duration="0:0:0.1" />
+                        </Transitions>
+                    </Border.Transitions>
+                    <iconPacks:IconPack
+                        Name="Glyph"
+                        Padding="4"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        FontSize="{StaticResource TextBoxIconFontSize}"
+                        Foreground="{DynamicResource PrimaryForegroundSecondaryBrush}"
+                        Symbol="&#xE106;" />
+                </Border>
             </ControlTemplate>
         </Setter>
 
+        <Style Selector="^:pointerover /template/ Border#ButtonLayoutGrid">
+            <Setter Property="Background" Value="{DynamicResource SurfaceSubtleHoverBrush}" />
+        </Style>
+        <Style Selector="^:pointerover /template/ iconPacks|IconPack#Glyph">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
+        </Style>
+
+        <Style Selector="^:pressed /template/ Border#ButtonLayoutGrid">
+            <Setter Property="Background" Value="{DynamicResource SurfaceSubtlePressedBrush}" />
+        </Style>
+        <Style Selector="^:pressed /template/ iconPacks|IconPack#Glyph">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryAccentForegroundBrush}" />
+        </Style>
+
+        <Style Selector="^:disabled /template/ Border#ButtonLayoutGrid">
+            <Setter Property="Opacity" Value="0" />
+        </Style>
+    </ControlTheme>
+
+    <!-- 文本框内的“显示 / 隐藏密码”按钮 -->
+    <ControlTheme x:Key="TextBoxPasswordButtonStyle" TargetType="ToggleButton">
+        <Setter Property="VerticalAlignment" Value="Center" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Name="ButtonLayoutGrid"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    CornerRadius="4">
+                    <Border.Transitions>
+                        <Transitions>
+                            <BrushTransition Property="Background" Duration="0:0:0.1" />
+                        </Transitions>
+                    </Border.Transitions>
+                    <iconPacks:IconPack
+                        Name="Glyph"
+                        Padding="4"
+                        HorizontalAlignment="Center"
+                        VerticalAlignment="Center"
+                        FontSize="{StaticResource TextBoxIconFontSize}"
+                        Foreground="{DynamicResource PrimaryForegroundSecondaryBrush}"
+                        Symbol="&#xE18B;" />
+                </Border>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:pointerover /template/ Border#ButtonLayoutGrid">
+            <Setter Property="Background" Value="{DynamicResource SurfaceSubtleHoverBrush}" />
+        </Style>
+        <Style Selector="^:pointerover /template/ iconPacks|IconPack#Glyph">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
+        </Style>
+
+        <Style Selector="^:pressed /template/ Border#ButtonLayoutGrid">
+            <Setter Property="Background" Value="{DynamicResource SurfaceSubtlePressedBrush}" />
+        </Style>
+
+        <Style Selector="^:checked /template/ iconPacks|IconPack#Glyph">
+            <Setter Property="Symbol" Value="&#xED1A;" />
+            <Setter Property="Foreground" Value="{DynamicResource AccentForegroundBrush}" />
+        </Style>
+        <Style Selector="^:checked /template/ Border#ButtonLayoutGrid">
+            <Setter Property="Background" Value="{DynamicResource AccentBackgroundBrush}" />
+        </Style>
+
+        <Style Selector="^:checked:pointerover /template/ Border#ButtonLayoutGrid">
+            <Setter Property="Background" Value="{DynamicResource AccentBackgroundHoverBrush}" />
+        </Style>
+
+        <Style Selector="^:checked:pressed /template/ Border#ButtonLayoutGrid">
+            <Setter Property="Background" Value="{DynamicResource AccentBackgroundPressedBrush}" />
+        </Style>
+
+        <Style Selector="^:disabled /template/ Border#ButtonLayoutGrid">
+            <Setter Property="Opacity" Value="0" />
+        </Style>
+    </ControlTheme>
+
+    <!-- 文本框：静止时是干净的描边，获得焦点时底边出现主题色指示条 -->
+    <ControlTheme x:Key="{x:Type TextBox}" TargetType="TextBox">
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
+        <Setter Property="Background" Value="{DynamicResource SurfaceControlBrush}" />
+        <Setter Property="CaretBrush" Value="{DynamicResource PrimaryForegroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ControlElevationBorderBrush}" />
+        <Setter Property="SelectionBrush" Value="{DynamicResource AccentBackgroundOpacityBrush}" />
+        <Setter Property="SelectionForegroundBrush" Value="{DynamicResource AccentForegroundBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
+        <Setter Property="MinHeight" Value="{DynamicResource TextControlThemeMinHeight}" />
+        <Setter Property="MinWidth" Value="{DynamicResource TextControlThemeMinWidth}" />
+        <Setter Property="Padding" Value="{DynamicResource TextControlThemePadding}" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="FocusAdorner" Value="{x:Null}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <DataValidationErrors>
+                    <Panel>
+                        <Border
+                            Name="PART_BorderElement"
+                            MinWidth="{TemplateBinding MinWidth}"
+                            MinHeight="{TemplateBinding MinHeight}"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            ClipToBounds="True"
+                            CornerRadius="{TemplateBinding CornerRadius}">
+                            <Border.Transitions>
+                                <Transitions>
+                                    <BrushTransition Property="BorderBrush" Duration="0:0:0.14" />
+                                    <BrushTransition Property="Background" Duration="0:0:0.14" />
+                                </Transitions>
+                            </Border.Transitions>
+                        </Border>
+
+                        <!-- 底部指示条：裁剪到外层圆角，避免出现双重描边 -->
+                        <Border
+                            ClipToBounds="True"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            helpers:RoundedClipHelper.ClipToCornerRadius="True"
+                            IsHitTestVisible="False">
+                            <Border
+                                Name="PART_FocusIndicator"
+                                Height="1"
+                                HorizontalAlignment="Stretch"
+                                VerticalAlignment="Bottom"
+                                Background="{DynamicResource ControlStrongStrokeBrush}"
+                                IsHitTestVisible="False"
+                                Opacity="0.45">
+                                <Border.Transitions>
+                                    <Transitions>
+                                        <DoubleTransition
+                                            Easing="{StaticResource FluentDecelerateEasing}"
+                                            Property="Height"
+                                            Duration="0:0:0.14" />
+                                        <DoubleTransition Property="Opacity" Duration="0:0:0.14" />
+                                        <BrushTransition Property="Background" Duration="0:0:0.14" />
+                                    </Transitions>
+                                </Border.Transitions>
+                            </Border>
+                        </Border>
+
+                        <Border Margin="{TemplateBinding BorderThickness}">
+                            <Grid ColumnDefinitions="Auto,*,Auto">
+                                <ContentPresenter
+                                    Grid.Column="0"
+                                    VerticalAlignment="Center"
+                                    Content="{TemplateBinding InnerLeftContent}" />
+                                <DockPanel
+                                    x:Name="PART_InnerDockPanel"
+                                    Grid.Column="1"
+                                    Margin="{TemplateBinding Padding}"
+                                    Cursor="IBeam">
+                                    <!-- 浮动占位文字：有内容时缩小到上方 -->
+                                    <TextBlock
+                                        Name="PART_FloatingWatermark"
+                                        Margin="0,0,0,4"
+                                        DockPanel.Dock="Top"
+                                        FontSize="{DynamicResource CaptionFontSize}"
+                                        Foreground="{DynamicResource PrimaryForegroundSecondaryBrush}"
+                                        IsVisible="False"
+                                        Text="{TemplateBinding PlaceholderText}" />
+                                    <ScrollViewer
+                                        AllowAutoHide="{TemplateBinding (ScrollViewer.AllowAutoHide)}"
+                                        HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
+                                        IsScrollChainingEnabled="{TemplateBinding (ScrollViewer.IsScrollChainingEnabled)}"
+                                        VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}">
+                                        <Panel>
+                                            <TextBlock
+                                                Name="PART_Watermark"
+                                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                Foreground="{DynamicResource PlaceholderForegroundBrush}"
+                                                IsVisible="{TemplateBinding Text, Converter={x:Static StringConverters.IsNullOrEmpty}}"
+                                                Text="{TemplateBinding PlaceholderText}"
+                                                TextAlignment="{TemplateBinding TextAlignment}"
+                                                TextWrapping="{TemplateBinding TextWrapping}" />
+                                            <TextPresenter
+                                                Name="PART_TextPresenter"
+                                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                                CaretBrush="{TemplateBinding CaretBrush}"
+                                                CaretIndex="{TemplateBinding CaretIndex}"
+                                                LineHeight="{TemplateBinding LineHeight}"
+                                                PasswordChar="{TemplateBinding PasswordChar}"
+                                                RevealPassword="{TemplateBinding RevealPassword}"
+                                                SelectionBrush="{TemplateBinding SelectionBrush}"
+                                                SelectionEnd="{TemplateBinding SelectionEnd}"
+                                                SelectionForegroundBrush="{TemplateBinding SelectionForegroundBrush}"
+                                                SelectionStart="{TemplateBinding SelectionStart}"
+                                                Text="{TemplateBinding Text, Mode=TwoWay}"
+                                                TextAlignment="{TemplateBinding TextAlignment}"
+                                                TextWrapping="{TemplateBinding TextWrapping}" />
+                                        </Panel>
+                                    </ScrollViewer>
+                                </DockPanel>
+                                <ContentPresenter
+                                    Grid.Column="2"
+                                    VerticalAlignment="Center"
+                                    Content="{TemplateBinding InnerRightContent}" />
+                            </Grid>
+                        </Border>
+                    </Panel>
+                </DataValidationErrors>
+            </ControlTemplate>
+        </Setter>
+
+        <!-- 多行输入时文字顶部对齐 -->
+        <Style Selector="^[AcceptsReturn=True]">
+            <Setter Property="VerticalContentAlignment" Value="Top" />
+        </Style>
+
+        <!-- 禁用 -->
         <Style Selector="^:disabled">
             <Setter Property="Foreground" Value="{DynamicResource PrimaryDisabledForegroundBrush}" />
+
+            <Style Selector="^ /template/ Border#PART_BorderElement">
+                <Setter Property="Background" Value="{DynamicResource SurfaceControlDisabledBrush}" />
+                <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeBrush}" />
+            </Style>
+
+            <Style Selector="^ /template/ Border#PART_FocusIndicator">
+                <Setter Property="Opacity" Value="0" />
+            </Style>
+
+            <Style Selector="^ /template/ TextBlock#PART_Watermark, ^ /template/ TextBlock#PART_FloatingWatermark">
+                <Setter Property="Foreground" Value="{DynamicResource PrimaryDisabledForegroundBrush}" />
+            </Style>
         </Style>
 
-        <Style Selector="^:disabled Border#Path_Background">
-            <Setter Property="Opacity" Value="0.3" />
+        <!-- 悬停 -->
+        <Style Selector="^:pointerover /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="{DynamicResource SurfaceControlHoverBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ControlElevationBorderHoverBrush}" />
+        </Style>
+        <Style Selector="^:pointerover /template/ Border#PART_FocusIndicator">
+            <Setter Property="Opacity" Value="0.65" />
         </Style>
 
-        <Style Selector="^:focus Border#Path_BackgroundBorder">
-            <Setter Property="BorderThickness" Value="1,1,1,3" />
-            <Setter Property="BorderBrush" Value="{DynamicResource AccentBorderBrush}" />
+        <!-- 聚焦：底部指示条展开并变成主题色 -->
+        <Style Selector="^:focus /template/ Border#PART_BorderElement">
+            <Setter Property="Background" Value="{DynamicResource SurfaceControlInputActiveBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeBrush}" />
         </Style>
-
-        <Style Selector="^:empty TextBlock#PART_Watermark">
+        <Style Selector="^:focus /template/ Border#PART_FocusIndicator">
+            <Setter Property="Height" Value="2" />
             <Setter Property="Opacity" Value="1" />
+            <Setter Property="Background" Value="{DynamicResource AccentBackgroundBrush}" />
         </Style>
-    </Style>
+        <Style Selector="^:focus /template/ TextBlock#PART_FloatingWatermark">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryAccentForegroundBrush}" />
+        </Style>
 
-    <Style Selector="Border#Path_Background">
-        <Setter Property="Transitions">
-            <Transitions>
-                <DoubleTransition Property="Opacity" Duration="0:0:0.18" Easing="QuinticEaseOut" />
-            </Transitions>
-        </Setter>
-    </Style>
+        <!-- 校验错误 -->
+        <Style Selector="^:error /template/ Border#PART_BorderElement">
+            <Setter Property="BorderBrush" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+        </Style>
+        <Style Selector="^:error /template/ Border#PART_FocusIndicator">
+            <Setter Property="Height" Value="2" />
+            <Setter Property="Opacity" Value="1" />
+            <Setter Property="Background" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+        </Style>
 
-    <Style Selector="Border#Path_BackgroundBorder">
-        <Setter Property="Transitions">
-            <Transitions>
-                <ThicknessTransition Property="BorderThickness" Duration="0:0:0.18" Easing="BackEaseOut" />
-            </Transitions>
-        </Setter>
-    </Style>
+        <Style Selector="^[UseFloatingPlaceholder=true]:not(:empty) /template/ TextBlock#PART_FloatingWatermark">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
 
-    <Style Selector="TextBox:pointerover Border#Path_Background">
-        <Setter Property="Opacity" Value="0.3" />
-    </Style>
+        <!-- 类名开关：显示密码按钮 / 清除按钮 -->
+        <Style Selector="^.revealPasswordButton[AcceptsReturn=False][IsReadOnly=False]:not(TextBox:empty)">
+            <Setter Property="InnerRightContent">
+                <Template>
+                    <ToggleButton
+                        Width="24"
+                        Height="24"
+                        Margin="{DynamicResource TextBoxInnerButtonMargin}"
+                        VerticalAlignment="Center"
+                        BorderThickness="0"
+                        CornerRadius="4"
+                        Focusable="False"
+                        FontSize="{TemplateBinding FontSize}"
+                        IsChecked="{Binding $parent[TextBox].RevealPassword, Mode=TwoWay}"
+                        IsTabStop="False"
+                        Theme="{StaticResource TextBoxPasswordButtonStyle}" />
+                </Template>
+            </Setter>
+        </Style>
 
-    <Style Selector="TextBox:focus Border#Path_Background">
-        <Setter Property="Opacity" Value="1" />
-    </Style>
-</Styles>
+        <Style Selector="^.clearButton[AcceptsReturn=False][IsReadOnly=False]:focus:not(TextBox:empty)">
+            <Setter Property="InnerRightContent">
+                <Template>
+                    <Button
+                        Width="24"
+                        Height="24"
+                        Margin="{DynamicResource TextBoxInnerButtonMargin}"
+                        VerticalAlignment="Center"
+                        BorderThickness="0"
+                        Command="{Binding $parent[TextBox].Clear}"
+                        CornerRadius="4"
+                        Focusable="False"
+                        FontSize="{TemplateBinding FontSize}"
+                        IsTabStop="False"
+                        Theme="{StaticResource TextBoxDeleteButtonStyle}" />
+                </Template>
+            </Setter>
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

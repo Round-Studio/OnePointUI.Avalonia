@@ -1,0 +1,57 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:effects="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls.Effects;assembly=OnePointUI.Avalonia"
+                    xmlns:helpers="clr-namespace:OnePointUI.Avalonia.Helpers;assembly=OnePointUI.Avalonia">
+
+    <ControlTheme x:Key="{x:Type effects:RippleEffect}" TargetType="effects:RippleEffect">
+
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Border
+                    Background="{TemplateBinding Background}"
+                    ClipToBounds="True"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    helpers:RoundedClipHelper.ClipToCornerRadius="True">
+                    <Panel>
+                        <ContentPresenter Content="{TemplateBinding Content}"
+                                          ContentTemplate="{TemplateBinding ContentTemplate}" />
+                        <!-- 涟漪画布：由代码在指针按下时往里加入 Ripple -->
+                        <Canvas
+                            Name="PART_RippleCanvasRoot"
+                            HorizontalAlignment="Stretch"
+                            VerticalAlignment="Stretch"
+                            IsHitTestVisible="False"
+                            Opacity="{TemplateBinding RippleOpacity}" />
+                    </Panel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+
+        <!-- 涟漪扩散动画：由属性过渡驱动，代码只负责改目标值 -->
+        <Style Selector="^:not(.notransitions) /template/ Canvas#PART_RippleCanvasRoot > effects|Ripple">
+            <Setter Property="Transitions">
+                <Transitions>
+                    <ThicknessTransition
+                        Easing="{StaticResource FluentStandardEasing}"
+                        Property="Margin"
+                        Duration="{x:Static effects:Ripple.Duration}" />
+                    <DoubleTransition
+                        Easing="{StaticResource FluentStandardEasing}"
+                        Property="Width"
+                        Duration="{x:Static effects:Ripple.Duration}" />
+                    <DoubleTransition
+                        Easing="{StaticResource FluentStandardEasing}"
+                        Property="Height"
+                        Duration="{x:Static effects:Ripple.Duration}" />
+                    <DoubleTransition
+                        Easing="{StaticResource FluentStandardEasing}"
+                        Property="Opacity"
+                        Duration="{x:Static effects:Ripple.Duration}" />
+                </Transitions>
+            </Setter>
+        </Style>
+
+    </ControlTheme>
+
+</ResourceDictionary>
