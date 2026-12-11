@@ -142,6 +142,7 @@
         </Style>
         <Style Selector="^:selected /template/ Border#PART_SelectionPill">
             <Setter Property="Opacity" Value="1" />
+            <Setter Property="RenderTransform" Value="scaleY(1)" />
         </Style>
 
         <Style Selector="^:selected:pointerover /template/ Border#PART_LayoutRoot">
