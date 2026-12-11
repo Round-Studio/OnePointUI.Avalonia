@@ -1,28 +1,23 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!--
-      OnePoint 自有的类名变体。
-      这些类名没有现成的 ControlTheme 与之对应，所以保留 OnePoint 的类名，
-      外观则复用同目录下各控件样式里的 ControlTheme。
-    -->
     <Styles.Resources>
         <ResourceDictionary>
-            <!-- 带数值的滑块：在横向滑块左侧显示当前值 -->
             <ControlTheme x:Key="SliderNumber" BasedOn="{StaticResource {x:Type Slider}}" TargetType="Slider">
+                <Setter Property="TickFrequency" Value="1" />
+                <Setter Property="IsSnapToTickEnabled" Value="True" />
                 <Setter Property="Template">
                     <ControlTemplate>
                         <DataValidationErrors>
                             <Grid ColumnDefinitions="Auto,*">
-                                <!-- 当前数值：与滑块的间距沿用 OnePoint 原来的 5 -->
                                 <TextBlock
                                     Grid.Column="0"
                                     MinWidth="32"
                                     Margin="0,0,5,0"
                                     HorizontalAlignment="Center"
                                     VerticalAlignment="Center"
-                                    Foreground="{DynamicResource PrimaryForegroundSecondaryBrush}"
-                                    Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, StringFormat={}{0:0}}" />
+                                    Foreground="{DynamicResource PrimaryForegroundBrush}"
+                                    Text="{Binding Value, RelativeSource={RelativeSource TemplatedParent}, StringFormat='{}{0:0}'}" />
                                 <Border
                                     Grid.Column="1"
                                     BorderBrush="{TemplateBinding BorderBrush}"
@@ -88,7 +83,10 @@
                                                             Name="PART_DecreaseButton"
                                                             HorizontalAlignment="Stretch"
                                                             VerticalAlignment="Stretch"
-                                                            Background="{TemplateBinding Foreground}">
+                                                            Background="Transparent"
+                                                            BorderThickness="0"
+                                                            Padding="0"
+                                                            Theme="{x:Null}">
                                                             <RepeatButton.Template>
                                                                 <ControlTemplate>
                                                                     <Grid>
@@ -100,7 +98,7 @@
                                                                             Name="TrackBackground"
                                                                             Height="{StaticResource SliderTrackThemeHeight}"
                                                                             VerticalAlignment="Center"
-                                                                            Background="{TemplateBinding Background}"
+                                                                            Background="{DynamicResource AccentBackgroundBrush}"
                                                                             CornerRadius="{StaticResource SliderTrackCornerRadius}" />
                                                                     </Grid>
                                                                 </ControlTemplate>
@@ -112,7 +110,10 @@
                                                             Name="PART_IncreaseButton"
                                                             HorizontalAlignment="Stretch"
                                                             VerticalAlignment="Stretch"
-                                                            Background="{TemplateBinding Background}">
+                                                            Background="Transparent"
+                                                            BorderThickness="0"
+                                                            Padding="0"
+                                                            Theme="{x:Null}">
                                                             <RepeatButton.Template>
                                                                 <ControlTemplate>
                                                                     <Grid>
@@ -124,7 +125,7 @@
                                                                             Name="TrackBackground"
                                                                             Height="{StaticResource SliderTrackThemeHeight}"
                                                                             VerticalAlignment="Center"
-                                                                            Background="{TemplateBinding Background}"
+                                                                            Background="{DynamicResource ControlStrongStrokeBrush}"
                                                                             CornerRadius="{StaticResource SliderTrackCornerRadius}" />
                                                                     </Grid>
                                                                 </ControlTemplate>
@@ -137,7 +138,6 @@
                                                         Height="{StaticResource SliderHorizontalThumbHeight}"
                                                         Margin="0"
                                                         Padding="0"
-                                                        DataContext="{TemplateBinding Value}"
                                                         Theme="{StaticResource SliderThumbStyle}" />
                                                 </Track>
                                             </Grid>
@@ -150,7 +150,6 @@
                 </Setter>
             </ControlTheme>
 
-            <!-- 竖排的单选按钮：文字在上，圆点在下 -->
             <ControlTheme x:Key="RadioButtonVertical" BasedOn="{StaticResource {x:Type RadioButton}}" TargetType="RadioButton">
                 <Setter Property="Padding" Value="0,0,0,6" />
                 <Setter Property="HorizontalAlignment" Value="Center" />
@@ -163,7 +162,7 @@
                             BorderBrush="{TemplateBinding BorderBrush}"
                             BorderThickness="{TemplateBinding BorderThickness}"
                             CornerRadius="{TemplateBinding CornerRadius}">
-                            <Grid RowDefinitions="Auto,20">
+                            <Grid RowDefinitions="Auto,Auto">
                                 <ContentPresenter
                                     Name="ContentPresenter"
                                     Grid.Row="0"
@@ -172,6 +171,7 @@
                                     VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                     Content="{TemplateBinding Content}"
                                     ContentTemplate="{TemplateBinding ContentTemplate}"
+                                    RecognizesAccessKey="True"
                                     TextBlock.Foreground="{TemplateBinding Foreground}" />
                                 <Grid
                                     Grid.Row="1"
@@ -232,46 +232,48 @@
                         </Border>
                     </ControlTemplate>
                 </Setter>
+
+                <Style Selector="^:checked /template/ Ellipse#CheckOuterEllipse">
+                    <Setter Property="Opacity" Value="1" />
+                </Style>
+                <Style Selector="^:checked /template/ Ellipse#CheckGlyph">
+                    <Setter Property="Opacity" Value="1" />
+                    <Setter Property="RenderTransform" Value="scale(1)" />
+                </Style>
+                <Style Selector="^:pointerover /template/ Ellipse#OuterEllipse">
+                    <Setter Property="Stroke" Value="{DynamicResource ControlStrongStrokeHoverBrush}" />
+                </Style>
             </ControlTheme>
         </ResourceDictionary>
     </Styles.Resources>
 
-    <!-- 按钮类名变体 -->
-    <!-- 强调色填充 -->
     <Style Selector="Button.Accent">
         <Setter Property="Theme" Value="{StaticResource AccentButton}" />
     </Style>
 
-    <!-- 淡主题色底 -->
     <Style Selector="Button.Subtle">
         <Setter Property="Theme" Value="{StaticResource AccentButton}" />
         <Setter Property="Background" Value="{DynamicResource AccentSubtleBrush}" />
         <Setter Property="BorderThickness" Value="0" />
     </Style>
 
-    <!-- 无边框。
-         OnePoint 自己的控件模板里有大量小尺寸的无边框图标按钮（18~28 宽），
-         所以这里不沿用 TransparentBg 的 32 最小宽度。 -->
     <Style Selector="Button.NoBorder">
         <Setter Property="Theme" Value="{StaticResource TransparentBg}" />
         <Setter Property="MinWidth" Value="0" />
     </Style>
 
-    <!-- 无边框 + 主题色文字 -->
     <Style Selector="Button.NoBorderAccent">
         <Setter Property="Theme" Value="{StaticResource TransparentBg}" />
         <Setter Property="MinWidth" Value="0" />
         <Setter Property="Foreground" Value="{DynamicResource AccentBackgroundBrush}" />
     </Style>
 
-    <!-- 折叠头部用的切换按钮 -->
     <Style Selector="ToggleButton.Expander">
         <Setter Property="Theme" Value="{StaticResource TransparentToggleButton}" />
         <Setter Property="MinWidth" Value="0" />
         <Setter Property="Padding" Value="0" />
     </Style>
 
-    <!-- 分段选择器 -->
     <Style Selector="ListBox.Segmented">
         <Setter Property="Padding" Value="2" />
         <Setter Property="Background" Value="{DynamicResource SurfaceControlBrush}" />
@@ -280,6 +282,7 @@
         <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
         <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
         <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Disabled" />
+        <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="ItemsPanel">
             <ItemsPanelTemplate>
                 <StackPanel Orientation="Horizontal" Spacing="2" />
@@ -297,17 +300,14 @@
         <Setter Property="FontSize" Value="12" />
     </Style>
 
-    <!-- 带数值的滑块 -->
     <Style Selector="Slider.Number">
         <Setter Property="Theme" Value="{StaticResource SliderNumber}" />
     </Style>
 
-    <!-- 竖排的单选按钮 -->
     <Style Selector="RadioButton.Vertical">
         <Setter Property="Theme" Value="{StaticResource RadioButtonVertical}" />
     </Style>
 
-    <!-- 覆盖层需要可命中，弹层外的点击才能被拦截 -->
     <Style Selector="OverlayLayer">
         <Setter Property="IsHitTestVisible" Value="True" />
     </Style>

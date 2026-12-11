@@ -124,7 +124,7 @@
         <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
         <Setter Property="MinHeight" Value="{DynamicResource TextControlThemeMinHeight}" />
         <Setter Property="MinWidth" Value="{DynamicResource TextControlThemeMinWidth}" />
-        <Setter Property="Padding" Value="{DynamicResource TextControlThemePadding}" />
+        <Setter Property="Padding" Value="8,0" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
         <Setter Property="FocusAdorner" Value="{x:Null}" />
         <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
@@ -196,21 +196,16 @@
                                         Foreground="{DynamicResource PrimaryForegroundSecondaryBrush}"
                                         IsVisible="False"
                                         Text="{TemplateBinding PlaceholderText}" />
-                                    <ScrollViewer
-                                        AllowAutoHide="{TemplateBinding (ScrollViewer.AllowAutoHide)}"
-                                        HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
-                                        IsScrollChainingEnabled="{TemplateBinding (ScrollViewer.IsScrollChainingEnabled)}"
-                                        VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}">
-                                        <Panel>
-                                            <TextBlock
-                                                Name="PART_Watermark"
-                                                HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                                VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                                Foreground="{DynamicResource PlaceholderForegroundBrush}"
-                                                IsVisible="{TemplateBinding Text, Converter={x:Static StringConverters.IsNullOrEmpty}}"
-                                                Text="{TemplateBinding PlaceholderText}"
-                                                TextAlignment="{TemplateBinding TextAlignment}"
-                                                TextWrapping="{TemplateBinding TextWrapping}" />
+                                    <Panel>
+                                        <TextBlock
+                                            Name="PART_Watermark"
+                                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                            Foreground="{DynamicResource PlaceholderForegroundBrush}"
+                                            IsVisible="{TemplateBinding Text, Converter={x:Static StringConverters.IsNullOrEmpty}}"
+                                            Text="{TemplateBinding PlaceholderText}"
+                                            TextAlignment="{TemplateBinding TextAlignment}"
+                                            TextWrapping="{TemplateBinding TextWrapping}" />
                                             <TextPresenter
                                                 Name="PART_TextPresenter"
                                                 HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
@@ -228,7 +223,6 @@
                                                 TextAlignment="{TemplateBinding TextAlignment}"
                                                 TextWrapping="{TemplateBinding TextWrapping}" />
                                         </Panel>
-                                    </ScrollViewer>
                                 </DockPanel>
                                 <ContentPresenter
                                     Grid.Column="2"

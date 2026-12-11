@@ -2,17 +2,14 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:behaviors="clr-namespace:OnePointUI.Avalonia.Behaviors;assembly=OnePointUI.Avalonia">
 
-    <!-- 所有 ScrollViewer 默认启用滚轮平滑滚动（OnePoint 自己的实现，见 ScrollViewerSmoothScroll） -->
     <ControlTheme x:Key="{x:Type ScrollViewer}" TargetType="ScrollViewer">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="behaviors:ScrollViewerSmoothScroll.EnableSmoothScroll" Value="True" />
         <Setter Property="Template">
             <ControlTemplate>
-                <Grid ColumnDefinitions="*,Auto" RowDefinitions="*,Auto">
+                <Grid>
                     <ScrollContentPresenter
                         Name="PART_ContentPresenter"
-                        Grid.Row="0"
-                        Grid.Column="0"
                         Padding="{TemplateBinding Padding}"
                         Background="{TemplateBinding Background}"
                         Content="{TemplateBinding Content}"
@@ -30,8 +27,8 @@
                     </ScrollContentPresenter>
                     <ScrollBar
                         Name="PART_HorizontalScrollBar"
-                        Grid.Row="1"
                         Margin="0,0,0,4"
+                        VerticalAlignment="Bottom"
                         AllowAutoHide="{TemplateBinding AllowAutoHide}"
                         Focusable="False"
                         LargeChange="{Binding LargeChange.Width, RelativeSource={RelativeSource TemplatedParent}}"
@@ -40,19 +37,18 @@
                         Visibility="{TemplateBinding HorizontalScrollBarVisibility}" />
                     <ScrollBar
                         Name="PART_VerticalScrollBar"
-                        Grid.Column="1"
                         Margin="0,0,4,0"
+                        HorizontalAlignment="Right"
                         AllowAutoHide="{TemplateBinding AllowAutoHide}"
                         Focusable="False"
                         LargeChange="{Binding LargeChange.Height, RelativeSource={RelativeSource TemplatedParent}}"
                         Orientation="Vertical"
                         SmallChange="{Binding SmallChange.Height, RelativeSource={RelativeSource TemplatedParent}}"
                         Visibility="{TemplateBinding VerticalScrollBarVisibility}" />
-                    <!-- 两个滚动条之间的角落 -->
                     <Panel
                         x:Name="PART_ScrollBarsSeparator"
-                        Grid.Row="1"
-                        Grid.Column="1"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Bottom"
                         Background="Transparent"
                         Opacity="0">
                         <Panel.Transitions>
