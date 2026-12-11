@@ -133,8 +133,10 @@
             <ControlTemplate>
                 <DataValidationErrors>
                     <Panel>
+                        <Panel Background="Transparent" Cursor="IBeam" />
                         <Border
                             Name="PART_BorderElement"
+                            IsHitTestVisible="False"
                             MinWidth="{TemplateBinding MinWidth}"
                             MinHeight="{TemplateBinding MinHeight}"
                             Background="{TemplateBinding Background}"
@@ -191,6 +193,7 @@
                                     <!-- 浮动占位文字：有内容时缩小到上方 -->
                                     <TextBlock
                                         Name="PART_FloatingWatermark"
+                                        IsHitTestVisible="False"
                                         DockPanel.Dock="Top"
                                         FontSize="{DynamicResource CaptionFontSize}"
                                         Foreground="{DynamicResource PrimaryForegroundSecondaryBrush}"
@@ -199,6 +202,7 @@
                                     <Panel>
                                         <TextBlock
                                             Name="PART_Watermark"
+                                            IsHitTestVisible="False"
                                             HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
                                             VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
                                             Foreground="{DynamicResource PlaceholderForegroundBrush}"
