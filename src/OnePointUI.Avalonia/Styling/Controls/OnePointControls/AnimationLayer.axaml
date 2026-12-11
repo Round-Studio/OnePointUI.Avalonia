@@ -1,0 +1,48 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:animations="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls.Animations;assembly=OnePointUI.Avalonia"
+                    xmlns:converters="clr-namespace:Avalonia.Controls.Converters;assembly=Avalonia.Controls">
+
+    <ControlTheme x:Key="{x:Type animations:AnimationLayer}" TargetType="animations:AnimationLayer">
+        <ControlTheme.Resources>
+            <converters:CornerRadiusToDoubleConverter x:Key="TopLeftCornerConverter" Corner="TopLeft" />
+        </ControlTheme.Resources>
+
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Panel
+                    x:Name="Panel"
+                    Background="{TemplateBinding Background}"
+                    ClipToBounds="True">
+                    <Rectangle
+                        Name="ActiveRect"
+                        ClipToBounds="True"
+                        Fill="{TemplateBinding MouseOnBrush}"
+                        IsHitTestVisible="False"
+                        Opacity="0"
+                        RadiusX="{TemplateBinding CornerRadius, Converter={StaticResource TopLeftCornerConverter}}"
+                        RadiusY="{TemplateBinding CornerRadius, Converter={StaticResource TopLeftCornerConverter}}">
+                        <Rectangle.Transitions>
+                            <Transitions>
+                                <DoubleTransition
+                                    Easing="{StaticResource FluentDecelerateEasing}"
+                                    Property="Opacity"
+                                    Duration="0:0:0.167" />
+                            </Transitions>
+                        </Rectangle.Transitions>
+                    </Rectangle>
+                    <!-- 涟漪/光晕画布保持透明，不会遮挡 ActiveRect -->
+                    <Canvas
+                        Name="PART_RippleCanvasRoot"
+                        Background="Transparent"
+                        IsHitTestVisible="False" />
+                    <ContentPresenter
+                        Content="{TemplateBinding Content}"
+                        ContentTemplate="{TemplateBinding ContentTemplate}" />
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+</ResourceDictionary>

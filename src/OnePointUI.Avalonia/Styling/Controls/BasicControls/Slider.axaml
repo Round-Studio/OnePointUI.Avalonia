@@ -1,153 +1,424 @@
-﻿<Styles xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Design.PreviewWith>
-        <Border Padding="20">
-            <StackPanel>
-                <Slider Width="200" Minimum="0" Maximum="100" Value="50" Margin="5" />
-                <Slider Width="200" Minimum="0" Maximum="100" Value="50" Margin="5" Classes="Number" />
-                <Slider Width="200" Minimum="0" Maximum="100" Value="50" IsEnabled="False" Margin="5" />
-            </StackPanel>
-        </Border>
-    </Design.PreviewWith>
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <Style Selector="Slider">
+    <CornerRadius x:Key="SliderTrackCornerRadius">2</CornerRadius>
+    <CornerRadius x:Key="SliderThumbCornerRadius">10</CornerRadius>
+    <GridLength x:Key="SliderPreContentMargin">6</GridLength>
+    <GridLength x:Key="SliderPostContentMargin">6</GridLength>
+
+    <x:Double x:Key="SliderInnerThumbHeight">12</x:Double>
+    <x:Double x:Key="SliderInnerThumbWidth">12</x:Double>
+    <x:Double x:Key="SliderHorizontalHeight">32</x:Double>
+    <x:Double x:Key="SliderVerticalWidth">32</x:Double>
+    <x:Double x:Key="SliderHorizontalThumbWidth">20</x:Double>
+    <x:Double x:Key="SliderHorizontalThumbHeight">20</x:Double>
+    <x:Double x:Key="SliderVerticalThumbWidth">20</x:Double>
+    <x:Double x:Key="SliderVerticalThumbHeight">20</x:Double>
+
+    <x:Double x:Key="SliderOutsideTickBarThemeHeight">4</x:Double>
+    <x:Double x:Key="SliderTrackThemeHeight">4</x:Double>
+    <Thickness x:Key="SliderBorderThemeThickness">0</Thickness>
+
+    <!-- 滑块：带阴影的圆形底座，中间的主题色圆点随交互缩放 -->
+    <ControlTheme x:Key="SliderThumbStyle" TargetType="Thumb">
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Background" Value="{DynamicResource AccentBackgroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource CircleElevationBorderBrush}" />
+        <Setter Property="ClipToBounds" Value="False" />
         <Setter Property="Template">
             <ControlTemplate>
-                <Grid>
-                    <Track Name="PART_Track"
-                           Minimum="{TemplateBinding Minimum}"
-                           Maximum="{TemplateBinding Maximum}"
-                           Value="{TemplateBinding Value}"
-                           Orientation="Horizontal">
-                        <Track.DecreaseButton>
-                            <RepeatButton
-                                Height="8"
-                                Name="PART_DecreaseButton"
-                                Focusable="False" />
-                        </Track.DecreaseButton>
-                        <Track.IncreaseButton>
-                            <RepeatButton
-                                Height="8"
-                                Name="PART_IncreaseButton"
-                                Focusable="False" />
-                        </Track.IncreaseButton>
-                        <!-- 已填充部分 -->
-                        <Track.Thumb>
-                            <Thumb Name="PART_Thumb">
-                                <Thumb.Template>
-                                    <ControlTemplate>
-                                        <Border Height="22" Width="22"
-                                                BorderThickness="4"
-                                                BorderBrush="{DynamicResource PrimaryBorderBrush}"
-                                                Background="{DynamicResource AccentBackgroundBrush}"
-                                                CornerRadius="11" Name="PART_Thumb_Border" />
-                                    </ControlTemplate>
-                                </Thumb.Template>
-                            </Thumb>
-                        </Track.Thumb>
-                    </Track>
-                </Grid>
+                <Panel
+                    Width="{TemplateBinding Width}"
+                    Height="{TemplateBinding Height}"
+                    ClipToBounds="False">
+                    <Border
+                        Name="ThumbOuter"
+                        Width="{TemplateBinding Width}"
+                        Height="{TemplateBinding Height}"
+                        Background="{DynamicResource BackgroundSecondaryBrush}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        BoxShadow="{DynamicResource CardShadow}"
+                        CornerRadius="{StaticResource SliderThumbCornerRadius}">
+                        <Ellipse
+                            Name="SliderInnerThumb"
+                            Width="{StaticResource SliderInnerThumbWidth}"
+                            Height="{StaticResource SliderInnerThumbHeight}"
+                            HorizontalAlignment="Center"
+                            VerticalAlignment="Center"
+                            Fill="{TemplateBinding Background}"
+                            RenderTransform="scale(0.85)"
+                            RenderTransformOrigin="50%,50%">
+                            <Ellipse.Transitions>
+                                <Transitions>
+                                    <TransformOperationsTransition
+                                        Easing="{StaticResource FluentDecelerateEasing}"
+                                        Property="RenderTransform"
+                                        Duration="0:0:0.15" />
+                                    <BrushTransition Property="Fill" Duration="0:0:0.12" />
+                                </Transitions>
+                            </Ellipse.Transitions>
+                        </Ellipse>
+                    </Border>
+                </Panel>
             </ControlTemplate>
         </Setter>
-    </Style>
 
-    <Style Selector="Slider.Number">
-        <Setter Property="Template">
-            <ControlTemplate>
-                <Grid ColumnDefinitions="Auto,*">
-                    <Grid Grid.Column="0"
-                          MinWidth="32"
-                          Margin="0,0,5,0">
-                        <TextBlock VerticalAlignment="Center"
-                                   HorizontalAlignment="Center"
-                                   Foreground="Gray">
-                            <TextBlock.Text>
-                                <MultiBinding StringFormat='{}{0:0}'>
-                                    <Binding Path="Value" RelativeSource="{RelativeSource TemplatedParent}" />
-                                </MultiBinding>
-                            </TextBlock.Text>
-                        </TextBlock>
-                    </Grid>
+        <Style Selector="^:pointerover /template/ Ellipse#SliderInnerThumb">
+            <Setter Property="RenderTransform" Value="scale(1.08)" />
+        </Style>
+        <Style Selector="^:pressed /template/ Ellipse#SliderInnerThumb">
+            <Setter Property="RenderTransform" Value="scale(0.72)" />
+        </Style>
+        <Style Selector="^:disabled /template/ Ellipse#SliderInnerThumb">
+            <Setter Property="RenderTransform" Value="scale(0.85)" />
+            <Setter Property="Fill" Value="{DynamicResource PrimaryDisabledForegroundBrush}" />
+        </Style>
+    </ControlTheme>
 
-                    <Track Grid.Column="1" Name="PART_Track"
-                           Minimum="{TemplateBinding Minimum}"
-                           Maximum="{TemplateBinding Maximum}"
-                           Value="{TemplateBinding Value}"
-                           Orientation="Horizontal">
-                        <Track.DecreaseButton>
-                            <RepeatButton
-                                Height="8"
-                                Name="PART_DecreaseButton"
-                                Focusable="False" />
-                        </Track.DecreaseButton>
-                        <Track.IncreaseButton>
-                            <RepeatButton
-                                Height="8"
-                                Name="PART_IncreaseButton"
-                                Focusable="False" />
-                        </Track.IncreaseButton>
-                        <!-- 已填充部分 -->
-                        <Track.Thumb>
-                            <Thumb Name="PART_Thumb">
-                                <Thumb.Template>
-                                    <ControlTemplate>
-                                        <Border Height="22" Width="22"
-                                                BorderThickness="4"
-                                                BorderBrush="{DynamicResource PrimaryBorderBrush}"
-                                                Background="{DynamicResource AccentBackgroundBrush}"
-                                                CornerRadius="11" Name="PART_Thumb_Border" />
-                                    </ControlTemplate>
-                                </Thumb.Template>
-                            </Thumb>
-                        </Track.Thumb>
-                    </Track>
-                </Grid>
-            </ControlTemplate>
-        </Setter>
-    </Style>
+    <ControlTheme x:Key="{x:Type Slider}" TargetType="Slider">
+        <Setter Property="BorderThickness" Value="{StaticResource SliderBorderThemeThickness}" />
+        <Setter Property="Background" Value="{DynamicResource PrimarySubtleBackgroundBrush}" />
+        <Setter Property="Foreground" Value="{DynamicResource AccentBackgroundBrush}" />
+        <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
+        <Setter Property="ClipToBounds" Value="False" />
+        <Setter Property="FocusAdorner" Value="{StaticResource ControlFocusAdorner}" />
 
-    <Style Selector="Slider Border#PART_Thumb_Border">
-        <Setter Property="Transitions">
-            <Transitions>
-                <ThicknessTransition Property="BorderThickness"
-                                     Easing="BackEaseOut"
-                                     Duration="0:0:0.2" />
-            </Transitions>
-        </Setter>
-    </Style>
-    <Style Selector="Slider:disabled Border#PART_DecreaseButton_Border">
-        <Setter Property="Background" Value="{DynamicResource PrimaryDisabled2ForegroundBrush}" />
-    </Style>
-    <Style Selector="Slider:disabled Border#PART_Thumb_Border">
-        <Setter Property="Background" Value="{DynamicResource PrimaryDisabled2ForegroundBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryDisabledBorderBrush}" />
-    </Style>
-    <Style Selector="Slider:pointerover Border#PART_Thumb_Border">
-        <Setter Property="BorderThickness" Value="3" />
-    </Style>
-    <Style Selector="Slider:pressed Border#PART_Thumb_Border">
-        <Setter Property="BorderThickness" Value="6" />
-    </Style>
+        <!-- 横向 -->
+        <Style Selector="^:horizontal">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <DataValidationErrors>
+                        <Border
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            ClipToBounds="False"
+                            CornerRadius="{StaticResource SliderTrackCornerRadius}">
+                            <Grid
+                                Name="grid"
+                                Margin="{TemplateBinding Padding}"
+                                ClipToBounds="False"
+                                RowDefinitions="Auto,*">
+                                <Grid
+                                    x:Name="SliderContainer"
+                                    Grid.Row="1"
+                                    Background="Transparent"
+                                    ClipToBounds="False">
+                                    <Grid.Styles>
+                                        <Style Selector="TickBar">
+                                            <Setter Property="ReservedSpace" Value="{Binding #PART_Track.Thumb.Bounds}" />
+                                        </Style>
+                                    </Grid.Styles>
 
-    <Style Selector="RepeatButton#PART_DecreaseButton">
-        <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Template">
-            <ControlTemplate>
-                <Border Height="5" Width="{TemplateBinding Width}" CornerRadius="6"
-                        Margin="0,5,-5,5" Name="PART_DecreaseButton_Border"
-                        Background="{DynamicResource AccentBackgroundBrush}" />
-            </ControlTemplate>
-        </Setter>
-    </Style>
+                                    <!-- 控件比内容高时（在横向面板里被拉伸），轨道在竖直方向居中 -->
+                                    <Grid
+                                        x:Name="HorizontalTemplate"
+                                        MinHeight="{StaticResource SliderHorizontalHeight}"
+                                        VerticalAlignment="Center"
+                                        ClipToBounds="False"
+                                        ColumnDefinitions="Auto,Auto,*">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="{StaticResource SliderPreContentMargin}" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="{StaticResource SliderPostContentMargin}" />
+                                        </Grid.RowDefinitions>
 
-    <Style Selector="RepeatButton#PART_IncreaseButton">
-        <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Template">
-            <ControlTemplate>
-                <Border Height="5" Width="{TemplateBinding Width}" CornerRadius="6"
-                        Margin="-5,5,0,5"
-                        Background="{DynamicResource PrimaryBorderBrush}" />
-            </ControlTemplate>
-        </Setter>
-    </Style>
-</Styles>
+                                        <!-- 刻度条留在上下留白（各 6）之内，不超出控件边界 -->
+                                        <TickBar
+                                            Name="TopTickBar"
+                                            Grid.ColumnSpan="3"
+                                            Height="{StaticResource SliderOutsideTickBarThemeHeight}"
+                                            Margin="0,0,0,2"
+                                            VerticalAlignment="Bottom"
+                                            Placement="Top" />
+
+                                        <TickBar
+                                            Name="BottomTickBar"
+                                            Grid.Row="2"
+                                            Grid.ColumnSpan="3"
+                                            Height="{StaticResource SliderOutsideTickBarThemeHeight}"
+                                            Margin="0,2,0,0"
+                                            VerticalAlignment="Top"
+                                            Placement="Bottom" />
+
+                                        <Track
+                                            Name="PART_Track"
+                                            Grid.Row="1"
+                                            Grid.ColumnSpan="3"
+                                            Margin="2,0"
+                                            ClipToBounds="False"
+                                            IsDirectionReversed="{TemplateBinding IsDirectionReversed}"
+                                            Maximum="{TemplateBinding Maximum}"
+                                            Minimum="{TemplateBinding Minimum}"
+                                            Orientation="Horizontal"
+                                            Value="{TemplateBinding Value, Mode=TwoWay}">
+                                            <!-- 已填充部分 -->
+                                            <Track.DecreaseButton>
+                                                <RepeatButton
+                                                    Name="PART_DecreaseButton"
+                                                    Focusable="False"
+                                                    HorizontalAlignment="Stretch"
+                                                    VerticalAlignment="Stretch"
+                                                    Background="{TemplateBinding Foreground}">
+                                                    <RepeatButton.Template>
+                                                        <ControlTemplate>
+                                                            <Grid>
+                                                                <Border
+                                                                    Name="FocusTarget"
+                                                                    Margin="0,-10"
+                                                                    Background="Transparent" />
+                                                                <Border
+                                                                    Name="TrackBackground"
+                                                                    Height="{StaticResource SliderTrackThemeHeight}"
+                                                                    VerticalAlignment="Center"
+                                                                    Background="{TemplateBinding Background}"
+                                                                    CornerRadius="{StaticResource SliderTrackCornerRadius}" />
+                                                            </Grid>
+                                                        </ControlTemplate>
+                                                    </RepeatButton.Template>
+                                                </RepeatButton>
+                                            </Track.DecreaseButton>
+                                            <!-- 未填充部分 -->
+                                            <Track.IncreaseButton>
+                                                <RepeatButton
+                                                    Name="PART_IncreaseButton"
+                                                    Focusable="False"
+                                                    HorizontalAlignment="Stretch"
+                                                    VerticalAlignment="Stretch"
+                                                    Background="{TemplateBinding Background}">
+                                                    <RepeatButton.Template>
+                                                        <ControlTemplate>
+                                                            <Grid>
+                                                                <Border
+                                                                    Name="FocusTarget"
+                                                                    Margin="0,-10"
+                                                                    Background="Transparent" />
+                                                                <Border
+                                                                    Name="TrackBackground"
+                                                                    Height="{StaticResource SliderTrackThemeHeight}"
+                                                                    VerticalAlignment="Center"
+                                                                    Background="{TemplateBinding Background}"
+                                                                    CornerRadius="{StaticResource SliderTrackCornerRadius}" />
+                                                            </Grid>
+                                                        </ControlTemplate>
+                                                    </RepeatButton.Template>
+                                                </RepeatButton>
+                                            </Track.IncreaseButton>
+                                            <Thumb
+                                                Name="thumb"
+                                                Width="{StaticResource SliderHorizontalThumbWidth}"
+                                                Height="{StaticResource SliderHorizontalThumbHeight}"
+                                                Margin="0"
+                                                Padding="0"
+                                                DataContext="{TemplateBinding Value}"
+                                                Theme="{StaticResource SliderThumbStyle}" />
+                                        </Track>
+                                    </Grid>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </DataValidationErrors>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+
+        <!-- 纵向 -->
+        <Style Selector="^:vertical">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <DataValidationErrors>
+                        <Border
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            ClipToBounds="False"
+                            CornerRadius="{StaticResource SliderTrackCornerRadius}">
+                            <Grid
+                                Name="grid"
+                                Margin="{TemplateBinding Padding}"
+                                ClipToBounds="False"
+                                RowDefinitions="Auto,*">
+                                <Grid x:Name="SliderContainer" Grid.Row="1" Background="Transparent" ClipToBounds="False">
+                                    <Grid.Styles>
+                                        <Style Selector="TickBar">
+                                            <Setter Property="ReservedSpace" Value="{Binding #PART_Track.Thumb.Bounds}" />
+                                        </Style>
+                                    </Grid.Styles>
+                                    <!-- 控件比内容宽时，轨道在水平方向居中 -->
+                                    <Grid
+                                        x:Name="VerticalTemplate"
+                                        MinWidth="{StaticResource SliderVerticalWidth}"
+                                        HorizontalAlignment="Center"
+                                        ClipToBounds="False"
+                                        RowDefinitions="*,Auto,Auto">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="{StaticResource SliderPreContentMargin}" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="{StaticResource SliderPostContentMargin}" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- 刻度条留在左右留白（各 6）之内，不超出控件边界 -->
+                                        <TickBar
+                                            Name="LeftTickBar"
+                                            Grid.RowSpan="3"
+                                            Width="{StaticResource SliderOutsideTickBarThemeHeight}"
+                                            Margin="0,0,2,0"
+                                            HorizontalAlignment="Right"
+                                            Placement="Left" />
+
+                                        <TickBar
+                                            Name="RightTickBar"
+                                            Grid.RowSpan="3"
+                                            Grid.Column="2"
+                                            Width="{StaticResource SliderOutsideTickBarThemeHeight}"
+                                            Margin="2,0,0,0"
+                                            HorizontalAlignment="Left"
+                                            Placement="Right" />
+
+                                        <Track
+                                            Name="PART_Track"
+                                            Grid.RowSpan="3"
+                                            Grid.Column="1"
+                                            Margin="0,2"
+                                            IsDirectionReversed="{TemplateBinding IsDirectionReversed}"
+                                            Maximum="{TemplateBinding Maximum}"
+                                            Minimum="{TemplateBinding Minimum}"
+                                            Orientation="Vertical"
+                                            Value="{TemplateBinding Value, Mode=TwoWay}">
+                                            <Track.DecreaseButton>
+                                                <RepeatButton
+                                                    Name="PART_DecreaseButton"
+                                                    Focusable="False"
+                                                    HorizontalAlignment="Stretch"
+                                                    VerticalAlignment="Stretch"
+                                                    Background="{TemplateBinding Foreground}">
+                                                    <RepeatButton.Template>
+                                                        <ControlTemplate>
+                                                            <Grid>
+                                                                <Border
+                                                                    Name="FocusTarget"
+                                                                    Margin="-10,0"
+                                                                    Background="Transparent" />
+                                                                <Border
+                                                                    Name="TrackBackground"
+                                                                    Width="{StaticResource SliderTrackThemeHeight}"
+                                                                    HorizontalAlignment="Center"
+                                                                    Background="{TemplateBinding Background}"
+                                                                    CornerRadius="{StaticResource SliderTrackCornerRadius}" />
+                                                            </Grid>
+                                                        </ControlTemplate>
+                                                    </RepeatButton.Template>
+                                                </RepeatButton>
+                                            </Track.DecreaseButton>
+                                            <Track.IncreaseButton>
+                                                <RepeatButton
+                                                    Name="PART_IncreaseButton"
+                                                    Focusable="False"
+                                                    HorizontalAlignment="Stretch"
+                                                    VerticalAlignment="Stretch"
+                                                    Background="{TemplateBinding Background}">
+                                                    <RepeatButton.Template>
+                                                        <ControlTemplate>
+                                                            <Grid>
+                                                                <Border
+                                                                    Name="FocusTarget"
+                                                                    Margin="-10,0"
+                                                                    Background="Transparent" />
+                                                                <Border
+                                                                    Name="TrackBackground"
+                                                                    Width="{StaticResource SliderTrackThemeHeight}"
+                                                                    HorizontalAlignment="Center"
+                                                                    Background="{TemplateBinding Background}"
+                                                                    CornerRadius="{StaticResource SliderTrackCornerRadius}" />
+                                                            </Grid>
+                                                        </ControlTemplate>
+                                                    </RepeatButton.Template>
+                                                </RepeatButton>
+                                            </Track.IncreaseButton>
+                                            <Thumb
+                                                Name="SliderThumb"
+                                                Width="{StaticResource SliderVerticalThumbWidth}"
+                                                Height="{StaticResource SliderVerticalThumbHeight}"
+                                                Margin="0"
+                                                Padding="0"
+                                                DataContext="{TemplateBinding Value}"
+                                                Theme="{StaticResource SliderThumbStyle}" />
+                                        </Track>
+                                    </Grid>
+                                </Grid>
+                            </Grid>
+                        </Border>
+                    </DataValidationErrors>
+                </ControlTemplate>
+            </Setter>
+        </Style>
+
+        <!-- 刻度：仅在设置了 TickPlacement 时显示 -->
+        <Style Selector="^ /template/ TickBar">
+            <Setter Property="Fill" Value="{DynamicResource PrimaryForegroundTertiaryBrush}" />
+            <Setter Property="TickFrequency" Value="{TemplateBinding Slider.TickFrequency}" />
+            <Setter Property="Orientation" Value="{TemplateBinding Slider.Orientation}" />
+            <Setter Property="Minimum" Value="{TemplateBinding Slider.Minimum}" />
+            <Setter Property="Maximum" Value="{TemplateBinding Slider.Maximum}" />
+            <Setter Property="IsVisible" Value="False" />
+            <Setter Property="IsDirectionReversed" Value="{TemplateBinding IsDirectionReversed}" />
+            <Setter Property="Ticks" Value="{TemplateBinding Ticks}" />
+        </Style>
+
+        <Style Selector="^[TickPlacement=TopLeft] /template/ TickBar#LeftTickBar, ^[TickPlacement=Outside] /template/ TickBar#LeftTickBar">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^[TickPlacement=TopLeft] /template/ TickBar#TopTickBar, ^[TickPlacement=Outside] /template/ TickBar#TopTickBar">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^[TickPlacement=BottomRight] /template/ TickBar#BottomTickBar, ^[TickPlacement=Outside] /template/ TickBar#BottomTickBar">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+        <Style Selector="^[TickPlacement=BottomRight] /template/ TickBar#RightTickBar, ^[TickPlacement=Outside] /template/ TickBar#RightTickBar">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+
+        <!-- 悬停 -->
+        <Style Selector="^:pointerover /template/ RepeatButton#PART_IncreaseButton">
+            <Setter Property="Background" Value="{DynamicResource PrimarySubtleBackgroundHoverBrush}" />
+        </Style>
+        <Style Selector="^:pointerover /template/ RepeatButton#PART_DecreaseButton">
+            <Setter Property="Background" Value="{DynamicResource AccentBackgroundHoverBrush}" />
+        </Style>
+        <Style Selector="^:pointerover /template/ Thumb">
+            <Setter Property="Background" Value="{DynamicResource AccentBackgroundHoverBrush}" />
+        </Style>
+
+        <!-- 按下 -->
+        <Style Selector="^:pressed /template/ RepeatButton#PART_DecreaseButton">
+            <Setter Property="Background" Value="{DynamicResource AccentBackgroundPressedBrush}" />
+        </Style>
+        <Style Selector="^:pressed /template/ Thumb">
+            <Setter Property="Background" Value="{DynamicResource AccentBackgroundPressedBrush}" />
+        </Style>
+
+        <!-- 禁用 -->
+        <Style Selector="^:disabled">
+            <Style Selector="^ /template/ RepeatButton#PART_DecreaseButton">
+                <Setter Property="Background" Value="{DynamicResource PrimaryDisabledForegroundBrush}" />
+            </Style>
+            <Style Selector="^ /template/ RepeatButton#PART_IncreaseButton">
+                <Setter Property="Background" Value="{DynamicResource SurfaceControlDisabledBrush}" />
+            </Style>
+            <Style Selector="^ /template/ Thumb">
+                <Setter Property="Background" Value="{DynamicResource PrimaryDisabledForegroundBrush}" />
+            </Style>
+            <Style Selector="^ /template/ TickBar">
+                <Setter Property="Fill" Value="{DynamicResource PrimaryDisabledForegroundBrush}" />
+            </Style>
+        </Style>
+
+        <!-- 校验错误 -->
+        <Style Selector="^:error">
+            <Setter Property="Foreground" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+            <Style Selector="^ /template/ Thumb">
+                <Setter Property="Background" Value="{DynamicResource SystemFillColorCriticalBrush}" />
+            </Style>
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

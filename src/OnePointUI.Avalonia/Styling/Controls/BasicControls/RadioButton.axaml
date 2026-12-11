@@ -1,165 +1,162 @@
-<Styles xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Design.PreviewWith>
-        <Border Padding="20">
-            <StackPanel Spacing="10">
-                <RadioButton GroupName="g1">Option A</RadioButton>
-                <RadioButton GroupName="g1" IsChecked="True">Option B</RadioButton>
-                <RadioButton GroupName="g1" IsEnabled="False">Disabled</RadioButton>
-                <RadioButton GroupName="g1" IsChecked="True" IsEnabled="False">Disabled checked</RadioButton>
-            </StackPanel>
-        </Border>
-    </Design.PreviewWith>
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:system="clr-namespace:System;assembly=System.Runtime">
 
-    <Style Selector="RadioButton">
+    <system:Double x:Key="RadioButtonBorderThemeThickness">1</system:Double>
+
+    <ControlTheme x:Key="{x:Type RadioButton}" TargetType="RadioButton">
+        <Setter Property="Background" Value="Transparent" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ControlStrongStrokeBrush}" />
+        <Setter Property="Padding" Value="8,0,0,0" />
+        <Setter Property="HorizontalAlignment" Value="Left" />
+        <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="HorizontalContentAlignment" Value="Left" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="FontSize" Value="13" />
-        <Setter Property="Margin" Value="5" />
+        <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+        <Setter Property="FocusAdorner" Value="{StaticResource ControlFocusAdorner}" />
         <Setter Property="Template">
             <ControlTemplate>
-                <Grid>
-                    <Border HorizontalAlignment="Stretch"
-                            VerticalAlignment="Stretch"
-                            Background="#01FFFFFF"
-                            Opacity="0.0001" />
-                    <StackPanel Orientation="Horizontal">
-                        <Border Name="Path_OuterRing"
-                                CornerRadius="100"
-                                BorderThickness="1"
-                                BorderBrush="{DynamicResource PrimaryBorderBrush}"
-                                ClipToBounds="True"
-                                Width="22" Height="22"
-                                Margin="0,1,0,1">
-                            <Panel>
-                                <Border Name="Path_HoverRing"
-                                        HorizontalAlignment="Stretch"
-                                        VerticalAlignment="Stretch"
-                                        CornerRadius="100"
-                                        Background="{DynamicResource AccentSubtleBrush}"
-                                        Opacity="0" />
-                                <Ellipse Name="Path_Check"
-                                         Width="10" Height="10"
-                                         HorizontalAlignment="Center"
-                                         VerticalAlignment="Center"
-                                         Fill="{DynamicResource BackgroundBrush}"
-                                         IsVisible="False" />
-                            </Panel>
-                        </Border>
+                <Border
+                    Name="Root"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}">
+                    <Grid ColumnDefinitions="20,*">
+                        <Grid
+                            Grid.Column="0"
+                            Height="32"
+                            VerticalAlignment="Center">
+                            <!-- 未选中的外圈 -->
+                            <Ellipse
+                                Name="OuterEllipse"
+                                Width="20"
+                                Height="20"
+                                Fill="{DynamicResource SurfaceControlBrush}"
+                                Stroke="{DynamicResource ControlStrongStrokeBrush}"
+                                StrokeThickness="{StaticResource RadioButtonBorderThemeThickness}">
+                                <Ellipse.Transitions>
+                                    <Transitions>
+                                        <DoubleTransition Property="Opacity" Duration="0:0:0.12" />
+                                        <BrushTransition Property="Fill" Duration="0:0:0.12" />
+                                        <BrushTransition Property="Stroke" Duration="0:0:0.12" />
+                                    </Transitions>
+                                </Ellipse.Transitions>
+                            </Ellipse>
 
-                        <ContentPresenter Content="{TemplateBinding Content}"
-                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                          Margin="10,0,0,0"
-                                          FontSize="{TemplateBinding FontSize}"
-                                          Foreground="{TemplateBinding Foreground}" />
-                    </StackPanel>
-                </Grid>
+                            <!-- 选中后显示的主题色外圈 -->
+                            <Ellipse
+                                Name="CheckOuterEllipse"
+                                Width="20"
+                                Height="20"
+                                Fill="{DynamicResource AccentBackgroundBrush}"
+                                Opacity="0"
+                                Stroke="{DynamicResource AccentBackgroundBrush}"
+                                StrokeThickness="{StaticResource RadioButtonBorderThemeThickness}">
+                                <Ellipse.Transitions>
+                                    <Transitions>
+                                        <DoubleTransition Property="Opacity" Duration="0:0:0.12" />
+                                        <BrushTransition Property="Fill" Duration="0:0:0.12" />
+                                    </Transitions>
+                                </Ellipse.Transitions>
+                            </Ellipse>
+
+                            <!-- 中心的圆点 -->
+                            <Ellipse
+                                Name="CheckGlyph"
+                                Width="8"
+                                Height="8"
+                                Fill="{DynamicResource AccentForegroundBrush}"
+                                Opacity="0"
+                                RenderTransform="scale(0.5)"
+                                RenderTransformOrigin="50%,50%">
+                                <Ellipse.Transitions>
+                                    <Transitions>
+                                        <DoubleTransition Property="Opacity" Duration="0:0:0.12" />
+                                        <TransformOperationsTransition
+                                            Easing="{StaticResource FluentDecelerateEasing}"
+                                            Property="RenderTransform"
+                                            Duration="0:0:0.167" />
+                                    </Transitions>
+                                </Ellipse.Transitions>
+                            </Ellipse>
+                        </Grid>
+
+                        <ContentPresenter
+                            Name="ContentPresenter"
+                            Grid.Column="1"
+                            Margin="{TemplateBinding Padding}"
+                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            TextBlock.Foreground="{TemplateBinding Foreground}" />
+                    </Grid>
+                </Border>
             </ControlTemplate>
         </Setter>
 
-        <Style Selector="^:pointerover Border#Path_HoverRing">
-            <Setter Property="Opacity" Value="1" />
-        </Style>
-        <Style Selector="^:pointerover Border#Path_OuterRing">
-            <Setter Property="BorderBrush" Value="{DynamicResource AccentBorderHoverBrush}" />
+        <!-- 没有内容时不留文字间距 -->
+        <Style Selector="^ /template/ ContentPresenter#ContentPresenter:empty">
+            <Setter Property="Margin" Value="0" />
         </Style>
 
-        <Style Selector="^:checked Border#Path_OuterRing">
-            <Setter Property="BorderBrush" Value="{DynamicResource AccentBackgroundBrush}" />
-            <Setter Property="BorderThickness" Value="5" />
+        <!-- 悬停 -->
+        <Style Selector="^:pointerover /template/ Ellipse#OuterEllipse">
+            <Setter Property="Fill" Value="{DynamicResource SurfaceControlHoverBrush}" />
+            <Setter Property="Stroke" Value="{DynamicResource PrimaryForegroundSecondaryBrush}" />
         </Style>
-        <Style Selector="^:checked Ellipse#Path_Check">
-            <Setter Property="IsVisible" Value="True" />
+        <Style Selector="^:pointerover /template/ Ellipse#CheckOuterEllipse">
+            <Setter Property="Fill" Value="{DynamicResource AccentBackgroundHoverBrush}" />
+            <Setter Property="Stroke" Value="{DynamicResource AccentBackgroundHoverBrush}" />
         </Style>
-        <Style Selector="^:checked Border#Path_HoverRing">
+
+        <!-- 按下 -->
+        <Style Selector="^:pressed /template/ Ellipse#OuterEllipse">
+            <Setter Property="Fill" Value="{DynamicResource SurfaceControlPressedBrush}" />
+            <Setter Property="Stroke" Value="{DynamicResource ControlStrokeBrush}" />
+        </Style>
+        <Style Selector="^:pressed /template/ Ellipse#CheckOuterEllipse">
+            <Setter Property="Fill" Value="{DynamicResource AccentBackgroundPressedBrush}" />
+            <Setter Property="Stroke" Value="{DynamicResource AccentBackgroundPressedBrush}" />
+        </Style>
+
+        <!-- 选中 -->
+        <Style Selector="^:checked /template/ Ellipse#OuterEllipse">
             <Setter Property="Opacity" Value="0" />
         </Style>
-
-        <Style Selector="^:pressed Border#Path_HoverRing">
-            <Setter Property="Background" Value="{DynamicResource AccentSubtlePressedBrush}" />
+        <Style Selector="^:checked /template/ Ellipse#CheckOuterEllipse">
             <Setter Property="Opacity" Value="1" />
         </Style>
+        <Style Selector="^:checked /template/ Ellipse#CheckGlyph">
+            <Setter Property="Opacity" Value="1" />
+            <Setter Property="RenderTransform" Value="scale(1)" />
+        </Style>
+        <Style Selector="^:checked:pointerover /template/ Ellipse#CheckGlyph">
+            <Setter Property="RenderTransform" Value="scale(1.2)" />
+        </Style>
+        <Style Selector="^:checked:pressed /template/ Ellipse#CheckGlyph">
+            <Setter Property="RenderTransform" Value="scale(0.8)" />
+        </Style>
 
+        <!-- 禁用 -->
         <Style Selector="^:disabled">
-            <Setter Property="Opacity" Value="0.5" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryDisabledForegroundBrush}" />
         </Style>
-    </Style>
-    
-    <Style Selector="RadioButton.Vertical">
-        <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
-        <Setter Property="HorizontalContentAlignment" Value="Left" />
-        <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="FontSize" Value="13" />
-        <Setter Property="Margin" Value="5" />
-        <Setter Property="Template">
-            <ControlTemplate>
-                <Grid>
-                    <Border HorizontalAlignment="Stretch"
-                            VerticalAlignment="Stretch"
-                            Background="#01FFFFFF"
-                            Opacity="0.0001" />
-                    <StackPanel Orientation="Vertical">
-                        <ContentPresenter Content="{TemplateBinding Content}"
-                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
-                                          Margin="0,0,0,0"
-                                          FontSize="{TemplateBinding FontSize}"
-                                          Foreground="{TemplateBinding Foreground}" />
-                        
-                        <Border Name="Path_OuterRing"
-                                CornerRadius="100"
-                                BorderThickness="1"
-                                BorderBrush="{DynamicResource PrimaryBorderBrush}"
-                                ClipToBounds="True"
-                                Width="22" Height="22"
-                                Margin="0,1,0,1">
-                            <Panel>
-                                <Border Name="Path_HoverRing"
-                                        HorizontalAlignment="Stretch"
-                                        VerticalAlignment="Stretch"
-                                        CornerRadius="100"
-                                        Background="{DynamicResource AccentSubtleBrush}"
-                                        Opacity="0" />
-                                <Ellipse Name="Path_Check"
-                                         Width="10" Height="10"
-                                         HorizontalAlignment="Center"
-                                         VerticalAlignment="Center"
-                                         Fill="{DynamicResource BackgroundBrush}"
-                                         IsVisible="False" />
-                            </Panel>
-                        </Border>
-                    </StackPanel>
-                </Grid>
-            </ControlTemplate>
-        </Setter>
+        <Style Selector="^:disabled /template/ Ellipse#OuterEllipse">
+            <Setter Property="Fill" Value="{DynamicResource SurfaceControlDisabledBrush}" />
+            <Setter Property="Stroke" Value="{DynamicResource ControlStrokeBrush}" />
+        </Style>
+        <Style Selector="^:disabled /template/ Ellipse#CheckOuterEllipse">
+            <Setter Property="Fill" Value="{DynamicResource SurfaceControlDisabledBrush}" />
+            <Setter Property="Stroke" Value="{DynamicResource ControlStrokeBrush}" />
+        </Style>
+        <Style Selector="^:disabled /template/ Ellipse#CheckGlyph">
+            <Setter Property="Fill" Value="{DynamicResource PrimaryDisabledForegroundBrush}" />
+        </Style>
+    </ControlTheme>
 
-        <Style Selector="^:pointerover Border#Path_HoverRing">
-            <Setter Property="Opacity" Value="1" />
-        </Style>
-        <Style Selector="^:pointerover Border#Path_OuterRing">
-            <Setter Property="BorderBrush" Value="{DynamicResource AccentBorderHoverBrush}" />
-        </Style>
-
-        <Style Selector="^:checked Border#Path_OuterRing">
-            <Setter Property="BorderBrush" Value="{DynamicResource AccentBackgroundBrush}" />
-            <Setter Property="BorderThickness" Value="5" />
-        </Style>
-        <Style Selector="^:checked Ellipse#Path_Check">
-            <Setter Property="IsVisible" Value="True" />
-        </Style>
-        <Style Selector="^:checked Border#Path_HoverRing">
-            <Setter Property="Opacity" Value="0" />
-        </Style>
-
-        <Style Selector="^:pressed Border#Path_HoverRing">
-            <Setter Property="Background" Value="{DynamicResource AccentSubtlePressedBrush}" />
-            <Setter Property="Opacity" Value="1" />
-        </Style>
-
-        <Style Selector="^:disabled">
-            <Setter Property="Opacity" Value="0.5" />
-        </Style>
-    </Style>
-</Styles>
+</ResourceDictionary>

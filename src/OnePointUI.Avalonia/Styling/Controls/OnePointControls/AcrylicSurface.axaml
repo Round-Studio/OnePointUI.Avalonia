@@ -1,0 +1,165 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls;assembly=OnePointUI.Avalonia">
+
+    <!-- 亚克力表面：背景模糊 + 亮度层 + 色调层 + 光泽层，外加 Reveal 描边 -->
+    <ControlTheme x:Key="{x:Type controls:AcrylicSurface}" TargetType="controls:AcrylicSurface">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="IsBackdropEnabled" Value="{DynamicResource BackdropIsEnabled}" />
+        <Setter Property="BlurEffect" Value="{DynamicResource BackdropAcrylicEffect}" />
+        <Setter Property="LuminosityBrush" Value="{DynamicResource AcrylicLuminositySurfaceBrush}" />
+        <Setter Property="TintBrush" Value="{DynamicResource AcrylicSurfaceBrush}" />
+        <Setter Property="SheenBrush" Value="{DynamicResource AcrylicNoiseTintBrush}" />
+        <Setter Property="SpecularBorderBrush" Value="{DynamicResource AcrylicSpecularBevelBrush}" />
+        <Setter Property="FallbackBrush" Value="{DynamicResource AcrylicSurfaceFallbackBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource DividerStrokeBrush}" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="CornerRadius" Value="0" />
+        <Setter Property="ElevationShadow" Value="{DynamicResource FlyoutShadow}" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        <Setter Property="ClipToBounds" Value="False" />
+        <Setter Property="Template">
+            <ControlTemplate TargetType="controls:AcrylicSurface">
+                <Border
+                    Name="PART_ShadowBorder"
+                    Background="{x:Null}"
+                    ClipToBounds="False"
+                    CornerRadius="{TemplateBinding CornerRadius}">
+                    <Panel>
+                        <Border
+                            Name="PART_BackdropBorder"
+                            BackdropEffect="{TemplateBinding BlurEffect}"
+                            BackdropEffectBoundsSource="Layout"
+                            BackdropEffectCache="Retained"
+                            Background="{x:Null}"
+                            BorderThickness="0"
+                            ClipToBounds="True"
+                            CornerRadius="{TemplateBinding CornerRadius}">
+                            <Panel Background="{TemplateBinding Background}">
+                                <Border
+                                    Name="PART_LuminosityLayer"
+                                    Background="{TemplateBinding LuminosityBrush}"
+                                    CornerRadius="{TemplateBinding CornerRadius}"
+                                    IsHitTestVisible="False"
+                                    Opacity="1">
+                                    <Border.Transitions>
+                                        <Transitions>
+                                            <BrushTransition Property="Background" Duration="0:0:0.167" />
+                                            <DoubleTransition Property="Opacity" Duration="0:0:0.167" />
+                                        </Transitions>
+                                    </Border.Transitions>
+                                </Border>
+                                <Border
+                                    Name="PART_TintLayer"
+                                    Background="{TemplateBinding TintBrush}"
+                                    CornerRadius="{TemplateBinding CornerRadius}"
+                                    IsHitTestVisible="False"
+                                    Opacity="{TemplateBinding TintOpacity}">
+                                    <Border.Transitions>
+                                        <Transitions>
+                                            <BrushTransition Property="Background" Duration="0:0:0.167" />
+                                            <DoubleTransition Property="Opacity" Duration="0:0:0.167" />
+                                        </Transitions>
+                                    </Border.Transitions>
+                                </Border>
+                                <Border
+                                    Name="PART_SheenLayer"
+                                    Background="{TemplateBinding SheenBrush}"
+                                    CornerRadius="{TemplateBinding CornerRadius}"
+                                    IsHitTestVisible="False"
+                                    Opacity="1">
+                                    <Border.Transitions>
+                                        <Transitions>
+                                            <DoubleTransition Property="Opacity" Duration="0:0:0.167" />
+                                        </Transitions>
+                                    </Border.Transitions>
+                                </Border>
+                                <ContentPresenter
+                                    Name="PART_ContentPresenter"
+                                    Margin="{TemplateBinding BorderThickness}"
+                                    Padding="{TemplateBinding Padding}"
+                                    HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                    VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                    Content="{TemplateBinding Content}"
+                                    ContentTemplate="{TemplateBinding ContentTemplate}" />
+                            </Panel>
+                        </Border>
+                        <Border
+                            Name="PART_OuterBorder"
+                            Background="{x:Null}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            IsHitTestVisible="False" />
+                        <controls:RevealOverlay
+                            Name="PART_RevealOverlay"
+                            CornerRadius="{TemplateBinding CornerRadius}"
+                            IsRevealEnabled="{TemplateBinding IsRevealEnabled}"
+                            Mode="{TemplateBinding RevealMode}"
+                            Tone="{TemplateBinding RevealTone}" />
+                    </Panel>
+                </Border>
+            </ControlTemplate>
+        </Setter>
+
+        <!-- 变体预设 -->
+        <Style Selector="^:flyout">
+            <Setter Property="BlurEffect" Value="{DynamicResource BackdropFlyoutEffect}" />
+            <Setter Property="LuminosityBrush" Value="{DynamicResource AcrylicLuminosityFlyoutBrush}" />
+            <Setter Property="TintBrush" Value="{DynamicResource AcrylicFlyoutBrush}" />
+            <Setter Property="FallbackBrush" Value="{DynamicResource AcrylicFlyoutFallbackBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource SurfaceFlyoutStrokeBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
+            <Setter Property="ElevationShadow" Value="{DynamicResource FlyoutShadow}" />
+        </Style>
+
+        <Style Selector="^:card">
+            <Setter Property="BlurEffect" Value="{DynamicResource BackdropCardEffect}" />
+            <Setter Property="LuminosityBrush" Value="{DynamicResource AcrylicLuminosityCardBrush}" />
+            <Setter Property="TintBrush" Value="{DynamicResource AcrylicCardBrush}" />
+            <Setter Property="FallbackBrush" Value="{DynamicResource AcrylicCardFallbackBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="{DynamicResource CardCornerRadius}" />
+            <Setter Property="ElevationShadow" Value="{DynamicResource CardShadow}" />
+        </Style>
+
+        <Style Selector="^:subtle">
+            <Setter Property="BlurEffect" Value="{DynamicResource BackdropSubtleEffect}" />
+            <Setter Property="LuminosityBrush" Value="{DynamicResource AcrylicLuminositySubtleBrush}" />
+            <Setter Property="TintBrush" Value="{DynamicResource AcrylicSubtleBrush}" />
+            <Setter Property="FallbackBrush" Value="{DynamicResource AcrylicSubtleFallbackBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeBrush}" />
+            <Setter Property="BorderThickness" Value="0" />
+            <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+        </Style>
+
+        <!-- 缓存模式：Volatile 用于内容频繁变化的表面 -->
+        <Style Selector="^:volatile-cache /template/ Border#PART_BackdropBorder">
+            <Setter Property="BackdropEffectCache" Value="Volatile" />
+        </Style>
+
+        <!-- 外侧投影 -->
+        <Style Selector="^:shadow /template/ Border#PART_ShadowBorder">
+            <Setter Property="BoxShadow" Value="{TemplateBinding ElevationShadow}" />
+        </Style>
+
+        <!-- 背景效果被关闭时退回到不透明的备用画刷 -->
+        <Style Selector="^:backdrop-fallback /template/ Border#PART_BackdropBorder">
+            <Setter Property="BackdropEffect" Value="{x:Null}" />
+        </Style>
+        <Style Selector="^:backdrop-fallback /template/ Border#PART_LuminosityLayer">
+            <Setter Property="Opacity" Value="0" />
+        </Style>
+        <Style Selector="^:backdrop-fallback /template/ Border#PART_SheenLayer">
+            <Setter Property="Opacity" Value="0" />
+        </Style>
+        <Style Selector="^:backdrop-fallback /template/ Border#PART_TintLayer">
+            <Setter Property="Background" Value="{TemplateBinding FallbackBrush}" />
+            <Setter Property="Opacity" Value="1" />
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

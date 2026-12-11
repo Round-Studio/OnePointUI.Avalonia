@@ -5,6 +5,7 @@ using Avalonia.Controls;
 using Avalonia.Input;
 using Avalonia.Interactivity;
 using Avalonia.Threading;
+using Avalonia.VisualTree;
 
 namespace OnePointUI.Avalonia.Behaviors
 {
@@ -66,6 +67,12 @@ namespace OnePointUI.Avalonia.Behaviors
             if (args.Handled) return;
             var sv = (ScrollViewer)sender!;
 
+            // 平滑滚动现在对所有 ScrollViewer 生效，嵌套时（页面里套列表、文本框等）
+            // 隧道阶段外层会先收到事件。鼠标下方如果还有能朝这个方向滚动的内层 ScrollViewer，
+            // 这里放行，让内层去处理；内层滚到头后外层再接管。
+            if (HasNestedScrollable(sv, args))
+                return;
+
             args.Handled = true;
 
             var delta = args.Delta;
@@ -87,6 +94,35 @@ namespace OnePointUI.Avalonia.Behaviors
                 sv.SetValue(AnimationStateProperty, state);
             }
             state.StartAnimation(target);
+        }
+
+        /// <summary>
+        ///     从事件源往上找到 <paramref name="sv" /> 为止，中间是否存在能朝滚轮方向滚动的 ScrollViewer。
+        /// </summary>
+        private static bool HasNestedScrollable(ScrollViewer sv, PointerWheelEventArgs args)
+        {
+            for (var visual = args.Source as Visual; visual != null && visual != sv; visual = visual.GetVisualParent())
+            {
+                if (visual is ScrollViewer nested && CanScroll(nested, args.Delta))
+                    return true;
+            }
+
+            return false;
+        }
+
+        private static bool CanScroll(ScrollViewer sv, Vector delta)
+        {
+            const double epsilon = 0.01;
+            var maxX = Math.Max(0, sv.Extent.Width - sv.Viewport.Width);
+            var maxY = Math.Max(0, sv.Extent.Height - sv.Viewport.Height);
+
+            if (Math.Abs(delta.Y) > 0)
+                return delta.Y < 0 ? sv.Offset.Y < maxY - epsilon : sv.Offset.Y > epsilon;
+
+            if (Math.Abs(delta.X) > 0)
+                return delta.X < 0 ? sv.Offset.X < maxX - epsilon : sv.Offset.X > epsilon;
+
+            return false;
         }
 
         private class ScrollAnimationState

@@ -2,24 +2,46 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:controls="using:OnePointUI.Avalonia.Styling.Controls.OnePointControls.Navigation.LeftSelectBar">
     <Design.PreviewWith>
-        <controls:LeftSelectBar>
-            <controls:LeftSelectBarItem ItemText="111" />
-            <controls:LeftSelectBarItem ItemText="111" />
-            <controls:LeftSelectBarItem ItemText="111" />
-        </controls:LeftSelectBar>
+        <Border Width="280" Padding="8" Background="#2D2D2D">
+            <controls:LeftSelectBar>
+                <controls:LeftSelectBarItem Glyph="&#xE80F;" ItemText="Home" />
+                <controls:LeftSelectBarItem Glyph="&#xE8B7;" ItemText="Files" IsSelected="True" />
+                <controls:LeftSelectBarItem Glyph="&#xE721;" ItemText="Search" />
+                <controls:LeftSelectBarItem Glyph="&#xE713;" ItemText="Settings" />
+            </controls:LeftSelectBar>
+        </Border>
     </Design.PreviewWith>
 
+    <!-- 导航栏：竖排的导航项，四周留出内边距，项目之间间隔 4，项目过多时可滚动 -->
     <Style Selector="controls|LeftSelectBar">
+        <Setter Property="Padding" Value="4" />
+        <Setter Property="ScrollViewer.HorizontalScrollBarVisibility" Value="Disabled" />
+        <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Auto" />
         <Setter Property="ItemsPanel">
             <ItemsPanelTemplate>
-                <StackPanel Margin="0,0" Spacing="8" Orientation="Vertical" />
+                <StackPanel Orientation="Vertical" Spacing="4" />
             </ItemsPanelTemplate>
         </Setter>
-        <!-- Set Defaults -->
         <Setter Property="Template">
             <ControlTemplate>
-                <ItemsPresenter Name="PART_ItemsPresenter"
-                                ItemsPanel="{TemplateBinding ItemsPanel}" />
+                <Border
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    ClipToBounds="True">
+                    <ScrollViewer
+                        Name="PART_ScrollViewer"
+                        AllowAutoHide="{TemplateBinding (ScrollViewer.AllowAutoHide)}"
+                        HorizontalScrollBarVisibility="{TemplateBinding (ScrollViewer.HorizontalScrollBarVisibility)}"
+                        IsScrollChainingEnabled="{TemplateBinding (ScrollViewer.IsScrollChainingEnabled)}"
+                        VerticalScrollBarVisibility="{TemplateBinding (ScrollViewer.VerticalScrollBarVisibility)}">
+                        <ItemsPresenter
+                            Name="PART_ItemsPresenter"
+                            Margin="{TemplateBinding Padding}"
+                            ItemsPanel="{TemplateBinding ItemsPanel}" />
+                    </ScrollViewer>
+                </Border>
             </ControlTemplate>
         </Setter>
     </Style>

@@ -1,0 +1,215 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:animations="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls.Animations;assembly=OnePointUI.Avalonia"
+                    xmlns:controls="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls;assembly=OnePointUI.Avalonia">
+
+    <!-- 列表项：悬停 / 选中通过 ActivatableToggle 的状态层淡入 -->
+    <ControlTheme x:Key="{x:Type ListBoxItem}" TargetType="ListBoxItem">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="FocusAdorner" Value="{StaticResource ControlFocusAdorner}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <animations:ActivatableToggle
+                    Activated="{TemplateBinding IsSelected}"
+                    ActiveBrush="{DynamicResource AccentSubtleBrush}"
+                    Background="{TemplateBinding Background}"
+                    CornerRadius="{TemplateBinding CornerRadius}"
+                    MouseOnBrush="{DynamicResource SurfaceSubtleHoverBrush}">
+                    <ContentPresenter
+                        Padding="{TemplateBinding Padding}"
+                        HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                        VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                        Content="{TemplateBinding Content}"
+                        ContentTemplate="{TemplateBinding ContentTemplate}"
+                        TextBlock.Foreground="{TemplateBinding Foreground}" />
+                </animations:ActivatableToggle>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:disabled">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryDisabledForegroundBrush}" />
+        </Style>
+    </ControlTheme>
+
+    <!-- 不可获取焦点的列表项 -->
+    <ControlTheme
+        x:Key="ListViewItemNotFocusableStyle"
+        BasedOn="{StaticResource {x:Type ListBoxItem}}"
+        TargetType="ListBoxItem">
+        <Setter Property="Focusable" Value="False" />
+    </ControlTheme>
+
+    <!-- 带阴影的卡片式列表项 -->
+    <ControlTheme x:Key="ListViewItemShadowStyle" TargetType="ListBoxItem">
+        <Setter Property="CornerRadius" Value="{DynamicResource CardCornerRadius}" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Panel Margin="8">
+                    <Border
+                        x:Name="ShadowBorder"
+                        Background="{DynamicResource SurfaceCardBrush}"
+                        BorderBrush="{DynamicResource CardStrokeBrush}"
+                        BorderThickness="1"
+                        BoxShadow="{DynamicResource CardShadow}"
+                        CornerRadius="{TemplateBinding CornerRadius}">
+                        <Border.Transitions>
+                            <Transitions>
+                                <BrushTransition Property="BorderBrush" Duration="0:0:0.15" />
+                                <BoxShadowsTransition
+                                    Easing="{StaticResource FluentStandardEasing}"
+                                    Property="BoxShadow"
+                                    Duration="0:0:0.2" />
+                            </Transitions>
+                        </Border.Transitions>
+                        <ContentPresenter
+                            Padding="{TemplateBinding Padding}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}" />
+                    </Border>
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:pointerover /template/ Border#ShadowBorder">
+            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBorderHoverBrush}" />
+            <Setter Property="BoxShadow" Value="{DynamicResource FlyoutShadow}" />
+        </Style>
+
+        <Style Selector="^:selected /template/ Border#ShadowBorder">
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentBackgroundBrush}" />
+            <Setter Property="BoxShadow" Value="{DynamicResource FlyoutShadow}" />
+        </Style>
+    </ControlTheme>
+
+    <ControlTheme
+        x:Key="ListViewItemShadowPinStyle"
+        BasedOn="{StaticResource ListViewItemShadowStyle}"
+        TargetType="ListBoxItem" />
+
+    <!-- 纯背景的列表项，选中时右下角出现图钉图标 -->
+    <ControlTheme x:Key="ListViewItemServerListPinStyle" TargetType="ListBoxItem">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="CornerRadius" Value="{DynamicResource CardCornerRadius}" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Panel Margin="0,4">
+                    <Border
+                        x:Name="ShadowBorder"
+                        HorizontalAlignment="Stretch"
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="{TemplateBinding CornerRadius}">
+                        <Panel>
+                            <ContentPresenter
+                                Padding="{TemplateBinding Padding}"
+                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}" />
+                            <controls:FontIcon
+                                x:Name="PinIcon"
+                                Margin="0,0,12,12"
+                                HorizontalAlignment="Right"
+                                VerticalAlignment="Bottom"
+                                FontSize="14"
+                                Foreground="{DynamicResource PrimaryAccentForegroundBrush}"
+                                Glyph="&#xE718;" />
+                        </Panel>
+                    </Border>
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^ /template/ controls|FontIcon#PinIcon">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+
+        <Style Selector="^:selected /template/ controls|FontIcon#PinIcon">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+    </ControlTheme>
+
+    <!-- 小边距的卡片式列表项 -->
+    <ControlTheme
+        x:Key="ListViewItemShadowSmallMarginStyle"
+        BasedOn="{StaticResource ListViewItemShadowStyle}"
+        TargetType="ListBoxItem">
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Panel Margin="4">
+                    <Border
+                        x:Name="ShadowBorder"
+                        Background="{DynamicResource SurfaceCardBrush}"
+                        BorderBrush="{DynamicResource CardStrokeBrush}"
+                        BorderThickness="1"
+                        BoxShadow="{DynamicResource CardShadow}"
+                        CornerRadius="{TemplateBinding CornerRadius}">
+                        <Border.Transitions>
+                            <Transitions>
+                                <BrushTransition Property="BorderBrush" Duration="0:0:0.15" />
+                                <BoxShadowsTransition
+                                    Easing="{StaticResource FluentStandardEasing}"
+                                    Property="BoxShadow"
+                                    Duration="0:0:0.2" />
+                            </Transitions>
+                        </Border.Transitions>
+                        <ContentPresenter
+                            Padding="{TemplateBinding Padding}"
+                            HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}" />
+                    </Border>
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <!-- 没有任何效果的列表项 -->
+    <ControlTheme x:Key="ListViewItemNoEffectStyle" TargetType="ListBoxItem">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Focusable" Value="False" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <ContentPresenter
+                    Padding="{TemplateBinding Padding}"
+                    HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                    VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                    Background="{TemplateBinding Background}"
+                    Content="{TemplateBinding Content}"
+                    ContentTemplate="{TemplateBinding ContentTemplate}" />
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+    <!-- 没有任何效果、但可以获取焦点的列表项 -->
+    <ControlTheme x:Key="ListViewItemNoEffectFocusableStyle" TargetType="ListBoxItem">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Focusable" Value="True" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Stretch" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <ContentPresenter
+                    Padding="{TemplateBinding Padding}"
+                    HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                    VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                    Background="{TemplateBinding Background}"
+                    Content="{TemplateBinding Content}"
+                    ContentTemplate="{TemplateBinding ContentTemplate}" />
+            </ControlTemplate>
+        </Setter>
+    </ControlTheme>
+
+</ResourceDictionary>
