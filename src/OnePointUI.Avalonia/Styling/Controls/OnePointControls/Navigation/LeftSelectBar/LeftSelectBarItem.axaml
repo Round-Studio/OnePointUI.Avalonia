@@ -3,103 +3,161 @@
         xmlns:controls="using:OnePointUI.Avalonia.Styling.Controls.OnePointControls.Navigation.LeftSelectBar"
         xmlns:onePointControls="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls">
     <Design.PreviewWith>
-        <controls:LeftSelectBar>
-            <controls:LeftSelectBarItem ItemText="111111111111" />
-            <controls:LeftSelectBarItem ItemText="111" />
-            <controls:LeftSelectBarItem ItemText="111" />
-        </controls:LeftSelectBar>
+        <Border Width="280" Padding="8" Background="#2D2D2D">
+            <controls:LeftSelectBar>
+                <controls:LeftSelectBarItem Glyph="&#xE80F;" ItemText="Home" />
+                <controls:LeftSelectBarItem Glyph="&#xE8B7;" ItemText="Files" IsSelected="True" />
+                <controls:LeftSelectBarItem Glyph="&#xE721;" ItemText="Search" />
+                <controls:LeftSelectBarItem Glyph="&#xE713;" ItemText="Settings" />
+            </controls:LeftSelectBar>
+        </Border>
     </Design.PreviewWith>
 
+    <!-- 导航项：悬停 / 按下由状态层淡入，按下时整体轻微缩小，选中时左侧出现主题色竖条 -->
     <Style Selector="controls|LeftSelectBarItem">
-        <Setter Property="CornerRadius" Value="6" />
+        <Setter Property="Background" Value="Transparent" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
-        <!-- Set Defaults -->
+        <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+        <Setter Property="Padding" Value="12,0,12,0" />
+        <Setter Property="MinHeight" Value="36" />
+        <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
+        <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="FocusAdorner" Value="{StaticResource ControlFocusAdorner}" />
         <Setter Property="Template">
             <ControlTemplate>
-                <Panel>
-                    <Border CornerRadius="{TemplateBinding CornerRadius}"
-                            Name="PART_Background"
-                            Background="{DynamicResource PrimaryBackgroundOverBrush}"
-                            Opacity="0.000001">
+                <Panel
+                    x:Name="RootPanel"
+                    RenderTransform="scale(1)"
+                    RenderTransformOrigin="50%,50%">
+                    <Panel.Transitions>
+                        <Transitions>
+                            <TransformOperationsTransition
+                                Easing="{StaticResource FluentDecelerateEasing}"
+                                Property="RenderTransform"
+                                Duration="0:0:0.083" />
+                        </Transitions>
+                    </Panel.Transitions>
+                    <Border
+                        x:Name="PART_LayoutRoot"
+                        MinHeight="{TemplateBinding MinHeight}"
+                        Background="{TemplateBinding Background}"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        TemplatedControl.IsTemplateFocusTarget="True">
                         <Border.Transitions>
                             <Transitions>
-                                <DoubleTransition Property="Opacity"
-                                                  Duration="0:0:0.38"
-                                                  Easing="QuarticEaseOut" />
+                                <BrushTransition Property="Background" Duration="0:0:0.12" />
+                            </Transitions>
+                        </Border.Transitions>
+                        <!-- 图标列固定宽度，保证各项文字左对齐 -->
+                        <Grid
+                            Margin="{TemplateBinding Padding}"
+                            ColumnDefinitions="16,*">
+                            <onePointControls:FontIcon
+                                Name="PART_Icon"
+                                Glyph="{TemplateBinding Glyph}"
+                                FontSize="16"
+                                Foreground="{TemplateBinding Foreground}"
+                                HorizontalAlignment="Center"
+                                VerticalAlignment="Center">
+                                <onePointControls:FontIcon.Transitions>
+                                    <Transitions>
+                                        <BrushTransition Property="Foreground" Duration="0:0:0.12" />
+                                    </Transitions>
+                                </onePointControls:FontIcon.Transitions>
+                            </onePointControls:FontIcon>
+                            <TextBlock
+                                Name="PART_Text"
+                                Grid.Column="1"
+                                Margin="12,0,0,0"
+                                VerticalAlignment="Center"
+                                FontSize="{TemplateBinding FontSize}"
+                                Foreground="{TemplateBinding Foreground}"
+                                Text="{TemplateBinding ItemText}"
+                                TextTrimming="CharacterEllipsis">
+                                <TextBlock.Transitions>
+                                    <Transitions>
+                                        <BrushTransition Property="Foreground" Duration="0:0:0.12" />
+                                    </Transitions>
+                                </TextBlock.Transitions>
+                            </TextBlock>
+                        </Grid>
+                    </Border>
+
+                    <!-- 选中指示条 -->
+                    <Border
+                        x:Name="PART_SelectionPill"
+                        Width="3"
+                        Height="16"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        Background="{DynamicResource AccentBackgroundBrush}"
+                        CornerRadius="1.5"
+                        IsHitTestVisible="False"
+                        Opacity="0"
+                        RenderTransform="scaleY(0.5)"
+                        RenderTransformOrigin="50%,50%">
+                        <Border.Transitions>
+                            <Transitions>
+                                <DoubleTransition Property="Opacity" Duration="0:0:0.12" />
+                                <TransformOperationsTransition
+                                    Easing="{StaticResource FluentDecelerateEasing}"
+                                    Property="RenderTransform"
+                                    Duration="0:0:0.167" />
                             </Transitions>
                         </Border.Transitions>
                     </Border>
 
-                    <Border CornerRadius="{TemplateBinding CornerRadius}"
-                            ClipToBounds="True"
-                            HorizontalAlignment="Stretch"
-                            VerticalAlignment="Stretch">
-                        <Panel>
-                            <Border Width="0"
-                                    Name="PART_AccentBackground"
-                                    VerticalAlignment="Stretch"
-                                    HorizontalAlignment="Left"
-                                    Opacity="0"
-                                    Background="{DynamicResource AccentBackgroundBrush}">
-                                <Border.Transitions>
-                                    <Transitions>
-                                        <DoubleTransition Property="Width"
-                                                          Duration="0:0:0.42"
-                                                          Easing="ExponentialEaseOut" />
-
-                                        <DoubleTransition Property="Height"
-                                                          Duration="0:0:0.42"
-                                                          Easing="ExponentialEaseOut" />
-
-                                        <DoubleTransition Property="Opacity"
-                                                          Duration="0:0:0.2"
-                                                          Easing="QuarticEaseOut" />
-                                    </Transitions>
-                                </Border.Transitions>
-                            </Border>
-                        </Panel>
-                    </Border>
-
-                    <Border CornerRadius="{TemplateBinding CornerRadius}"
-                            Padding="0,0">
-                        <StackPanel Orientation="Horizontal"
-                                    Spacing="8"
-                                    Margin="8">
-                            <onePointControls:FontIcon Glyph="{TemplateBinding Glyph}"
-                                                       Name="PART_Icon"
-                                                       FontSize="18"
-                                                       VerticalAlignment="Center"
-                                                       HorizontalAlignment="Center">
-                                <onePointControls:FontIcon.Transitions>
-                                    <Transitions>
-                                        <DoubleTransition Property="FontSize"
-                                                          Duration="0:0:0.28" />
-                                        <ThicknessTransition Property="Margin"
-                                                             Duration="0:0:0.28" />
-                                    </Transitions>
-                                </onePointControls:FontIcon.Transitions>
-                            </onePointControls:FontIcon>
-
-                            <TextBlock Text="{TemplateBinding ItemText}"
-                                       Name="PART_Text"
-                                       HorizontalAlignment="Center"
-                                       VerticalAlignment="Center" />
-                        </StackPanel>
-                    </Border>
+                    <!-- 跟随鼠标的描边光 + 悬停光斑 -->
+                    <onePointControls:RevealOverlay
+                        x:Name="PART_RevealOverlay"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        IsRevealEnabled="True"
+                        Mode="BorderAndHover"
+                        RevealBorderThickness="1"
+                        Tone="Subtle" />
                 </Panel>
             </ControlTemplate>
         </Setter>
 
-        <Style Selector="^:selected">
-            <Style Selector="^ /template/ Border#PART_AccentBackground">
-                <Setter Property="Width"
-                        Value="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}" />
-                <Setter Property="Opacity" Value="1" />
-            </Style>
+        <!-- 悬停 -->
+        <Style Selector="^:pointerover /template/ Border#PART_LayoutRoot">
+            <Setter Property="Background" Value="{DynamicResource SurfaceSubtleHoverBrush}" />
         </Style>
 
-        <Style Selector="^:pointerover /template/ Border#PART_Background">
-            <Setter Property="Opacity" Value="0.8" />
+        <!-- 按下：整体轻微缩小 -->
+        <Style Selector="^:pressed /template/ Border#PART_LayoutRoot">
+            <Setter Property="Background" Value="{DynamicResource SurfaceSubtlePressedBrush}" />
+        </Style>
+        <Style Selector="^:pressed /template/ onePointControls|RevealOverlay#PART_RevealOverlay">
+            <Setter Property="IsPressedState" Value="True" />
+        </Style>
+        <Style Selector="^:pressed">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundSecondaryBrush}" />
+        </Style>
+
+        <!-- 选中 -->
+        <Style Selector="^:selected /template/ Border#PART_LayoutRoot">
+            <Setter Property="Background" Value="{DynamicResource SurfaceSubtleHoverBrush}" />
+        </Style>
+        <Style Selector="^:selected /template/ Border#PART_SelectionPill">
+            <Setter Property="Opacity" Value="1" />
+        </Style>
+
+        <Style Selector="^:selected:pointerover /template/ Border#PART_LayoutRoot">
+            <Setter Property="Background" Value="{DynamicResource SurfaceControlHoverBrush}" />
+        </Style>
+
+        <Style Selector="^:selected:pressed /template/ Border#PART_LayoutRoot">
+            <Setter Property="Background" Value="{DynamicResource SurfaceSubtlePressedBrush}" />
+        </Style>
+
+        <!-- 禁用 -->
+        <Style Selector="^:disabled">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryDisabledForegroundBrush}" />
+        </Style>
+        <Style Selector="^:disabled /template/ Border#PART_SelectionPill">
+            <Setter Property="Background" Value="{DynamicResource PrimaryDisabledForegroundBrush}" />
         </Style>
     </Style>
 </Styles>
