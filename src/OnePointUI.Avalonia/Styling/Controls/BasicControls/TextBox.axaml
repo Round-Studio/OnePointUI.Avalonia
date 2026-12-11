@@ -126,6 +126,7 @@
         <Setter Property="MinWidth" Value="{DynamicResource TextControlThemeMinWidth}" />
         <Setter Property="Padding" Value="8,0" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="VerticalAlignment" Value="Center" />
         <Setter Property="FocusAdorner" Value="{x:Null}" />
         <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
         <Setter Property="Template">
@@ -190,7 +191,6 @@
                                     <!-- 浮动占位文字：有内容时缩小到上方 -->
                                     <TextBlock
                                         Name="PART_FloatingWatermark"
-                                        Margin="0,0,0,4"
                                         DockPanel.Dock="Top"
                                         FontSize="{DynamicResource CaptionFontSize}"
                                         Foreground="{DynamicResource PrimaryForegroundSecondaryBrush}"
