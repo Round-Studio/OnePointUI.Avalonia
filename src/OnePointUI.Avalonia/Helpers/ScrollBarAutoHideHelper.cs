@@ -8,7 +8,6 @@ using Avalonia.VisualTree;
 
 namespace OnePointUI.Avalonia.Helpers;
 
-/// <summary>滚动或指针靠近时显示滚动条，先收细再淡出。</summary>
 public static class ScrollBarAutoHideHelper
 {
     public static readonly AttachedProperty<bool> IsEnabledProperty =
@@ -128,7 +127,7 @@ public static class ScrollBarAutoHideHelper
         private void OnPropertyChanged(object? sender, AvaloniaPropertyChangedEventArgs e)
         {
             if (e.Property == ScrollBar.ValueProperty && _owner is not null && _bar.IsVisible)
-                Reveal();
+                RevealOnScroll();
             else if (e.Property == ScrollBar.AllowAutoHideProperty)
             {
                 _timer.Stop();
@@ -136,6 +135,22 @@ public static class ScrollBarAutoHideHelper
                 _bar.Classes.Remove("auto-hide-expanded");
                 if (_bar.AllowAutoHide && (_near || _dragging)) Reveal();
             }
+        }
+
+        private void RevealOnScroll()
+        {
+            if (!_bar.AllowAutoHide) return;
+
+            if (_near || _dragging)
+            {
+                Reveal();
+                return;
+            }
+
+            _timer.Stop();
+            _contracted = false;
+            _bar.Classes.Add("auto-hide-visible");
+            Schedule(TimeSpan.FromMilliseconds(700));
         }
 
         private void Reveal()
