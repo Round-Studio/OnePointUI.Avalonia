@@ -5,6 +5,10 @@
     <ControlTheme x:Key="{x:Type ScrollViewer}" TargetType="ScrollViewer">
         <Setter Property="Background" Value="Transparent" />
         <Setter Property="behaviors:ScrollViewerSmoothScroll.EnableSmoothScroll" Value="True" />
+        <!-- 关闭“焦点改变即 BringIntoView”：ComboBox 选中收起弹层后焦点回落，
+             该默认行为会把页面强行滚向 ComboBox，表现为选中后页面跳变。
+             列表/树等需要焦点滚动的控件在自己的模板里已单独传参。 -->
+        <Setter Property="ScrollViewer.BringIntoViewOnFocusChange" Value="False" />
         <Setter Property="Template">
             <ControlTemplate>
                 <Grid>
