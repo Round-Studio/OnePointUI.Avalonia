@@ -1,30 +1,39 @@
-<Styles xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Design.PreviewWith>
-        <Border Padding="20" Width="240" Height="60">
-            <Grid ColumnDefinitions="*,4,*">
-                <Border Grid.Column="0" Background="{DynamicResource AccentLighterBrush}" />
-                <GridSplitter Grid.Column="1"
-                              ResizeDirection="Columns"
-                              Background="{DynamicResource PrimaryBorderBrush}" />
-                <Border Grid.Column="2" Background="{DynamicResource AccentLightBrush}" />
-            </Grid>
-        </Border>
-    </Design.PreviewWith>
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <Style Selector="GridSplitter">
-        <Setter Property="Background" Value="{DynamicResource PrimaryBorderBrush}" />
+    <!-- 分隔条：静止时是细线，悬停时变成主题色 -->
+    <ControlTheme x:Key="{x:Type GridSplitter}" TargetType="GridSplitter">
+        <Setter Property="Focusable" Value="True" />
+        <Setter Property="MinWidth" Value="2" />
+        <Setter Property="MinHeight" Value="2" />
+        <Setter Property="Background" Value="{DynamicResource DividerStrokeBrush}" />
+        <Setter Property="CornerRadius" Value="2" />
+        <!-- 拖动时显示的预览 -->
+        <Setter Property="PreviewContent">
+            <Template>
+                <Rectangle Fill="{DynamicResource AccentBackgroundBrush}" RadiusX="2" RadiusY="2" />
+            </Template>
+        </Setter>
         <Setter Property="Template">
             <ControlTemplate>
-                <Border Background="{TemplateBinding Background}" />
+                <Border
+                    Name="SplitterRoot"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{TemplateBinding CornerRadius}">
+                    <Border.Transitions>
+                        <Transitions>
+                            <BrushTransition Property="Background" Duration="0:0:0.12" />
+                        </Transitions>
+                    </Border.Transitions>
+                </Border>
             </ControlTemplate>
         </Setter>
 
-        <Style Selector="^:pointerover">
+        <Style Selector="^:pointerover /template/ Border#SplitterRoot">
             <Setter Property="Background" Value="{DynamicResource AccentBackgroundBrush}" />
         </Style>
-        <Style Selector="^:pressed">
-            <Setter Property="Background" Value="{DynamicResource AccentBackgroundPressedBrush}" />
-        </Style>
-    </Style>
-</Styles>
+    </ControlTheme>
+
+</ResourceDictionary>

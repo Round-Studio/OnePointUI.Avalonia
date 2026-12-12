@@ -1,0 +1,109 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:controls="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls;assembly=OnePointUI.Avalonia"
+        xmlns:helpers="clr-namespace:OnePointUI.Avalonia.Helpers;assembly=OnePointUI.Avalonia">
+
+    <!-- 亚克力浮层面：外面再套一层 Border.fluent-flyout-shadow 得到圆角阴影 -->
+    <Style Selector="Border.acrylic-flyout">
+        <Setter Property="CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
+        <Setter Property="ClipToBounds" Value="True" />
+        <Setter Property="helpers:RoundedClipHelper.ClipToCornerRadius" Value="True" />
+        <Setter Property="BackdropEffect" Value="{DynamicResource BackdropFlyoutEffect}" />
+        <Setter Property="BackdropEffectBoundsSource" Value="Layout" />
+        <Setter Property="BackdropEffectCache" Value="Volatile" />
+        <Setter Property="Background" Value="{DynamicResource EffectiveAcrylicFlyoutBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource SurfaceFlyoutStrokeBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
+
+    <!-- 亚克力窗格：常驻的导航栏、抽屉、侧边栏 -->
+    <Style Selector="Border.acrylic-pane">
+        <Setter Property="ClipToBounds" Value="True" />
+        <Setter Property="helpers:RoundedClipHelper.ClipToCornerRadius" Value="True" />
+        <Setter Property="BackdropEffect" Value="{DynamicResource BackdropAcrylicEffect}" />
+        <Setter Property="BackdropEffectBoundsSource" Value="Layout" />
+        <Setter Property="BackdropEffectCache" Value="Retained" />
+        <Setter Property="Background" Value="{DynamicResource EffectiveAcrylicSurfaceBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource DividerStrokeBrush}" />
+    </Style>
+
+    <!-- 亚克力卡片：浮在壁纸 / 云母之上的半透明卡片 -->
+    <Style Selector="Border.acrylic-card">
+        <Setter Property="CornerRadius" Value="{DynamicResource CardCornerRadius}" />
+        <Setter Property="ClipToBounds" Value="True" />
+        <Setter Property="helpers:RoundedClipHelper.ClipToCornerRadius" Value="True" />
+        <Setter Property="BackdropEffect" Value="{DynamicResource BackdropCardEffect}" />
+        <Setter Property="BackdropEffectBoundsSource" Value="Layout" />
+        <Setter Property="BackdropEffectCache" Value="Retained" />
+        <Setter Property="Background" Value="{DynamicResource EffectiveAcrylicCardBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
+
+    <!-- 淡亚克力遮罩：悬停层、浮动胶囊、临时蒙层 -->
+    <Style Selector="Border.acrylic-subtle">
+        <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+        <Setter Property="ClipToBounds" Value="True" />
+        <Setter Property="helpers:RoundedClipHelper.ClipToCornerRadius" Value="True" />
+        <Setter Property="BackdropEffect" Value="{DynamicResource BackdropSubtleEffect}" />
+        <Setter Property="BackdropEffectBoundsSource" Value="Layout" />
+        <Setter Property="BackdropEffectCache" Value="Volatile" />
+        <Setter Property="Background" Value="{DynamicResource EffectiveAcrylicSubtleBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeBrush}" />
+    </Style>
+
+    <!-- 不带模糊的卡片 -->
+    <Style Selector="Border.fluent-card">
+        <Setter Property="CornerRadius" Value="{DynamicResource CardCornerRadius}" />
+        <Setter Property="Background" Value="{DynamicResource SurfaceCardBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+    </Style>
+
+    <!-- 带轻微阴影的卡片 -->
+    <Style Selector="Border.fluent-card-elevated">
+        <Setter Property="CornerRadius" Value="{DynamicResource CardCornerRadius}" />
+        <Setter Property="Background" Value="{DynamicResource SurfaceCardBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="BoxShadow" Value="{DynamicResource CardShadow}" />
+    </Style>
+
+    <!-- 跟随鼠标的 Reveal 描边光 + 悬停光斑的卡片 -->
+    <Style Selector="Border.reveal-card">
+        <Setter Property="CornerRadius" Value="{DynamicResource CardCornerRadius}" />
+        <Setter Property="Background" Value="{DynamicResource SurfaceCardBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource CardStrokeBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="controls:RevealHighlight.IsEnabled" Value="True" />
+        <Setter Property="controls:RevealHighlight.Tone" Value="Subtle" />
+    </Style>
+
+    <!-- 可组合的 Reveal 修饰：配合 acrylic-card、fluent-card 或自定义 Border 使用 -->
+    <Style Selector="Border.reveal-surface">
+        <Setter Property="controls:RevealHighlight.IsEnabled" Value="True" />
+        <Setter Property="controls:RevealHighlight.Tone" Value="Subtle" />
+    </Style>
+
+    <!-- 只有接近时的描边光，没有悬停底色 -->
+    <Style Selector="Border.reveal-border-only">
+        <Setter Property="controls:RevealHighlight.IsEnabled" Value="True" />
+        <Setter Property="controls:RevealHighlight.Mode" Value="BorderOnly" />
+        <Setter Property="controls:RevealHighlight.Tone" Value="Subtle" />
+    </Style>
+
+    <!-- 外层阴影容器：不裁剪，配合内层圆角的背景模糊边框使用 -->
+    <Style Selector="Border.fluent-flyout-shadow">
+        <Setter Property="CornerRadius" Value="{DynamicResource OverlayCornerRadius}" />
+        <Setter Property="BoxShadow" Value="{DynamicResource FlyoutShadow}" />
+        <Setter Property="ClipToBounds" Value="False" />
+    </Style>
+
+    <!-- 对话框的双色底栏 -->
+    <Style Selector="Border.fluent-dialog-footer">
+        <Setter Property="Background" Value="{DynamicResource SurfaceLayerAltBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource DividerStrokeBrush}" />
+        <Setter Property="BorderThickness" Value="0,1,0,0" />
+    </Style>
+
+</Styles>

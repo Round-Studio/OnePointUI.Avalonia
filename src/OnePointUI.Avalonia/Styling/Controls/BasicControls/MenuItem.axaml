@@ -1,0 +1,196 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls;assembly=OnePointUI.Avalonia"
+                    xmlns:converters="clr-namespace:Avalonia.Controls.Converters;assembly=Avalonia.Controls"
+                    xmlns:helpers="clr-namespace:OnePointUI.Avalonia.Helpers;assembly=OnePointUI.Avalonia"
+                    xmlns:system="clr-namespace:System;assembly=System.Runtime">
+
+    <Thickness x:Key="MenuBarItemMargin">4,4</Thickness>
+    <x:Double x:Key="MenuFlyoutSeparatorHeight">1</x:Double>
+    <Thickness x:Key="MenuFlyoutPresenterThemePadding">4</Thickness>
+    <x:Double x:Key="MenuFlyoutThemeMinHeight">32</x:Double>
+    <Thickness x:Key="MenuFlyoutItemChevronMargin">20,0,0,0</Thickness>
+    <Thickness x:Key="MenuFlyoutSeparatorThemePadding">8,4</Thickness>
+    <Thickness x:Key="MenuFlyoutItemMargin">2,2</Thickness>
+    <Thickness x:Key="MenuFlyoutItemThemePadding">12,4,12,4</Thickness>
+    <Thickness x:Key="MenuFlyoutItemThemePaddingNarrow">12,4,12,4</Thickness>
+    <Thickness x:Key="MenuIconPresenterMargin">0,0,8,0</Thickness>
+    <!-- 快捷键文字与前面内容的间距沿用 OnePoint 原来的值 -->
+    <Thickness x:Key="MenuInputGestureTextMargin">16,0,0,0</Thickness>
+    <!-- 子菜单左缘紧贴菜单项右缘（弹层按去掉 Margin 之后的子元素定位，Margin 只是阴影的留白） -->
+    <x:Double x:Key="MenuFlyoutSubItemPopupHorizontalOffset">0</x:Double>
+    <converters:PlatformKeyGestureConverter x:Key="KeyGestureConverter" />
+
+    <!-- 菜单项：图标列、文字列、快捷键列、子菜单箭头列；子菜单的开合由 SubmenuAnimationHelper 做淡入淡出 -->
+    <ControlTheme x:Key="{x:Type MenuItem}" TargetType="MenuItem">
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="helpers:SubmenuAnimationHelper.IsEnabled" Value="True" />
+        <Setter Property="Padding" Value="{DynamicResource MenuFlyoutItemThemePaddingNarrow}" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <Panel>
+                    <Panel Margin="{StaticResource MenuFlyoutItemMargin}">
+                        <Border
+                            Name="PART_LayoutRoot"
+                            Padding="{TemplateBinding Padding}"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="{TemplateBinding CornerRadius}">
+                            <Border.Transitions>
+                                <Transitions>
+                                    <BrushTransition Property="Background" Duration="0:0:0.1" />
+                                </Transitions>
+                            </Border.Transitions>
+                            <Grid Background="Transparent">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="MenuItemIcon" />
+                                    <ColumnDefinition Width="*" />
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="MenuItemIGT" />
+                                    <ColumnDefinition Width="Auto" SharedSizeGroup="MenuItemChevron" />
+                                </Grid.ColumnDefinitions>
+
+                                <Viewbox
+                                    Name="PART_IconPresenter"
+                                    Width="16"
+                                    Height="16"
+                                    Margin="{DynamicResource MenuIconPresenterMargin}"
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"
+                                    IsVisible="False"
+                                    StretchDirection="DownOnly">
+                                    <ContentPresenter
+                                        Name="PART_IconContentPresenter"
+                                        Content="{TemplateBinding Icon}"
+                                        Foreground="{TemplateBinding Foreground}" />
+                                </Viewbox>
+
+                                <ContentPresenter
+                                    Name="PART_HeaderPresenter"
+                                    Grid.Column="1"
+                                    HorizontalAlignment="Stretch"
+                                    VerticalAlignment="Center"
+                                    Content="{TemplateBinding Header}"
+                                    Foreground="{TemplateBinding Foreground}">
+                                    <ContentPresenter.DataTemplates>
+                                        <DataTemplate DataType="system:String">
+                                            <AccessText Text="{Binding}" />
+                                        </DataTemplate>
+                                    </ContentPresenter.DataTemplates>
+                                </ContentPresenter>
+
+                                <!-- 快捷键文字 -->
+                                <TextBlock
+                                    x:Name="PART_InputGestureText"
+                                    Grid.Column="2"
+                                    Margin="{DynamicResource MenuInputGestureTextMargin}"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center"
+                                    FontSize="{DynamicResource CaptionFontSize}"
+                                    Foreground="{DynamicResource PrimaryForegroundTertiaryBrush}"
+                                    Text="{TemplateBinding InputGesture, Converter={StaticResource KeyGestureConverter}}" />
+
+                                <!-- 子菜单箭头 -->
+                                <controls:FontIcon
+                                    Name="PART_ChevronPath"
+                                    Grid.Column="3"
+                                    Margin="{DynamicResource MenuFlyoutItemChevronMargin}"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center"
+                                    FontSize="12"
+                                    Foreground="{DynamicResource PrimaryForegroundSecondaryBrush}"
+                                    Glyph="&#xE76C;" />
+                            </Grid>
+                        </Border>
+                    </Panel>
+
+                    <!-- 子菜单 -->
+                    <Popup
+                        Name="PART_Popup"
+                        HorizontalOffset="{DynamicResource MenuFlyoutSubItemPopupHorizontalOffset}"
+                        VerticalOffset="-4"
+                        helpers:PopupOverlayHelper.PreferOverlayForBackdrop="True"
+                        IsLightDismissEnabled="False"
+                        IsOpen="{TemplateBinding (helpers:SubmenuAnimationHelper.IsPopupOpen)}"
+                        Placement="RightEdgeAlignedTop"
+                        WindowManagerAddShadowHint="False">
+                        <controls:AcrylicSurface
+                            Name="PART_SubmenuPresenter"
+                            MinHeight="{DynamicResource MenuFlyoutThemeMinHeight}"
+                            MaxWidth="{DynamicResource FlyoutThemeMaxWidth}"
+                            Margin="12,8,12,20"
+                            Padding="{DynamicResource MenuFlyoutPresenterThemePadding}"
+                            HorizontalAlignment="Stretch"
+                            CornerRadius="{DynamicResource OverlayCornerRadius}"
+                            IsHitTestVisible="{TemplateBinding IsSubMenuOpen}"
+                            Opacity="{TemplateBinding (helpers:SubmenuAnimationHelper.Opacity)}"
+                            ShowElevationShadow="True"
+                            UseVolatileCache="True"
+                            Variant="Flyout">
+                            <controls:AcrylicSurface.Transitions>
+                                <Transitions>
+                                    <DoubleTransition
+                                        Easing="QuadraticEaseOut"
+                                        Property="Opacity"
+                                        Duration="{x:Static helpers:SubmenuAnimationHelper.FadeDuration}" />
+                                </Transitions>
+                            </controls:AcrylicSurface.Transitions>
+                            <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
+                                <ItemsPresenter
+                                    Name="PART_ItemsPresenter"
+                                    Grid.IsSharedSizeScope="True"
+                                    ItemsPanel="{TemplateBinding ItemsPanel}" />
+                            </ScrollViewer>
+                        </controls:AcrylicSurface>
+                    </Popup>
+                </Panel>
+            </ControlTemplate>
+        </Setter>
+
+        <Style Selector="^:icon /template/ Viewbox#PART_IconPresenter">
+            <Setter Property="IsVisible" Value="True" />
+        </Style>
+
+        <Style Selector="^:selected /template/ Border#PART_LayoutRoot">
+            <Setter Property="Background" Value="{DynamicResource SurfaceSubtleHoverBrush}" />
+        </Style>
+
+        <Style Selector="^:pressed /template/ Border#PART_LayoutRoot:pointerover">
+            <Setter Property="Background" Value="{DynamicResource SurfaceSubtlePressedBrush}" />
+        </Style>
+
+        <Style Selector="^:disabled">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryDisabledForegroundBrush}" />
+            <Style Selector="^ /template/ TextBlock#PART_InputGestureText">
+                <Setter Property="Foreground" Value="{DynamicResource PrimaryDisabledForegroundBrush}" />
+            </Style>
+            <Style Selector="^ /template/ controls|FontIcon#PART_ChevronPath">
+                <Setter Property="Foreground" Value="{DynamicResource PrimaryDisabledForegroundBrush}" />
+            </Style>
+        </Style>
+
+        <Style Selector="^:open /template/ controls|FontIcon#PART_ChevronPath">
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
+        </Style>
+
+        <!-- 没有子菜单时不显示箭头 -->
+        <Style Selector="^:empty /template/ controls|FontIcon#PART_ChevronPath">
+            <Setter Property="IsVisible" Value="False" />
+        </Style>
+
+        <Style Selector="^:separator">
+            <Setter Property="Template">
+                <ControlTemplate>
+                    <Separator Margin="{StaticResource MenuFlyoutSeparatorThemePadding}" />
+                </ControlTemplate>
+            </Setter>
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

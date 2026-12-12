@@ -1,351 +1,293 @@
-﻿<Styles xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:onePointControls="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls">
-    <Design.PreviewWith>
-        <Border Padding="20">
-            <!-- Add Controls for Previewer Here -->
-            <StackPanel>
-                <onePointControls:LineTextBlock Text="普通按钮" />
-                <Button Margin="5" Width="200" Height="40">Button</Button>
-                <Button Margin="5" Width="200" Height="40" IsEnabled="False">Button</Button>
-                <Button Margin="5" Width="200" Height="40" Classes="Accent">Button</Button>
-                <Button Margin="5" Width="200" Height="40" Classes="Accent" IsEnabled="False">Button</Button>
-                <onePointControls:LineTextBlock Text="无边框按钮" />
-                <Button Margin="5" Width="200" Height="40" Classes="NoBorder"
-                        Background="DeepPink">
-                    Button
-                </Button>
-                <onePointControls:LineTextBlock Text="主题色按钮" />
-                <Button Margin="5" Width="200" Height="40" Classes="Subtle">Subtle</Button>
-                <Button Margin="5" Width="200" Height="40" Classes="Subtle" IsEnabled="False">Subtle Disabled</Button>
-            </StackPanel>
-        </Border>
-    </Design.PreviewWith>
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls;assembly=OnePointUI.Avalonia">
 
-    <!-- Add Styles Here -->
-    <Style Selector="Button">
-        <Setter Property="Background" Value="{DynamicResource BackgroundBrushOpacity}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBorderBrush}" />
-        <Setter Property="CornerRadius" Value="6" />
+    <Thickness x:Key="ButtonPadding">12,4</Thickness>
+
+    <!-- 标准按钮：接近时的描边光 + 悬停光斑，按下时整体轻微缩小 -->
+    <ControlTheme x:Key="{x:Type Button}" TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource SurfaceControlBrush}" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ControlElevationBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
         <Setter Property="HorizontalContentAlignment" Value="Center" />
         <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+        <Setter Property="FocusAdorner" Value="{StaticResource ControlFocusAdorner}" />
         <Setter Property="Template">
             <ControlTemplate>
-                <Grid>
-                    <Border Name="Path_Border"
-                            CornerRadius="{TemplateBinding CornerRadius}"
-                            BorderThickness="1"
-                            Background="{TemplateBinding Background}"
-                            BorderBrush="{TemplateBinding BorderBrush}">
-                        <Grid>
-                            <Border Name="Path_Background"
-                                    HorizontalAlignment="Stretch"
-                                    VerticalAlignment="Stretch"
-                                    CornerRadius="{TemplateBinding CornerRadius}"
-                                    Background="{DynamicResource PrimaryBackgroundOverBrush}"
-                                    Opacity="0">
-                                <Border.Transitions>
-                                    <Transitions>
-                                        <DoubleTransition Property="Opacity" Duration="0:0:0.2" Easing="QuinticEaseOut" />
-                                    </Transitions>
-                                </Border.Transitions>
-                            </Border>
-                        </Grid>
-                    </Border>
-
-                    <ContentPresenter Content="{TemplateBinding Content}"
-                                      Foreground="{TemplateBinding Foreground}"
-                                      Padding="{TemplateBinding Padding}"
-                                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
-                </Grid>
-            </ControlTemplate>
-        </Setter>
-
-        <Style Selector="^:disabled">
-            <Setter Property="Opacity" Value="0.6" />
-        </Style>
-
-        <Style Selector="^:disabled Border#Path_Background">
-            <Setter Property="Opacity" Value="0.3" />
-        </Style>
-
-        <Style Selector="^:pointerover Border#Path_Border">
-            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBorderHoverBrush}" />
-            <Setter Property="BorderThickness" Value="1,1,1,2" />
-        </Style>
-
-        <Style Selector="^:pointerover Border#Path_Background">
-            <Setter Property="Opacity" Value="0.3" />
-        </Style>
-
-        <Style Selector="^:pressed Border#Path_Border">
-            <Setter Property="BorderBrush" Value="{DynamicResource AccentBorderBrush}" />
-            <Setter Property="BorderThickness" Value="1" />
-        </Style>
-
-        <Style Selector="^:pressed Border#Path_Background">
-            <Setter Property="Background" Value="{DynamicResource AccentSubtleBrush}" />
-            <Setter Property="Opacity" Value="1" />
-        </Style>
-
-        <Style Selector="^ /template/ Border#Path_Border">
-            <Setter Property="Transitions">
-                <Transitions>
-                    <ThicknessTransition Property="BorderThickness" Duration="0:0:0.18" Easing="BackEaseOut" />
-                    <BrushTransition Property="BorderBrush" Duration="0:0:0.18" />
-                </Transitions>
-            </Setter>
-        </Style>
-    </Style>
-
-
-    <!--Accent-->
-    <Style Selector="Button.Accent">
-        <Setter Property="Background" Value="{DynamicResource AccentBackgroundBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource AccentBorderBrush}" />
-        <Setter Property="HorizontalContentAlignment" Value="Center" />
-        <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="Template">
-            <ControlTemplate>
-                <Grid>
-                    <Border Name="Path_Border"
-                            CornerRadius="{TemplateBinding CornerRadius}"
-                            BorderThickness="1"
-                            Background="{TemplateBinding Background}"
-                            BorderBrush="{TemplateBinding BorderBrush}">
-                        <Grid>
-                            <Border Name="Path_Background"
-                                    HorizontalAlignment="Stretch"
-                                    VerticalAlignment="Stretch"
-                                    CornerRadius="{TemplateBinding CornerRadius}"
-                                    Background="{DynamicResource AccentBackgroundHoverBrush}"
-                                    Opacity="0">
-                                <Border.Transitions>
-                                    <Transitions>
-                                        <DoubleTransition Property="Opacity" Duration="0:0:0.2" Easing="QuinticEaseOut" />
-                                    </Transitions>
-                                </Border.Transitions>
-                            </Border>
-                        </Grid>
-                    </Border>
-
-                    <ContentPresenter Content="{TemplateBinding Content}"
-                                      Foreground="{TemplateBinding Foreground}"
-                                      Padding="{TemplateBinding Padding}"
-                                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
-                </Grid>
-            </ControlTemplate>
-        </Setter>
-        <Setter Property="CornerRadius" Value="6" />
-        <Setter Property="Foreground" Value="{DynamicResource AccentForegroundBrush}" />
-
-        <Style Selector="^:disabled">
-            <Setter Property="Opacity" Value="0.55" />
-        </Style>
-
-        <Style Selector="^:disabled Border#Path_Border">
-            <Setter Property="Background" Value="{DynamicResource PrimaryDisabledForegroundBrush}" />
-            <Setter Property="BorderBrush" Value="{DynamicResource PrimaryDisabledBorderBrush}" />
-        </Style>
-
-        <Style Selector="^:pointerover Border#Path_Border">
-            <Setter Property="BorderBrush" Value="{DynamicResource AccentBorderHoverBrush}" />
-            <Setter Property="BorderThickness" Value="1,1,1,2" />
-        </Style>
-
-        <Style Selector="^:pointerover Border#Path_Background">
-            <Setter Property="Opacity" Value="1" />
-        </Style>
-
-        <Style Selector="^:pressed Border#Path_Border">
-            <Setter Property="Background" Value="{DynamicResource AccentBackgroundPressedBrush}" />
-            <Setter Property="BorderThickness" Value="1" />
-        </Style>
-
-        <Style Selector="^:pressed Border#Path_Background">
-            <Setter Property="Opacity" Value="0" />
-        </Style>
-
-        <Style Selector="^ /template/ Border#Path_Border">
-            <Setter Property="Transitions">
-                <Transitions>
-                    <BrushTransition Property="Background" Duration="0:0:0.18" />
-                    <BrushTransition Property="BorderBrush" Duration="0:0:0.18" />
-                    <ThicknessTransition Property="BorderThickness" Duration="0:0:0.18" Easing="BackEaseOut" />
-                </Transitions>
-            </Setter>
-        </Style>
-    </Style>
-
-
-    <!--
-        Subtle: 轻量主题色按钮（半透明底 + 主题色文字），常用于次级强调
-    -->
-    <Style Selector="Button.Subtle">
-        <Setter Property="Background" Value="{DynamicResource AccentSubtleBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource AccentSubtleBrush}" />
-        <Setter Property="Foreground" Value="{DynamicResource AccentBackgroundBrush}" />
-        <Setter Property="HorizontalContentAlignment" Value="Center" />
-        <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="CornerRadius" Value="6" />
-        <Setter Property="Template">
-            <ControlTemplate>
-                <Grid>
-                    <Border Name="Path_Border"
-                            CornerRadius="{TemplateBinding CornerRadius}"
-                            BorderThickness="1"
-                            Background="{TemplateBinding Background}"
-                            BorderBrush="{TemplateBinding BorderBrush}">
-                        <Border Name="Path_Background"
-                                HorizontalAlignment="Stretch"
-                                VerticalAlignment="Stretch"
+                <Panel
+                    x:Name="RootPanel"
+                    RenderTransform="scale(1)"
+                    RenderTransformOrigin="50%,50%">
+                    <Panel.Transitions>
+                        <Transitions>
+                            <TransformOperationsTransition
+                                Easing="{StaticResource FluentDecelerateEasing}"
+                                Property="RenderTransform"
+                                Duration="0:0:0.083" />
+                        </Transitions>
+                    </Panel.Transitions>
+                    <Border
+                        x:Name="EffectBorder"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        ClipToBounds="True"
+                        CornerRadius="{TemplateBinding CornerRadius}">
+                        <Border.Transitions>
+                            <Transitions>
+                                <BrushTransition Property="Background" Duration="0:0:0.12" />
+                                <BrushTransition Property="BorderBrush" Duration="0:0:0.12" />
+                            </Transitions>
+                        </Border.Transitions>
+                        <Panel>
+                            <!-- 状态层：悬停 / 按下时叠加的半透明色 -->
+                            <Border
+                                x:Name="PART_StateLayer"
+                                Background="Transparent"
                                 CornerRadius="{TemplateBinding CornerRadius}"
-                                Background="{DynamicResource AccentSubtleHoverBrush}"
-                                Opacity="0">
-                            <Border.Transitions>
-                                <Transitions>
-                                    <DoubleTransition Property="Opacity" Duration="0:0:0.18" Easing="QuinticEaseOut" />
-                                </Transitions>
-                            </Border.Transitions>
-                        </Border>
+                                IsHitTestVisible="False">
+                                <Border.Transitions>
+                                    <Transitions>
+                                        <BrushTransition Property="Background" Duration="0:0:0.12" />
+                                    </Transitions>
+                                </Border.Transitions>
+                            </Border>
+                            <ContentPresenter
+                                Name="PART_ContentPresenter"
+                                Padding="{TemplateBinding Padding}"
+                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                CornerRadius="{TemplateBinding CornerRadius}"
+                                RecognizesAccessKey="True" />
+                        </Panel>
                     </Border>
-
-                    <ContentPresenter Content="{TemplateBinding Content}"
-                                      Foreground="{TemplateBinding Foreground}"
-                                      Padding="{TemplateBinding Padding}"
-                                      HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                      VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
-                </Grid>
+                    <controls:RevealOverlay
+                        x:Name="PART_RevealOverlay"
+                        BorderLightRadius="84"
+                        CornerRadius="{TemplateBinding CornerRadius}"
+                        HoverLightRadius="112"
+                        IsRevealEnabled="True"
+                        Mode="BorderAndHover"
+                        RevealBorderThickness="1"
+                        Tone="Standard" />
+                </Panel>
             </ControlTemplate>
         </Setter>
 
-        <Style Selector="^:disabled">
-            <Setter Property="Opacity" Value="0.5" />
+        <!-- 悬停 -->
+        <Style Selector="^:pointerover /template/ Border#EffectBorder">
+            <Setter Property="BorderBrush" Value="{DynamicResource ControlElevationBorderHoverBrush}" />
+        </Style>
+        <Style Selector="^:pointerover /template/ Border#PART_StateLayer">
+            <Setter Property="Background" Value="{DynamicResource SurfaceSubtleHoverBrush}" />
         </Style>
 
-        <Style Selector="^:pointerover Border#Path_Background">
-            <Setter Property="Opacity" Value="1" />
+        <!-- 按下 -->
+        <Style Selector="^:pressed /template/ Border#EffectBorder">
+            <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeBrush}" />
+        </Style>
+        <Style Selector="^:pressed /template/ Border#PART_StateLayer">
+            <Setter Property="Background" Value="{DynamicResource SurfaceSubtlePressedBrush}" />
+        </Style>
+        <Style Selector="^:pressed /template/ controls|RevealOverlay#PART_RevealOverlay">
+            <Setter Property="IsPressedState" Value="True" />
+        </Style>
+        <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="TextBlock.Foreground" Value="{DynamicResource PrimaryForegroundSecondaryBrush}" />
         </Style>
 
-        <Style Selector="^:pressed Border#Path_Border">
-            <Setter Property="Background" Value="{DynamicResource AccentSubtlePressedBrush}" />
-            <Setter Property="BorderBrush" Value="{DynamicResource AccentSubtlePressedBrush}" />
+        <!-- 禁用 -->
+        <Style Selector="^:disabled /template/ Border#EffectBorder">
+            <Setter Property="Background" Value="{DynamicResource SurfaceControlDisabledBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeBrush}" />
         </Style>
-
-        <Style Selector="^ /template/ Border#Path_Border">
-            <Setter Property="Transitions">
-                <Transitions>
-                    <BrushTransition Property="Background" Duration="0:0:0.18" />
-                    <BrushTransition Property="BorderBrush" Duration="0:0:0.18" />
-                </Transitions>
-            </Setter>
+        <Style Selector="^:disabled /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="TextBlock.Foreground" Value="{DynamicResource PrimaryDisabledForegroundBrush}" />
         </Style>
-    </Style>
+    </ControlTheme>
 
-
-    <!--无边框-->
-    <Style Selector="Button.NoBorder">
-        <Setter Property="CornerRadius" Value="6" />
-        <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
-        <Setter Property="HorizontalContentAlignment" Value="Center" />
-        <Setter Property="VerticalContentAlignment" Value="Center" />
+    <!-- 无边框幽灵按钮：没有描边，也没有 Reveal 光效 -->
+    <ControlTheme x:Key="TransparentBg" TargetType="Button">
         <Setter Property="Background" Value="Transparent" />
-
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="FontWeight" Value="Normal" />
+        <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
+        <Setter Property="HorizontalContentAlignment" Value="Center" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+        <Setter Property="FocusAdorner" Value="{StaticResource ControlFocusAdorner}" />
         <Setter Property="Template">
             <ControlTemplate>
-                <Border Background="{TemplateBinding Background}"
+                <Panel
+                    x:Name="RootPanel"
+                    RenderTransform="scale(1)"
+                    RenderTransformOrigin="50%,50%">
+                    <Panel.Transitions>
+                        <Transitions>
+                            <TransformOperationsTransition
+                                Easing="{StaticResource FluentDecelerateEasing}"
+                                Property="RenderTransform"
+                                Duration="0:0:0.083" />
+                        </Transitions>
+                    </Panel.Transitions>
+                    <Border
+                        x:Name="EffectBorder"
+                        Background="{TemplateBinding Background}"
+                        BorderBrush="{TemplateBinding BorderBrush}"
+                        BorderThickness="{TemplateBinding BorderThickness}"
+                        ClipToBounds="True"
                         CornerRadius="{TemplateBinding CornerRadius}">
-                    <Grid>
-                        <Border Name="PATH_Background"
-                                HorizontalAlignment="Stretch"
-                                VerticalAlignment="Stretch"
-                                Opacity="0"
+                        <Border.Transitions>
+                            <Transitions>
+                                <BrushTransition Property="Background" Duration="0:0:0.12" />
+                                <BrushTransition Property="BorderBrush" Duration="0:0:0.12" />
+                            </Transitions>
+                        </Border.Transitions>
+                        <Panel>
+                            <Border
+                                x:Name="PART_StateLayer"
+                                Background="Transparent"
                                 CornerRadius="{TemplateBinding CornerRadius}"
-                                Background="{DynamicResource PrimaryBackgroundBrush}" />
-
-                        <ContentPresenter Content="{TemplateBinding Content}"
-                                          Foreground="{TemplateBinding Foreground}"
-                                          Padding="{TemplateBinding Padding}"
-                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
-
-                        <Border ClipToBounds="True"
-                                CornerRadius="{TemplateBinding CornerRadius}">
-                            <onePointControls:PointHalo CornerRadius="6" />
-                        </Border>
-                    </Grid>
-                </Border>
+                                IsHitTestVisible="False">
+                                <Border.Transitions>
+                                    <Transitions>
+                                        <BrushTransition Property="Background" Duration="0:0:0.12" />
+                                    </Transitions>
+                                </Border.Transitions>
+                            </Border>
+                            <ContentPresenter
+                                Name="PART_ContentPresenter"
+                                Padding="{TemplateBinding Padding}"
+                                HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}"
+                                CornerRadius="{TemplateBinding CornerRadius}"
+                                RecognizesAccessKey="True" />
+                        </Panel>
+                    </Border>
+                </Panel>
             </ControlTemplate>
         </Setter>
 
-        <Style Selector="^ /template/ Border#PATH_Background">
-            <Setter Property="Transitions">
-                <Transitions>
-                    <DoubleTransition Property="Opacity"
-                                      Duration="0:0:0.18"
-                                      Easing="QuinticEaseOut" />
-                </Transitions>
-            </Setter>
+        <Style Selector="^:pointerover /template/ Border#PART_StateLayer">
+            <Setter Property="Background" Value="{DynamicResource SurfaceSubtleHoverBrush}" />
         </Style>
 
-        <Style Selector="^:pressed Border#PATH_Background">
-            <Setter Property="Opacity" Value="0.2" />
+        <Style Selector="^:pressed /template/ Border#PART_StateLayer">
+            <Setter Property="Background" Value="{DynamicResource SurfaceSubtlePressedBrush}" />
+        </Style>
+        <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="TextBlock.Foreground" Value="{DynamicResource PrimaryForegroundSecondaryBrush}" />
+        </Style>
+
+        <Style Selector="^:disabled /template/ Border#EffectBorder">
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+        </Style>
+        <Style Selector="^:disabled /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="TextBlock.Foreground" Value="{DynamicResource PrimaryDisabledForegroundBrush}" />
+        </Style>
+    </ControlTheme>
+
+    <!-- 正方形的紧凑按钮（图标按钮） -->
+    <ControlTheme
+        x:Key="CubicButton"
+        BasedOn="{StaticResource {x:Type Button}}"
+        TargetType="Button">
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="BorderThickness" Value="0" />
+
+        <Style Selector="^ /template/ controls|RevealOverlay#PART_RevealOverlay">
+            <Setter Property="Tone" Value="Subtle" />
+            <Setter Property="BorderLightRadius" Value="72" />
+            <Setter Property="HoverLightRadius" Value="84" />
+            <Setter Property="RevealBorderThickness" Value="1" />
+        </Style>
+    </ControlTheme>
+
+    <!-- 正方形的无边框紧凑按钮（图标按钮） -->
+    <ControlTheme
+        x:Key="CubicTransparentBgButton"
+        BasedOn="{StaticResource TransparentBg}"
+        TargetType="Button">
+        <Setter Property="Padding" Value="0" />
+        <Setter Property="BorderThickness" Value="0" />
+        <Setter Property="BorderBrush" Value="Transparent" />
+        <Setter Property="Background" Value="Transparent" />
+    </ControlTheme>
+
+    <!-- 强调色按钮：主题色填充，文字颜色按主题色明暗自动取黑或白 -->
+    <ControlTheme
+        x:Key="AccentButton"
+        BasedOn="{StaticResource {x:Type Button}}"
+        TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource AccentBackgroundBrush}" />
+        <Setter Property="Foreground" Value="{Binding Background, RelativeSource={RelativeSource Self}, Converter={StaticResource GreyLevelToForegroundConverter}}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentElevationBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+
+        <Style Selector="^ /template/ controls|RevealOverlay#PART_RevealOverlay">
+            <Setter Property="Tone" Value="Accent" />
+            <Setter Property="BorderLightRadius" Value="92" />
+            <Setter Property="HoverLightRadius" Value="116" />
+            <Setter Property="RevealBorderThickness" Value="1.1" />
+        </Style>
+
+        <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="TextBlock.Foreground" Value="{TemplateBinding Background, Converter={StaticResource GreyLevelToForegroundConverter}}" />
+        </Style>
+
+        <Style Selector="^ /template/ ContentPresenter#PART_ContentPresenter TextBlock">
+            <Setter Property="Foreground" Value="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ContentPresenter}}" />
+        </Style>
+
+        <Style Selector="^:pointerover /template/ Border#EffectBorder">
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentElevationBorderBrush}" />
+        </Style>
+        <Style Selector="^:pointerover /template/ Border#PART_StateLayer">
+            <Setter Property="Background" Value="#14FFFFFF" />
+        </Style>
+
+        <Style Selector="^:pressed /template/ Border#EffectBorder">
+            <Setter Property="BorderBrush" Value="{DynamicResource AccentElevationBorderBrush}" />
+        </Style>
+        <Style Selector="^:pressed /template/ Border#PART_StateLayer">
+            <Setter Property="Background" Value="#22000000" />
+        </Style>
+        <Style Selector="^:pressed /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="TextBlock.Foreground" Value="{TemplateBinding Background, Converter={StaticResource GreyLevelToForegroundConverter}}" />
+            <Setter Property="Opacity" Value="0.82" />
         </Style>
 
         <Style Selector="^:disabled">
-            <Setter Property="Opacity" Value="0.5" />
+            <Setter Property="Background" Value="{DynamicResource SurfaceControlDisabledBrush}" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryDisabledForegroundBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeBrush}" />
         </Style>
-    </Style>
-
-    <Style Selector="Button.NoBorderAccent">
-        <Setter Property="CornerRadius" Value="6" />
-        <Setter Property="Foreground" Value="{DynamicResource AccentBackgroundBrush}" />
-        <Setter Property="HorizontalContentAlignment" Value="Center" />
-        <Setter Property="VerticalContentAlignment" Value="Center" />
-        <Setter Property="Background" Value="{DynamicResource PrimaryForegroundBrush}" />
-
-        <Setter Property="Template">
-            <ControlTemplate>
-                <Border Background="{TemplateBinding Background}"
-                        CornerRadius="{TemplateBinding CornerRadius}">
-                    <Grid>
-                        <Border Name="PATH_Background"
-                                HorizontalAlignment="Stretch"
-                                VerticalAlignment="Stretch"
-                                Opacity="0"
-                                CornerRadius="{TemplateBinding CornerRadius}"
-                                Background="{DynamicResource PrimaryForegroundBrush}" />
-
-                        <ContentPresenter Content="{TemplateBinding Content}"
-                                          Foreground="{TemplateBinding Foreground}"
-                                          Padding="{TemplateBinding Padding}"
-                                          HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                          VerticalAlignment="{TemplateBinding VerticalContentAlignment}" />
-
-                        <Border ClipToBounds="True"
-                                CornerRadius="{TemplateBinding CornerRadius}">
-                            <onePointControls:PointHalo CornerRadius="6" />
-                        </Border>
-                    </Grid>
-                </Border>
-            </ControlTemplate>
-        </Setter>
-
-        <Style Selector="^ /template/ Border#PATH_Background">
-            <Setter Property="Transitions">
-                <Transitions>
-                    <DoubleTransition Property="Opacity"
-                                      Duration="0:0:0.18"
-                                      Easing="QuinticEaseOut" />
-                </Transitions>
-            </Setter>
+        <Style Selector="^:disabled /template/ Border#EffectBorder">
+            <Setter Property="Background" Value="{DynamicResource SurfaceControlDisabledBrush}" />
+            <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeBrush}" />
         </Style>
-
-        <Style Selector="^:pressed Border#PATH_Background">
-            <Setter Property="Opacity" Value="0.2" />
+        <Style Selector="^:disabled /template/ ContentPresenter#PART_ContentPresenter">
+            <Setter Property="TextBlock.Foreground" Value="{DynamicResource PrimaryDisabledForegroundBrush}" />
         </Style>
-    </Style>
-</Styles>
+    </ControlTheme>
+
+    <!-- RepeatButton：继承标准按钮，需要显式的主题键才能被 ThemeManager 找到 -->
+    <ControlTheme
+        x:Key="{x:Type RepeatButton}"
+        BasedOn="{StaticResource {x:Type Button}}"
+        TargetType="RepeatButton" />
+
+</ResourceDictionary>

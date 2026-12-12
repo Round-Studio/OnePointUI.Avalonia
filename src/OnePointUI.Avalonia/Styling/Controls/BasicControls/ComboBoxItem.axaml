@@ -1,89 +1,113 @@
-﻿<Styles xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Design.PreviewWith>
-        <Border Padding="20">
-            <Border Background="{DynamicResource ComboBoxDropDownBackground}"
-                    BorderBrush="{DynamicResource ComboBoxDropDownBorderBrush}"
-                    BorderThickness="{DynamicResource ComboBoxDropdownBorderThickness}" Margin="0,-1,0,-1"
-                    Padding="{DynamicResource ComboBoxDropdownBorderPadding}"
-                    CornerRadius="{DynamicResource OverlayCornerRadius}">
-                <StackPanel HorizontalAlignment="Stretch">
-                    <ComboBoxItem>Item 1</ComboBoxItem>
-                    <ComboBoxItem>Item 2 long</ComboBoxItem>
-                    <ComboBoxItem>Item 2 long</ComboBoxItem>
-                    <ComboBoxItem>Item 2 long</ComboBoxItem>
-                    <ComboBoxItem IsSelected="True">Item 2 long</ComboBoxItem>
-                    <ComboBoxItem IsEnabled="False">Item 4</ComboBoxItem>
-                </StackPanel>
-            </Border>
-        </Border>
-    </Design.PreviewWith>
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <Style Selector="ComboBoxItem">
+    <x:Double x:Key="ComboBoxItemPillHeight">16</x:Double>
+    <x:Double x:Key="ComboBoxItemPillWidth">3</x:Double>
+    <Thickness x:Key="ComboBoxItemThemePadding">12,4,12,4</Thickness>
+
+    <!-- 下拉项：选中时左侧出现主题色竖条 -->
+    <ControlTheme x:Key="{x:Type ComboBoxItem}" TargetType="ComboBoxItem">
+        <Setter Property="Background" Value="Transparent" />
         <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
-        <Setter Property="CornerRadius" Value="6" />
-        <Setter Property="Margin" Value="2.5" />
-        <Setter Property="Padding" Value="8,8" />
+        <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
+        <Setter Property="Padding" Value="{DynamicResource ComboBoxItemThemePadding}" />
         <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+        <Setter Property="VerticalContentAlignment" Value="Center" />
+        <Setter Property="MinHeight" Value="32" />
+        <Setter Property="FocusAdorner" Value="{StaticResource ControlFocusAdorner}" />
         <Setter Property="Template">
             <ControlTemplate>
-                <Border CornerRadius="{TemplateBinding  CornerRadius}"
-                        ClipToBounds="True"
-                        Background="{TemplateBinding Background}">
-                    <Grid Background="#01000000">
-                        <Border Name="PATH_Background"
-                                Background="{DynamicResource PrimaryBackgroundOverBrush}"
-                                ClipToBounds="True"
-                                Opacity="0" />
+                <Border
+                    Name="LayoutRoot"
+                    Background="{TemplateBinding Background}"
+                    BorderBrush="{TemplateBinding BorderBrush}"
+                    BorderThickness="{TemplateBinding BorderThickness}"
+                    CornerRadius="{DynamicResource ControlCornerRadius}"
+                    TemplatedControl.IsTemplateFocusTarget="True">
+                    <Border.Transitions>
+                        <Transitions>
+                            <BrushTransition Property="Background" Duration="0:0:0.1" />
+                        </Transitions>
+                    </Border.Transitions>
+                    <Panel>
+                        <!-- 选中指示条 -->
+                        <Border
+                            Name="Pill"
+                            Width="{StaticResource ComboBoxItemPillWidth}"
+                            Height="{StaticResource ComboBoxItemPillHeight}"
+                            Margin="0,0,0,0"
+                            HorizontalAlignment="Left"
+                            VerticalAlignment="Center"
+                            Background="{DynamicResource AccentBackgroundBrush}"
+                            CornerRadius="2"
+                            Opacity="0"
+                            RenderTransform="scaleY(0.5)"
+                            RenderTransformOrigin="50%,50%">
+                            <Border.Transitions>
+                                <Transitions>
+                                    <DoubleTransition Property="Opacity" Duration="0:0:0.12" />
+                                    <TransformOperationsTransition
+                                        Easing="{StaticResource FluentDecelerateEasing}"
+                                        Property="RenderTransform"
+                                        Duration="0:0:0.167" />
+                                </Transitions>
+                            </Border.Transitions>
+                        </Border>
 
-                        <Border Width="2" Height="10"
-                                HorizontalAlignment="Left"
-                                VerticalAlignment="Center"
-                                CornerRadius="1"
-                                ClipToBounds="True"
-                                Margin="1,0,0,0"
-                                Background="{DynamicResource AccentBackgroundBrush}"
-                                IsVisible="{TemplateBinding IsSelected}" />
-
-                        <ContentPresenter Name="PART_ContentPresenter"
-                                          Margin="4,0,0,0"
-                                          Foreground="{TemplateBinding Foreground}"
-                                          ContentTemplate="{TemplateBinding ContentTemplate}"
-                                          Content="{TemplateBinding Content}"
-                                          HorizontalContentAlignment="{TemplateBinding HorizontalContentAlignment}"
-                                          VerticalContentAlignment="{TemplateBinding VerticalContentAlignment}"
-                                          Padding="{TemplateBinding Padding}" />
-                    </Grid>
+                        <ContentPresenter
+                            Name="ContentPresenter"
+                            Margin="{TemplateBinding Padding}"
+                            HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                            VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                            Background="Transparent"
+                            Content="{TemplateBinding Content}"
+                            ContentTemplate="{TemplateBinding ContentTemplate}"
+                            TextBlock.Foreground="{TemplateBinding Foreground}" />
+                    </Panel>
                 </Border>
             </ControlTemplate>
         </Setter>
 
-        <Style Selector="^ /template/ Border#PATH_Background">
-            <Setter Property="Transitions">
-                <Transitions>
-                    <DoubleTransition Property="Opacity"
-                                      Duration="0:0:0.18"
-                                      Easing="QuinticEaseOut" />
-                </Transitions>
-            </Setter>
+        <!-- 悬停 -->
+        <Style Selector="^:pointerover /template/ Border#LayoutRoot">
+            <Setter Property="Background" Value="{DynamicResource SurfaceSubtleHoverBrush}" />
         </Style>
 
-        <Style Selector="^:pointerover /template/ Border#PATH_Background">
-            <Setter Property="Opacity" Value="0.3" />
+        <!-- 按下 -->
+        <Style Selector="^:pressed /template/ Border#LayoutRoot">
+            <Setter Property="Background" Value="{DynamicResource SurfaceSubtlePressedBrush}" />
+        </Style>
+        <Style Selector="^:pressed /template/ ContentPresenter#ContentPresenter">
+            <Setter Property="TextBlock.Foreground" Value="{DynamicResource PrimaryForegroundSecondaryBrush}" />
         </Style>
 
-        <Style Selector="^:pressed /template/ Border#PATH_Background">
+        <!-- 选中 -->
+        <Style Selector="^:selected /template/ Border#LayoutRoot">
+            <Setter Property="Background" Value="{DynamicResource SurfaceSubtleHoverBrush}" />
+        </Style>
+        <Style Selector="^:selected /template/ Border#Pill">
             <Setter Property="Opacity" Value="1" />
+            <Setter Property="RenderTransform" Value="scaleY(1)" />
         </Style>
 
-        <Style Selector="^:selected">
-            <Style Selector="^  /template/ Border#PATH_Background">
-                <Setter Property="Opacity" Value="0.8" />
-            </Style>
+        <Style Selector="^:selected:pointerover /template/ Border#LayoutRoot">
+            <Setter Property="Background" Value="{DynamicResource SurfaceControlHoverBrush}" />
         </Style>
 
+        <Style Selector="^:selected:pressed /template/ Border#LayoutRoot">
+            <Setter Property="Background" Value="{DynamicResource SurfaceSubtlePressedBrush}" />
+        </Style>
+        <Style Selector="^:selected:pressed /template/ Border#Pill">
+            <Setter Property="RenderTransform" Value="scaleY(0.625)" />
+        </Style>
+
+        <!-- 禁用 -->
         <Style Selector="^:disabled">
-            <Setter Property="Opacity" Value="0.6" />
+            <Setter Property="Foreground" Value="{DynamicResource PrimaryDisabledForegroundBrush}" />
         </Style>
-    </Style>
-</Styles>
+        <Style Selector="^:disabled /template/ Border#Pill">
+            <Setter Property="Background" Value="{DynamicResource PrimaryDisabledForegroundBrush}" />
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>

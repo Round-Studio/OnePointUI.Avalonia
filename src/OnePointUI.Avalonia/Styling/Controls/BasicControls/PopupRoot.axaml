@@ -1,31 +1,36 @@
-﻿<Styles xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        xmlns:behaviors="clr-namespace:OnePointUI.Avalonia.Behaviors"
-        x:ClassModifier="internal">
-    <Style Selector="PopupRoot">
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:behaviors="clr-namespace:OnePointUI.Avalonia.Behaviors;assembly=OnePointUI.Avalonia">
+
+    <!-- 弹层根：透明背景，阴影由弹层内容（如 AcrylicSurface）自己绘制 -->
+    <ControlTheme x:Key="{x:Type PopupRoot}" TargetType="PopupRoot">
         <Setter Property="Background" Value="{x:Null}" />
         <Setter Property="TransparencyLevelHint" Value="Transparent" />
-        <Setter Property="behaviors:PopupDismissBehavior.EnableDismiss" Value="True" />
+        <Setter Property="TransparencyBackgroundFallback" Value="Transparent" />
+        <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
+        <Setter Property="FontSize" Value="{DynamicResource ControlContentThemeFontSize}" />
         <Setter Property="FontWeight" Value="Normal" />
         <Setter Property="FontStyle" Value="Normal" />
+        <Setter Property="Inline.TextDecorations" Value="" />
+        <!-- 独立窗口的弹层失活时自动关闭（OnePoint 自己的行为，不属于外观） -->
+        <Setter Property="behaviors:PopupDismissBehavior.EnableDismiss" Value="True" />
         <Setter Property="Template">
             <ControlTemplate>
                 <LayoutTransformControl LayoutTransform="{TemplateBinding Transform}">
                     <Panel>
                         <Border Name="PART_TransparencyFallback" IsHitTestVisible="False" />
-                        <VisualLayerManager>
-                            <ContentPresenter Name="PART_ContentPresenter"
-                                              Background="{TemplateBinding Background}"
-                                              ContentTemplate="{TemplateBinding ContentTemplate}"
-                                              Content="{TemplateBinding Content}"
-                                              Padding="{TemplateBinding Padding}" />
+                        <VisualLayerManager Name="PART_VisualLayerManager">
+                            <ContentPresenter
+                                Name="PART_ContentPresenter"
+                                Padding="{TemplateBinding Padding}"
+                                Background="{TemplateBinding Background}"
+                                Content="{TemplateBinding Content}"
+                                ContentTemplate="{TemplateBinding ContentTemplate}" />
                         </VisualLayerManager>
                     </Panel>
                 </LayoutTransformControl>
             </ControlTemplate>
         </Setter>
-    </Style>
-    <Style Selector="OverlayLayer">
-        <Setter Property="IsHitTestVisible" Value="True" />
-    </Style>
-</Styles>
+    </ControlTheme>
+
+</ResourceDictionary>

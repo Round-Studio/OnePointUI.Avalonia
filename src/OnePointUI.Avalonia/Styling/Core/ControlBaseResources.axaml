@@ -1,0 +1,74 @@
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:converters="clr-namespace:Avalonia.Controls.Converters;assembly=Avalonia.Controls"
+                    xmlns:onePoint="clr-namespace:OnePointUI.Avalonia.Converters;assembly=OnePointUI.Avalonia"
+                    xmlns:system="clr-namespace:System;assembly=System.Runtime">
+
+    <!-- 控件基础度量：字号、最小尺寸、内边距 -->
+    <system:Double x:Key="ControlContentThemeFontSize">14</system:Double>
+    <system:Double x:Key="ControlMinHeight">32</system:Double>
+    <Thickness x:Key="ControlPadding">12,4</Thickness>
+    <system:Double x:Key="TextControlThemeMinHeight">32</system:Double>
+    <system:Double x:Key="TextControlThemeMinWidth">64</system:Double>
+    <Thickness x:Key="TextControlBorderThemeThickness">1</Thickness>
+    <!-- 文字与边框的间距沿用 OnePoint 原来的 7 -->
+    <Thickness x:Key="TextControlThemePadding">7</Thickness>
+
+    <system:Double x:Key="FlyoutThemeMinWidth">96</system:Double>
+    <system:Double x:Key="FlyoutThemeMaxWidth">480</system:Double>
+    <system:Double x:Key="ProgressBarThemeMinHeight">4</system:Double>
+    <Thickness x:Key="ProgressBarBorderThemeThickness">0</Thickness>
+    <Thickness x:Key="ToggleSwitchOnStrokeThickness">1</Thickness>
+    <Thickness x:Key="MenuBarItemBorderThickness">1</Thickness>
+    <Thickness x:Key="AutoSuggestListBorderThemeThickness">1</Thickness>
+    <system:Double x:Key="ScrollBarThickness">12</system:Double>
+    <system:Double x:Key="ScrollBarTrackBorderThemeThickness">0</system:Double>
+
+    <!-- 圆角 -->
+    <system:Double x:Key="ControlCornerRadiusX">6</system:Double>
+    <system:Double x:Key="ControlCornerRadiusY">6</system:Double>
+    <CornerRadius x:Key="ControlCornerRadius">6</CornerRadius>
+    <CornerRadius x:Key="OverlayCornerRadius">8</CornerRadius>
+    <CornerRadius x:Key="CardCornerRadius">8</CornerRadius>
+    <CornerRadius x:Key="DialogCornerRadius">12</CornerRadius>
+    <CornerRadius x:Key="PillCornerRadius">999</CornerRadius>
+
+    <!-- 动效时长与缓动曲线 -->
+    <system:TimeSpan x:Key="MotionFast">00:00:00.083</system:TimeSpan>
+    <system:TimeSpan x:Key="MotionNormal">00:00:00.167</system:TimeSpan>
+    <system:TimeSpan x:Key="MotionSlow">00:00:00.250</system:TimeSpan>
+    <SplineEasing x:Key="FluentDecelerateEasing" X1="0" Y1="0" X2="0" Y2="1" />
+    <SplineEasing x:Key="FluentStandardEasing" X1="0.1" Y1="0.9" X2="0.2" Y2="1" />
+
+    <!-- 控件共用的焦点框 -->
+    <FocusAdornerTemplate x:Key="ControlFocusAdorner">
+        <Border
+            Margin="-3"
+            BorderBrush="{DynamicResource FocusOuterBrush}"
+            BorderThickness="2"
+            CornerRadius="8">
+            <Border
+                BorderBrush="{DynamicResource FocusInnerBrush}"
+                BorderThickness="1"
+                CornerRadius="6" />
+        </Border>
+    </FocusAdornerTemplate>
+
+    <!-- 滚动条收缩动画 -->
+    <TransformOperations x:Key="VerticalSmallScrollThumbScaleTransform">scaleX(0.55)</TransformOperations>
+    <TransformOperations x:Key="HorizontalSmallScrollThumbScaleTransform">scaleY(0.55)</TransformOperations>
+
+    <!-- 默认的可本地化文本（宿主应用可在 Application.Resources 中覆盖） -->
+    <x:String x:Key="Enable">On</x:String>
+    <x:String x:Key="Disable">Off</x:String>
+
+    <!-- 转换器 -->
+    <onePoint:GreyLevelToForegroundConverter x:Key="GreyLevelToForegroundConverter" />
+    <onePoint:ValidationErrorsToStringConverter x:Key="DataValidationErrorsToStringConverter" />
+    <converters:StringFormatConverter x:Key="StringFormatConverter" />
+    <converters:CornerRadiusFilterConverter x:Key="TopCornerRadiusFilterConverter" Filter="TopLeft, TopRight" />
+    <converters:CornerRadiusFilterConverter x:Key="RightCornerRadiusFilterConverter" Filter="TopRight, BottomRight" />
+    <converters:CornerRadiusFilterConverter x:Key="BottomCornerRadiusFilterConverter" Filter="BottomLeft, BottomRight" />
+    <converters:CornerRadiusFilterConverter x:Key="LeftCornerRadiusFilterConverter" Filter="TopLeft, BottomLeft" />
+
+</ResourceDictionary>

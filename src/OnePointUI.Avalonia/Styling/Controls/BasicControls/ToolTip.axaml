@@ -1,33 +1,57 @@
-<Styles xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <Design.PreviewWith>
-        <Border Padding="20">
-            <Button ToolTip.Tip="这是一个 Tooltip 提示" Content="悬停查看 Tooltip" />
-        </Border>
-    </Design.PreviewWith>
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:controls="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls;assembly=OnePointUI.Avalonia">
 
-    <Style Selector="ToolTip">
-        <Setter Property="Background" Value="{DynamicResource BackgroundTertiaryBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource PrimaryBorderBrush}" />
-        <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="6" />
-        <Setter Property="Padding" Value="8,4" />
+    <Thickness x:Key="ToolTipBorderPadding">12,8</Thickness>
+    <x:Double x:Key="ToolTipMaxWidth">320</x:Double>
+    <Thickness x:Key="ToolTipBorderThemeThickness">1</Thickness>
+    <x:Double x:Key="ToolTipContentThemeFontSize">12</x:Double>
+
+    <!-- 工具提示：打开时从透明淡入 -->
+    <ControlTheme x:Key="{x:Type ToolTip}" TargetType="ToolTip">
         <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
-        <Setter Property="FontSize" Value="12" />
+        <Setter Property="Background" Value="Transparent" />
+        <Setter Property="BorderBrush" Value="{DynamicResource SurfaceFlyoutStrokeBrush}" />
+        <Setter Property="BorderThickness" Value="{StaticResource ToolTipBorderThemeThickness}" />
+        <Setter Property="FontSize" Value="{DynamicResource CaptionFontSize}" />
+        <Setter Property="Padding" Value="{StaticResource ToolTipBorderPadding}" />
+        <Setter Property="MaxWidth" Value="{StaticResource ToolTipMaxWidth}" />
+        <Setter Property="CornerRadius" Value="{DynamicResource ControlCornerRadius}" />
+        <Setter Property="Opacity" Value="0" />
+        <Setter Property="Transitions">
+            <Transitions>
+                <DoubleTransition
+                    Easing="QuadraticEaseOut"
+                    Property="Opacity"
+                    Duration="0:0:0.14" />
+            </Transitions>
+        </Setter>
         <Setter Property="Template">
-            <ControlTemplate>
-                <Border Name="PART_ToolTipBorder"
-                        Background="{TemplateBinding Background}"
-                        BorderBrush="{TemplateBinding BorderBrush}"
-                        BorderThickness="{TemplateBinding BorderThickness}"
-                        CornerRadius="{TemplateBinding CornerRadius}"
-                        Padding="{TemplateBinding Padding}">
-                    <ContentPresenter Content="{TemplateBinding Content}"
-                                      ContentTemplate="{TemplateBinding ContentTemplate}"
-                                      TextBlock.FontSize="{TemplateBinding FontSize}"
-                                      Foreground="{TemplateBinding Foreground}" />
-                </Border>
+            <ControlTemplate TargetType="ToolTip">
+                <controls:AcrylicSurface
+                    Name="PART_LayoutRoot"
+                    Margin="12,8,12,20"
+                    Padding="{TemplateBinding Padding}"
+                    BorderBrush="{Binding BorderBrush, RelativeSource={RelativeSource TemplatedParent}}"
+                    BorderThickness="{Binding BorderThickness, RelativeSource={RelativeSource TemplatedParent}}"
+                    CornerRadius="{Binding CornerRadius, RelativeSource={RelativeSource TemplatedParent}}"
+                    ShowElevationShadow="True"
+                    UseVolatileCache="True"
+                    Variant="Flyout">
+                    <ContentPresenter
+                        Name="PART_ContentPresenter"
+                        MaxWidth="{TemplateBinding MaxWidth}"
+                        Content="{TemplateBinding Content}"
+                        ContentTemplate="{TemplateBinding ContentTemplate}"
+                        LineHeight="16"
+                        TextWrapping="Wrap" />
+                </controls:AcrylicSurface>
             </ControlTemplate>
         </Setter>
-    </Style>
-</Styles>
+
+        <Style Selector="^:open">
+            <Setter Property="Opacity" Value="1" />
+        </Style>
+    </ControlTheme>
+
+</ResourceDictionary>
