@@ -242,6 +242,11 @@
             </ControlTemplate>
         </Setter>
 
+        <Style Selector="^[AcceptsReturn=False][TextWrapping=NoWrap]">
+            <Setter Property="Padding" Value="7,0" />
+            <Setter Property="ScrollViewer.VerticalScrollBarVisibility" Value="Disabled" />
+        </Style>
+
         <!-- 多行输入时文字顶部对齐 -->
         <Style Selector="^[AcceptsReturn=True]">
             <Setter Property="VerticalContentAlignment" Value="Top" />
