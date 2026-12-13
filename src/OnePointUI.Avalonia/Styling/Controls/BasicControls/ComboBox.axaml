@@ -118,10 +118,7 @@
                             </controls:FontIcon.Transitions>
                         </controls:FontIcon>
 
-                        <!-- 下拉面：淡入淡出由 PopupFadeAnimationHelper 处理。
-                             弹层按“去掉 Margin 之后的子元素”定位，Margin 只是留给阴影的空间，
-                             所以偏移量直接写出与目标控件的间距：左缘对齐，下方留 4。 -->
-                        <Popup
+                        <helpers:ComboBoxPopup
                             Name="PART_Popup"
                             MaxHeight="{TemplateBinding MaxDropDownHeight}"
                             HorizontalOffset="0"
@@ -131,7 +128,6 @@
                             IsLightDismissEnabled="True"
                             IsOpen="{TemplateBinding IsDropDownOpen, Mode=TwoWay}"
                             PlacementTarget="Background"
-                            VerticalOffset="4"
                             WindowManagerAddShadowHint="False">
                             <controls:AcrylicSurface
                                 x:Name="PopupBorder"
@@ -153,6 +149,7 @@
                                     </Transitions>
                                 </controls:AcrylicSurface.Transitions>
                                 <ScrollViewer
+                                    IsScrollChainingEnabled="False"
                                     HorizontalScrollBarVisibility="{TemplateBinding ScrollViewer.HorizontalScrollBarVisibility}"
                                     VerticalScrollBarVisibility="{TemplateBinding ScrollViewer.VerticalScrollBarVisibility}">
                                     <ItemsPresenter
@@ -160,7 +157,7 @@
                                         ItemsPanel="{TemplateBinding ItemsPanel}" />
                                 </ScrollViewer>
                             </controls:AcrylicSurface>
-                        </Popup>
+                        </helpers:ComboBoxPopup>
                     </Grid>
                 </DataValidationErrors>
             </ControlTemplate>

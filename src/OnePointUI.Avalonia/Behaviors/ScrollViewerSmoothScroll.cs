@@ -7,6 +7,7 @@ using Avalonia.Interactivity;
 using Avalonia.Layout;
 using Avalonia.Threading;
 using Avalonia.VisualTree;
+using OnePointUI.Avalonia.Helpers;
 
 namespace OnePointUI.Avalonia.Behaviors
 {
@@ -33,6 +34,13 @@ namespace OnePointUI.Avalonia.Behaviors
         public static bool GetEnableSmoothScroll(StyledElement element)
             => element.GetValue(EnableSmoothScrollProperty);
 
+        internal static void StopAnimation(ScrollViewer sv)
+        {
+            if (sv.GetValue(AnimationStateProperty) is not { } state) return;
+            state.Stop();
+            sv.ClearValue(AnimationStateProperty);
+        }
+
         private static void OnEnableSmoothScrollChanged(ScrollViewer sv, AvaloniaPropertyChangedEventArgs e)
         {
             if ((bool)e.NewValue!)
@@ -46,9 +54,7 @@ namespace OnePointUI.Avalonia.Behaviors
                 sv.RemoveHandler(InputElement.PointerWheelChangedEvent, OnPointerWheelChanged);
                 sv.EffectiveViewportChanged -= OnEffectiveViewportChanged;
                 sv.DetachedFromVisualTree -= OnDetachedFromVisualTree;
-                var state = sv.GetValue(AnimationStateProperty);
-                state?.Stop();
-                sv.SetValue(AnimationStateProperty, null);
+                StopAnimation(sv);
             }
         }
 
@@ -59,9 +65,7 @@ namespace OnePointUI.Avalonia.Behaviors
                 sv.RemoveHandler(InputElement.PointerWheelChangedEvent, OnPointerWheelChanged);
                 sv.EffectiveViewportChanged -= OnEffectiveViewportChanged;
                 sv.DetachedFromVisualTree -= OnDetachedFromVisualTree;
-                var state = sv.GetValue(AnimationStateProperty);
-                state?.Stop();
-                sv.SetValue(AnimationStateProperty, null);
+                StopAnimation(sv);
             }
         }
 
@@ -73,12 +77,7 @@ namespace OnePointUI.Avalonia.Behaviors
         private static void OnEffectiveViewportChanged(object? sender, EffectiveViewportChangedEventArgs e)
         {
             if (sender is not ScrollViewer sv) return;
-            var state = sv.GetValue(AnimationStateProperty);
-            if (state is { IsActive: true })
-            {
-                state.Stop();
-                sv.SetValue(AnimationStateProperty, null);
-            }
+            StopAnimation(sv);
         }
 
         private static void OnPointerWheelChanged(object? sender, RoutedEventArgs e)
@@ -145,6 +144,10 @@ namespace OnePointUI.Avalonia.Behaviors
         {
             for (var visual = args.Source as Visual; visual != null && visual != sv; visual = visual.GetVisualParent())
             {
+                // 弹层的视觉树在宿主处与 ComboBox 分开。即使列表已到边界，外层也不能接管滚轮。
+                if (visual is Control { Parent: ComboBoxPopup })
+                    return true;
+
                 if (visual is ComboBox comboBox && (comboBox.IsDropDownOpen || comboBox.IsFocused))
                     return true;
             }
@@ -182,8 +185,6 @@ namespace OnePointUI.Avalonia.Behaviors
             {
                 _sv = sv;
             }
-
-            public bool IsActive => _timer != null;
 
             public void StartAnimation(Vector target)
             {
