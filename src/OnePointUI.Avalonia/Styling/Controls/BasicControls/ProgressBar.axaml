@@ -1,10 +1,11 @@
 <ResourceDictionary xmlns="https://github.com/avaloniaui"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-                    xmlns:helpers="clr-namespace:OnePointUI.Avalonia.Helpers;assembly=OnePointUI.Avalonia">
+                    xmlns:helpers="clr-namespace:OnePointUI.Avalonia.Helpers;assembly=OnePointUI.Avalonia"
+                    xmlns:controls="clr-namespace:OnePointUI.Avalonia.Styling.Controls.OnePointControls;assembly=OnePointUI.Avalonia">
 
     <CornerRadius x:Key="ProgressBarTrackCornerRadius">999</CornerRadius>
 
-    <!-- 进度条：确定 / 不确定状态之间淡入淡出；不确定状态用关键帧动画来回滑动 -->
+    <!-- 进度条：确定 / 不确定状态之间淡入淡出；不确定状态来回滑动（由 IndeterminateIndicator 自己计时，见该控件） -->
     <ControlTheme x:Key="{x:Type ProgressBar}" TargetType="ProgressBar">
         <Setter Property="Foreground" Value="{DynamicResource AccentBackgroundBrush}" />
         <Setter Property="Background" Value="{DynamicResource PrimarySubtleBackgroundBrush}" />
@@ -50,16 +51,27 @@
                                     <DoubleTransition Property="Opacity" Duration="0:0:0.197" />
                                 </Transitions>
                             </Panel.Transitions>
-                            <Border
+                            <controls:IndeterminateIndicator
                                 x:Name="IndeterminateProgressBarIndicator"
                                 Margin="{TemplateBinding Padding}"
                                 Background="{TemplateBinding Foreground}"
-                                CornerRadius="{TemplateBinding CornerRadius}" />
-                            <Border
+                                CornerRadius="{TemplateBinding CornerRadius}"
+                                IsRunning="{Binding IsIndeterminate, RelativeSource={RelativeSource TemplatedParent}}"
+                                Orientation="{Binding Orientation, RelativeSource={RelativeSource TemplatedParent}}"
+                                StartPosition="{Binding TemplateSettings.ContainerAnimationStartPosition, RelativeSource={RelativeSource TemplatedParent}}"
+                                EndPosition="{Binding TemplateSettings.ContainerAnimationEndPosition, RelativeSource={RelativeSource TemplatedParent}}"
+                                MoveEndMs="1500" />
+                            <controls:IndeterminateIndicator
                                 x:Name="IndeterminateProgressBarIndicator2"
                                 Margin="{TemplateBinding Padding}"
                                 Background="{TemplateBinding Foreground}"
-                                CornerRadius="{TemplateBinding CornerRadius}" />
+                                CornerRadius="{TemplateBinding CornerRadius}"
+                                IsRunning="{Binding IsIndeterminate, RelativeSource={RelativeSource TemplatedParent}}"
+                                Orientation="{Binding Orientation, RelativeSource={RelativeSource TemplatedParent}}"
+                                StartPosition="{Binding TemplateSettings.Container2AnimationStartPosition, RelativeSource={RelativeSource TemplatedParent}}"
+                                EndPosition="{Binding TemplateSettings.Container2AnimationEndPosition, RelativeSource={RelativeSource TemplatedParent}}"
+                                MoveStartMs="750"
+                                MoveEndMs="2000" />
                         </Panel>
                         <LayoutTransformControl
                             x:Name="PART_LayoutTransformControl"
@@ -118,81 +130,17 @@
             <Setter Property="Opacity" Value="1" />
         </Style>
 
-        <!-- 横向不确定动画 -->
-        <Style Selector="^[IsIndeterminate=true][IsVisible=true]:horizontal:indeterminate /template/ Border#IndeterminateProgressBarIndicator">
-            <Style.Animations>
-                <Animation IterationCount="Infinite" Duration="0:0:2">
-                    <KeyFrame KeySpline="0.4,0,0.6,1" KeyTime="0:0:0">
-                        <Setter Property="TranslateTransform.X" Value="{Binding $parent[ProgressBar].TemplateSettings.ContainerAnimationStartPosition, FallbackValue=0}" />
-                    </KeyFrame>
-                    <KeyFrame KeySpline="0.4,0,0.6,1" KeyTime="0:0:1.5">
-                        <Setter Property="TranslateTransform.X" Value="{Binding $parent[ProgressBar].TemplateSettings.ContainerAnimationEndPosition, FallbackValue=0}" />
-                    </KeyFrame>
-                    <KeyFrame KeySpline="0.4,0,0.6,1" KeyTime="0:0:2">
-                        <Setter Property="TranslateTransform.X" Value="{Binding $parent[ProgressBar].TemplateSettings.ContainerAnimationEndPosition, FallbackValue=0}" />
-                    </KeyFrame>
-                </Animation>
-            </Style.Animations>
-        </Style>
-        <Style Selector="^[IsIndeterminate=true][IsVisible=true]:horizontal:indeterminate /template/ Border#IndeterminateProgressBarIndicator2">
-            <Style.Animations>
-                <Animation IterationCount="Infinite" Duration="0:0:2">
-                    <KeyFrame KeySpline="0.4,0,0.6,1" KeyTime="0:0:0">
-                        <Setter Property="TranslateTransform.X" Value="{Binding $parent[ProgressBar].TemplateSettings.Container2AnimationStartPosition, FallbackValue=0}" />
-                    </KeyFrame>
-                    <KeyFrame KeySpline="0.4,0,0.6,1" KeyTime="0:0:0.75">
-                        <Setter Property="TranslateTransform.X" Value="{Binding $parent[ProgressBar].TemplateSettings.Container2AnimationStartPosition, FallbackValue=0}" />
-                    </KeyFrame>
-                    <KeyFrame KeySpline="0.4,0,0.6,1" KeyTime="0:0:2">
-                        <Setter Property="TranslateTransform.X" Value="{Binding $parent[ProgressBar].TemplateSettings.Container2AnimationEndPosition, FallbackValue=0}" />
-                    </KeyFrame>
-                </Animation>
-            </Style.Animations>
-        </Style>
-
-        <!-- 纵向不确定动画 -->
-        <Style Selector="^[IsIndeterminate=true][IsVisible=true]:vertical:indeterminate /template/ Border#IndeterminateProgressBarIndicator">
-            <Style.Animations>
-                <Animation IterationCount="Infinite" Duration="0:0:2">
-                    <KeyFrame KeySpline="0.4,0,0.6,1" KeyTime="0:0:0">
-                        <Setter Property="TranslateTransform.Y" Value="{Binding $parent[ProgressBar].TemplateSettings.ContainerAnimationStartPosition, FallbackValue=0}" />
-                    </KeyFrame>
-                    <KeyFrame KeySpline="0.4,0,0.6,1" KeyTime="0:0:1.5">
-                        <Setter Property="TranslateTransform.Y" Value="{Binding $parent[ProgressBar].TemplateSettings.ContainerAnimationEndPosition, FallbackValue=0}" />
-                    </KeyFrame>
-                    <KeyFrame KeySpline="0.4,0,0.6,1" KeyTime="0:0:2">
-                        <Setter Property="TranslateTransform.Y" Value="{Binding $parent[ProgressBar].TemplateSettings.ContainerAnimationEndPosition, FallbackValue=0}" />
-                    </KeyFrame>
-                </Animation>
-            </Style.Animations>
-        </Style>
-        <Style Selector="^[IsIndeterminate=true][IsVisible=true]:vertical:indeterminate /template/ Border#IndeterminateProgressBarIndicator2">
-            <Style.Animations>
-                <Animation IterationCount="Infinite" Duration="0:0:2">
-                    <KeyFrame KeySpline="0.4,0,0.6,1" KeyTime="0:0:0">
-                        <Setter Property="TranslateTransform.Y" Value="{Binding $parent[ProgressBar].TemplateSettings.Container2AnimationStartPosition, FallbackValue=0}" />
-                    </KeyFrame>
-                    <KeyFrame KeySpline="0.4,0,0.6,1" KeyTime="0:0:0.75">
-                        <Setter Property="TranslateTransform.Y" Value="{Binding $parent[ProgressBar].TemplateSettings.Container2AnimationStartPosition, FallbackValue=0}" />
-                    </KeyFrame>
-                    <KeyFrame KeySpline="0.4,0,0.6,1" KeyTime="0:0:2">
-                        <Setter Property="TranslateTransform.Y" Value="{Binding $parent[ProgressBar].TemplateSettings.Container2AnimationEndPosition, FallbackValue=0}" />
-                    </KeyFrame>
-                </Animation>
-            </Style.Animations>
-        </Style>
-
         <!-- 指示条长度由控件的 TemplateSettings 给出 -->
-        <Style Selector="^:horizontal /template/ Border#IndeterminateProgressBarIndicator">
+        <Style Selector="^:horizontal /template/ controls|IndeterminateIndicator#IndeterminateProgressBarIndicator">
             <Setter Property="Width" Value="{Binding $parent[ProgressBar].TemplateSettings.ContainerWidth}" />
         </Style>
-        <Style Selector="^:horizontal /template/ Border#IndeterminateProgressBarIndicator2">
+        <Style Selector="^:horizontal /template/ controls|IndeterminateIndicator#IndeterminateProgressBarIndicator2">
             <Setter Property="Width" Value="{Binding $parent[ProgressBar].TemplateSettings.Container2Width}" />
         </Style>
-        <Style Selector="^:vertical /template/ Border#IndeterminateProgressBarIndicator">
+        <Style Selector="^:vertical /template/ controls|IndeterminateIndicator#IndeterminateProgressBarIndicator">
             <Setter Property="Height" Value="{Binding $parent[ProgressBar].TemplateSettings.ContainerWidth}" />
         </Style>
-        <Style Selector="^:vertical /template/ Border#IndeterminateProgressBarIndicator2">
+        <Style Selector="^:vertical /template/ controls|IndeterminateIndicator#IndeterminateProgressBarIndicator2">
             <Setter Property="Height" Value="{Binding $parent[ProgressBar].TemplateSettings.Container2Width}" />
         </Style>
 
