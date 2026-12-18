@@ -33,6 +33,7 @@
         AccentBackgroundBrush            主题色（主）
         AccentBackgroundHoverBrush       主题色悬停
         AccentBackgroundPressedBrush     主题色按下
+        AccentBackgroundDisabledBrush    强调按钮禁用背景
         AccentBorderBrush                主题色边框
         AccentBorderHoverBrush           主题色悬停边框
         AccentForegroundBrush            主题色上文字（高对比度）
