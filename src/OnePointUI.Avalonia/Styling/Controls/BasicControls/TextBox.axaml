@@ -114,6 +114,9 @@
 
     <!-- 文本框：静止时是干净的描边，获得焦点时底边出现主题色指示条 -->
     <ControlTheme x:Key="{x:Type TextBox}" TargetType="TextBox">
+        <Setter Property="ContextFlyout">
+            <helpers:TextBoxContextFlyout />
+        </Setter>
         <Setter Property="Foreground" Value="{DynamicResource PrimaryForegroundBrush}" />
         <Setter Property="Background" Value="{DynamicResource SurfaceControlBrush}" />
         <Setter Property="CaretBrush" Value="{DynamicResource PrimaryForegroundBrush}" />
