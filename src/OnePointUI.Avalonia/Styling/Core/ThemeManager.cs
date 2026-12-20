@@ -185,6 +185,7 @@ public class ThemeManager
             darkTheme["SurfaceControlBrush"] = new SolidColorBrush(Color.Parse("#0FFFFFFF"));
             darkTheme["SurfaceControlHoverBrush"] = new SolidColorBrush(Color.Parse("#16FFFFFF"));
             darkTheme["SurfaceControlPressedBrush"] = new SolidColorBrush(Color.Parse("#08FFFFFF"));
+            darkTheme["AccentBackgroundDisabledBrush"] = new SolidColorBrush(Color.Parse("#484848"));
             darkTheme["SurfaceControlDisabledBrush"] = new SolidColorBrush(Color.Parse("#0BFFFFFF"));
             darkTheme["SurfaceControlInputActiveBrush"] = new SolidColorBrush(Color.Parse("#B31E1E1E"));
             darkTheme["SurfaceSmokeBrush"] = new SolidColorBrush(Color.Parse("#66000000"));
@@ -295,6 +296,7 @@ public class ThemeManager
             lightTheme["SurfaceControlBrush"] = new SolidColorBrush(Color.Parse("#B3FFFFFF"));
             lightTheme["SurfaceControlHoverBrush"] = new SolidColorBrush(Color.Parse("#80F9F9F9"));
             lightTheme["SurfaceControlPressedBrush"] = new SolidColorBrush(Color.Parse("#4DF9F9F9"));
+            lightTheme["AccentBackgroundDisabledBrush"] = new SolidColorBrush(Color.Parse("#D0D0D0"));
             lightTheme["SurfaceControlDisabledBrush"] = new SolidColorBrush(Color.Parse("#4DF9F9F9"));
             lightTheme["SurfaceControlInputActiveBrush"] = new SolidColorBrush(Colors.White);
             lightTheme["SurfaceSmokeBrush"] = new SolidColorBrush(Color.Parse("#4D000000"));

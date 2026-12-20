@@ -10,6 +10,9 @@
             <Setter Property="Background"
                     Value="{DynamicResource AccentBackgroundBrush}" />
         </Style>
+        <Style Selector="Button.AccentBorder:disabled /template/ Border#EffectBorder">
+            <Setter Property="Background" Value="{DynamicResource AccentBackgroundDisabledBrush}" />
+        </Style>
     </UserControl.Styles>
     <Grid>
         <Grid RowDefinitions="64,*,Auto">

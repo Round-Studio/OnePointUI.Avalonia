@@ -271,13 +271,14 @@
         </Style>
 
         <Style Selector="^:disabled">
-            <Setter Property="Background" Value="{DynamicResource SurfaceControlDisabledBrush}" />
             <Setter Property="Foreground" Value="{DynamicResource PrimaryDisabledForegroundBrush}" />
             <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeBrush}" />
         </Style>
-        <Style Selector="^:disabled /template/ Border#EffectBorder">
-            <Setter Property="Background" Value="{DynamicResource SurfaceControlDisabledBrush}" />
-            <Setter Property="BorderBrush" Value="{DynamicResource ControlStrokeBrush}" />
+        <Style Selector="^:disabled:not(.Subtle)">
+            <Setter Property="Background" Value="{DynamicResource AccentBackgroundDisabledBrush}" />
+            <Style Selector="^ /template/ Border#EffectBorder">
+                <Setter Property="Background" Value="{DynamicResource AccentBackgroundDisabledBrush}" />
+            </Style>
         </Style>
         <Style Selector="^:disabled /template/ ContentPresenter#PART_ContentPresenter">
             <Setter Property="TextBlock.Foreground" Value="{DynamicResource PrimaryDisabledForegroundBrush}" />
