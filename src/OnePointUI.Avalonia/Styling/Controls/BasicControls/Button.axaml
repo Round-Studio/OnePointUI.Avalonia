@@ -19,20 +19,11 @@
         <Setter Property="FocusAdorner" Value="{StaticResource ControlFocusAdorner}" />
         <Setter Property="Template">
             <ControlTemplate>
-                <Panel
-                    x:Name="RootPanel"
-                    RenderTransform="scale(1)"
-                    RenderTransformOrigin="50%,50%">
-                    <Panel.Transitions>
-                        <Transitions>
-                            <TransformOperationsTransition
-                                Easing="{StaticResource FluentDecelerateEasing}"
-                                Property="RenderTransform"
-                                Duration="0:0:0.083" />
-                        </Transitions>
-                    </Panel.Transitions>
+                <Panel x:Name="RootPanel">
                     <Border
                         x:Name="EffectBorder"
+                        RenderTransform="scale(1)"
+                        RenderTransformOrigin="50%,50%"
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
@@ -42,6 +33,10 @@
                             <Transitions>
                                 <BrushTransition Property="Background" Duration="0:0:0.12" />
                                 <BrushTransition Property="BorderBrush" Duration="0:0:0.12" />
+                                <TransformOperationsTransition
+                                    Easing="{StaticResource FluentDecelerateEasing}"
+                                    Property="RenderTransform"
+                                    Duration="0:0:0.083" />
                             </Transitions>
                         </Border.Transitions>
                         <Panel>
@@ -70,6 +65,7 @@
                     </Border>
                     <controls:RevealOverlay
                         x:Name="PART_RevealOverlay"
+                        RenderTransform="{Binding #EffectBorder.RenderTransform}"
                         BorderLightRadius="84"
                         CornerRadius="{TemplateBinding CornerRadius}"
                         HoverLightRadius="112"
@@ -128,20 +124,11 @@
         <Setter Property="FocusAdorner" Value="{StaticResource ControlFocusAdorner}" />
         <Setter Property="Template">
             <ControlTemplate>
-                <Panel
-                    x:Name="RootPanel"
-                    RenderTransform="scale(1)"
-                    RenderTransformOrigin="50%,50%">
-                    <Panel.Transitions>
-                        <Transitions>
-                            <TransformOperationsTransition
-                                Easing="{StaticResource FluentDecelerateEasing}"
-                                Property="RenderTransform"
-                                Duration="0:0:0.083" />
-                        </Transitions>
-                    </Panel.Transitions>
+                <Panel x:Name="RootPanel">
                     <Border
                         x:Name="EffectBorder"
+                        RenderTransform="scale(1)"
+                        RenderTransformOrigin="50%,50%"
                         Background="{TemplateBinding Background}"
                         BorderBrush="{TemplateBinding BorderBrush}"
                         BorderThickness="{TemplateBinding BorderThickness}"
@@ -151,6 +138,10 @@
                             <Transitions>
                                 <BrushTransition Property="Background" Duration="0:0:0.12" />
                                 <BrushTransition Property="BorderBrush" Duration="0:0:0.12" />
+                                <TransformOperationsTransition
+                                    Easing="{StaticResource FluentDecelerateEasing}"
+                                    Property="RenderTransform"
+                                    Duration="0:0:0.083" />
                             </Transitions>
                         </Border.Transitions>
                         <Panel>
