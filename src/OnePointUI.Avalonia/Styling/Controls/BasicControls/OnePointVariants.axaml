@@ -256,6 +256,27 @@
         <Setter Property="Theme" Value="{StaticResource AccentButton}" />
     </Style>
 
+    <!-- 按下时只缩放内层，外层始终保留完整的点击范围。 -->
+    <Style Selector="Button.Accent, Button.AccentFill, Button.AccentBorder">
+        <Style Selector="^ /template/ Panel#RootPanel">
+            <Setter Property="Background" Value="Transparent" />
+        </Style>
+        <Style Selector="^ /template/ Border#PART_StateLayer">
+            <Setter Property="Transitions">
+                <Transitions>
+                    <BrushTransition Property="Background" Duration="0:0:0.10"
+                                     Easing="{StaticResource FluentDecelerateEasing}" />
+                </Transitions>
+            </Setter>
+        </Style>
+        <Style Selector="^:pressed:not(:disabled) /template/ Border#EffectBorder">
+            <Setter Property="RenderTransform" Value="scale(0.97)" />
+        </Style>
+        <Style Selector="^:pressed:not(:disabled) /template/ Border#PART_StateLayer">
+            <Setter Property="Background" Value="#30000000" />
+        </Style>
+    </Style>
+
     <Style Selector="Button.Subtle">
         <Setter Property="Theme" Value="{StaticResource AccentButton}" />
         <Setter Property="Background" Value="{DynamicResource AccentSubtleBrush}" />
