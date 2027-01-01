@@ -131,7 +131,6 @@
                             WindowManagerAddShadowHint="False">
                             <controls:AcrylicSurface
                                 x:Name="PopupBorder"
-                                MinWidth="{Binding Bounds.Width, RelativeSource={RelativeSource TemplatedParent}}"
                                 Margin="12,4,12,16"
                                 Padding="{DynamicResource ComboBoxDropdownBorderPadding}"
                                 HorizontalAlignment="Stretch"

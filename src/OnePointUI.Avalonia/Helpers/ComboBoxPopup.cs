@@ -19,7 +19,9 @@ internal sealed class ComboBoxPopup : Popup
     private bool _isAnimating;
     private bool _hasPlayedOpenAnim;
     private bool _isInitialAligning;
+    private bool _isAligning;
     private Control? _animated;
+    private TopLevel? _placementRoot;
     private DispatcherTimer? _animTimer;
     private readonly Stopwatch _animStopwatch = new();
     private double _fullHeight;
@@ -44,11 +46,13 @@ internal sealed class ComboBoxPopup : Popup
             if (IsOpen)
             {
                 _hasPlayedOpenAnim = false;
+                _fullHeight = 0;
                 PopupFadeAnimationHelper.SetIsEnabled(this, false);
 
                 foreach (var viewer in this.GetVisualAncestors().OfType<ScrollViewer>())
                     ScrollViewerSmoothScroll.StopAnimation(viewer);
 
+                UpdateSizeConstraints();
                 PrepareHiddenForOpen();
             }
         }
@@ -89,13 +93,27 @@ internal sealed class ComboBoxPopup : Popup
 
     private void OnOpened(object? sender, EventArgs e)
     {
+        _placementRoot = PlacementTarget is { } target ? TopLevel.GetTopLevel(target) : null;
+        if (_placementRoot is not null)
+            _placementRoot.SizeChanged += OnPlacementRootSizeChanged;
+
         PrepareHiddenForOpen();
         LayoutUpdated += OnLayoutUpdated;
         Dispatcher.UIThread.Post(BeginOpenSequence, DispatcherPriority.Render);
     }
 
+    private void OnPlacementRootSizeChanged(object? sender, SizeChangedEventArgs e)
+    {
+        UpdateSizeConstraints();
+        AlignPopupToSelectedItem();
+    }
+
     private void OnClosed(object? sender, EventArgs e)
     {
+        if (_placementRoot is not null)
+            _placementRoot.SizeChanged -= OnPlacementRootSizeChanged;
+        _placementRoot = null;
+
         LayoutUpdated -= OnLayoutUpdated;
         StopClipAnimation();
         _hasPlayedOpenAnim = false;
@@ -114,7 +132,7 @@ internal sealed class ComboBoxPopup : Popup
     private void OnLayoutUpdated(object? sender, EventArgs e)
     {
         if (!_isAnimating && !_isInitialAligning && !_hasPlayedOpenAnim)
-            AlignPopupToSelectedItem();
+            BeginOpenSequence();
     }
 
     private SelectingItemsControl? FindOwnerSelectingControl()
@@ -182,54 +200,93 @@ internal sealed class ComboBoxPopup : Popup
         return (fullHeight / 2.0, 32);
     }
 
-    private void AlignPopupToSelectedItem()
+    private bool TryGetPlacementBounds(out Rect targetBounds, out Rect viewport, out Vector scale)
     {
-        if (PlacementTarget is not { } target || Child is not { } surface ||
+        targetBounds = default;
+        viewport = default;
+        scale = default;
+        if (PlacementTarget is not { } target ||
             TopLevel.GetTopLevel(target) is not { } root ||
             target.TransformToVisual(root) is not { } transform)
-            return;
+            return false;
 
-        var targetBounds = new Rect(target.Bounds.Size).TransformToAABB(transform);
-        var viewport = new Rect(root.ClientSize)
+        targetBounds = new Rect(target.Bounds.Size).TransformToAABB(transform);
+        viewport = new Rect(root.ClientSize)
             .Deflate(root.InsetsManager?.SafeAreaPadding ?? default)
             .Deflate(new Thickness(EdgeMargin));
+        scale = InheritsTransform
+            ? new Vector(
+                Math.Sqrt(transform.M11 * transform.M11 + transform.M12 * transform.M12),
+                Math.Sqrt(transform.M21 * transform.M21 + transform.M22 * transform.M22))
+            : new Vector(1, 1);
+        return double.IsFinite(scale.X) && scale.X > 0 &&
+               double.IsFinite(scale.Y) && scale.Y > 0 &&
+               double.IsFinite(viewport.Width) && double.IsFinite(viewport.Height);
+    }
 
-        var scale = InheritsTransform
-            ? Math.Sqrt(transform.M21 * transform.M21 + transform.M22 * transform.M22)
-            : 1;
-        if (scale <= 0)
+    private void UpdateSizeConstraints()
+    {
+        if (Child is not { } surface ||
+            !TryGetPlacementBounds(out var targetBounds, out var viewport, out var scale))
             return;
 
-        var maxHeight = Math.Max(0, Math.Floor(viewport.Height / scale));
+        // Bound the initial host layout as well as the surface, including its shadow margins.
+        var maxWidth = Math.Max(0, Math.Floor(viewport.Width / scale.X));
+        if (Math.Abs(MaxWidth - maxWidth) > 0.5)
+            SetCurrentValue(MaxWidthProperty, maxWidth);
+
+        var surfaceMaxWidth = Math.Max(0, maxWidth - surface.Margin.Left - surface.Margin.Right);
+        var minWidth = Math.Min(targetBounds.Width / scale.X, surfaceMaxWidth);
+        if (Math.Abs(surface.MinWidth - minWidth) > 0.5)
+            surface.SetCurrentValue(MinWidthProperty, minWidth);
+        if (Math.Abs(surface.MaxWidth - surfaceMaxWidth) > 0.5)
+            surface.SetCurrentValue(MaxWidthProperty, surfaceMaxWidth);
+
+        var maxHeight = Math.Max(0, Math.Min(MaxHeight, Math.Floor(viewport.Height / scale.Y))
+                                    - surface.Margin.Top - surface.Margin.Bottom);
         if (Math.Abs(surface.MaxHeight - maxHeight) > 0.5)
-            surface.MaxHeight = maxHeight;
+            surface.SetCurrentValue(MaxHeightProperty, maxHeight);
+    }
 
-        surface.Measure(new Size(
-            surface.Width > 0 ? surface.Width : double.PositiveInfinity,
-            maxHeight > 0 ? maxHeight : double.PositiveInfinity));
-
-        var fullHeight = surface.DesiredSize.Height > 0
-            ? Math.Min(surface.DesiredSize.Height, maxHeight)
-            : Math.Min(surface.Bounds.Height, maxHeight);
-
-        if (fullHeight <= 0)
+    private void AlignPopupToSelectedItem()
+    {
+        if (_isAligning || Child is not { } surface ||
+            !TryGetPlacementBounds(out var targetBounds, out var viewport, out var scale))
             return;
 
-        _fullHeight = fullHeight;
-        (_selectedCenterY, _selectedItemHeight) = GetSelectedItemMetrics(surface, fullHeight);
+        _isAligning = true;
+        try
+        {
+            UpdateSizeConstraints();
 
-        var desiredTop = targetBounds.Center.Y - _selectedCenterY * scale;
-        var clampedTop = Math.Clamp(
-            desiredTop,
-            viewport.Top,
-            Math.Max(viewport.Top, viewport.Bottom - fullHeight * scale));
+            // The popup host owns measurement. Remeasuring here with a different constraint
+            // invalidates its layout on every pass when an item is wider than the viewport.
+            var fullHeight = surface.Bounds.Height > 0
+                ? Math.Min(surface.Bounds.Height, surface.MaxHeight)
+                : Math.Min(surface.DesiredSize.Height, surface.MaxHeight);
+            if (!double.IsFinite(fullHeight) || fullHeight <= 0)
+                return;
 
-        var offset = (clampedTop - targetBounds.Bottom) / scale;
-        if (Placement != PlacementMode.BottomEdgeAlignedLeft)
-            Placement = PlacementMode.BottomEdgeAlignedLeft;
+            _fullHeight = fullHeight;
+            (_selectedCenterY, _selectedItemHeight) = GetSelectedItemMetrics(surface, fullHeight);
 
-        if (Math.Abs(VerticalOffset - offset) > 0.5)
-            VerticalOffset = offset;
+            var desiredTop = targetBounds.Center.Y - _selectedCenterY * scale.Y;
+            var clampedTop = Math.Clamp(
+                desiredTop,
+                viewport.Top,
+                Math.Max(viewport.Top, viewport.Bottom - fullHeight * scale.Y));
+
+            var offset = (clampedTop - targetBounds.Bottom) / scale.Y;
+            if (Placement != PlacementMode.BottomEdgeAlignedLeft)
+                Placement = PlacementMode.BottomEdgeAlignedLeft;
+
+            if (Math.Abs(VerticalOffset - offset) > 0.5)
+                VerticalOffset = offset;
+        }
+        finally
+        {
+            _isAligning = false;
+        }
     }
 
     private void BeginOpenSequence()
@@ -242,7 +299,8 @@ internal sealed class ComboBoxPopup : Popup
 
         if (_fullHeight <= 0 || surface.Bounds.Height <= 0)
         {
-            Dispatcher.UIThread.Post(BeginOpenSequence, DispatcherPriority.Loaded);
+            // Wait for the next layout instead of spinning when no height is available.
+            _isInitialAligning = false;
             return;
         }
 

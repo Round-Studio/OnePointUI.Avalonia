@@ -62,6 +62,8 @@
                             Background="Transparent"
                             Content="{TemplateBinding Content}"
                             ContentTemplate="{TemplateBinding ContentTemplate}"
+                            TextWrapping="NoWrap"
+                            TextTrimming="CharacterEllipsis"
                             TextBlock.Foreground="{TemplateBinding Foreground}" />
                     </Panel>
                 </Border>
